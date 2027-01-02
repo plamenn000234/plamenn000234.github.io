@@ -17,11 +17,11 @@ const ASK = [
   ["en", "privacy", /privacy/], ["en", "contact", /about|services/], ["en", "mealime", /mealime/], ["en", "how much meat per person", /per-person/], ["en", "danger zone", /cooling/], ["es", "hongos", /seta|champi/i], ["es", "pollo al horno", /pollo/i],
   ["es", "camarones", /camaron|gamba/i], ["es", "navidad", /holidays\/christmas/], ["es", "cuanto dura el pollo", /cuanto-dura/], ["es", "convertir tazas a gramos", /conversor/],
   ["de", "Hähnchen", /chicken/i], ["de", "Tomatensuppe", /tomato/i], ["de", "Rechner", /werkzeuge/], ["de", "Kerntemperatur", /kerntemperatur/], ["de", "Weihnachten", /christmas/i],
-  ["en", "what to cook tonight", /^\/meal-prep\/$/], ["en", "shopping list", /^\/meal-prep\/$/], ["en", "download app", /^\/app\/$/], ["en", "oven temperature conversion", /unit-converter/], ["en", "macarons", /macaron/i],
+  ["en", "what to cook tonight", /^\/meal-prep\/$/], ["en", "shopping list", /^\/meal-prep\/$/], ["en", "budget meals", /cheaper/i], ["es", "cenas baratas", /barato/i], ["es", "nata", /nata/i], ["en", "download app", /^\/app\/$/], ["en", "oven temperature conversion", /unit-converter/], ["en", "macarons", /macaron/i],
   ["es", "lista de la compra", /^\/es\/meal-prep\/$/], ["es", "cuanto arroz por persona", /rice-per-person/], ["es", "que cocinar hoy", /^\/es\/meal-prep\/$/], ["de", "Einkaufsliste", /^\/meal-prep\/$/], ["de", "Reis pro Person", /rice-per-person/],
 ];
 // a word that is the beginning of another one: [typed, what must not come]
-const NOT = [["easter", /eastern/i], ["app", /apple/i], ["macarons", /macaroni/i]];
+const NOT = [["easter", /eastern/i], ["app", /apple/i], ["macarons", /macaroni/i], ["chicken soup", /italian sunday|how long/i], ["rice", /pric/i], ["oats", /goat/i]];
 let bad = 0;
 // every address the index gives has its page (find.js builds most of them from the name)
 for (const f of ["q.json", "q-es.json"]) {

@@ -189,7 +189,7 @@ def into_search(ctx, sets):
         x += [[HT[lang][h[0]]["link"] + ", " + {"en": "home dinners", "es": "cenas para casa"}[lang], lists, hub_url(h, lang), "meal prep " + (EVENING[lang] if h[0] in ("quick", "light") else "")] for h in HUBS]
         x += [[YEAR[lang][1], lists, YEAR[lang][0], {"en": "year calendar plan every week meal plan ics", "es": "año calendario plan menú semanal cada semana"}[lang]]]
         x += [[SK.T[lang]["title"], lists, SK.URL[lang], "meal prep"]]
-        x += [[s["n"][li], week, PATH[lang] + s["id"] + "/", ", ".join(d["n"][li] for d in s["dishes"])] for s in sets]
+        x += [[s["n"][li], week, PATH[lang] + s["id"] + "/", ", ".join(d["n"][li] for d in s["dishes"]) + {"en": ", meals dinners", "es": ", cenas comidas"}[lang]] for s in sets]
         x += [[d["n"][li], dish, HR.address(ctx, d, lang), ", ".join([y["n"][li].split(",")[0] for y in d["i"] if not y["home"]][:6]) + SWEET[lang].get(d.get("c"), "")] for d in dishes.values()]
         j["x"] = x + j["x"]; open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
 

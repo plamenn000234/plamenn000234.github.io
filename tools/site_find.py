@@ -8,7 +8,8 @@ import site_look as LK
 
 # typed (regular expression, plain letters, a final s is allowed) : what the cards say; with = the typed words are replaced and read again,
 # with ! only these words count, whole: "easter" is not "Eastern", "app" is not "apple"
-EN = """lasagna:lasagne
+EN = """budget|cheap|cheaper:cheap|cheaper
+lasagna:lasagne
 shrimp:prawn
 prawn:shrimp
 eggplant:aubergine
@@ -81,7 +82,8 @@ plant based|meatless:vegan|vegetarian
 gluten free|coeliac|celiac:gluten free|without gluten
 dairy free|lactose free|without dairy:dairy free|without dairy
 high protein|protein:protein
-low calorie|low carb|diet:light|400 kcal
+low calorie|diet:light|400 kcal
+low carb:low carb|keto
 xmas:christmas
 thanks ?giving:thanksgiving
 super ?bowl|game day:wings|nachos
@@ -109,7 +111,8 @@ mani|cacahuate|cacahuete:cacahuete
 remolacha|betabel:remolacha
 calabacin(?:es)?|zapallito:calabacin
 batata|boniato|camote:boniato|batata
-crema|nata:nata|crema
+barat[oa]s?|economic[oa]s?:barat
+crema:crema|nata
 manteca|mantequilla:mantequilla
 res|vacuno|ternera|vaca:ternera|vacuno|buey
 puerco|cerdo|chancho:cerdo

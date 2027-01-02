@@ -23,8 +23,10 @@
     (b.length || g.length ? b : w).forEach(function (x) { g.push(own(x)); });
     return g;
   }
-  // "ham" must start a word, or it finds champagne; 5 is a whole word, or it finds week 50
-  function has(h, a) { return /^\d+$/.test(a) ? h.indexOf(" " + a + " ") >= 0 : h.indexOf(a.length < 4 ? " " + a : a) >= 0; }
+  // "ham" must start a word, or it finds champagne, "rice" finds price, "sage" finds sausage; the few short words that end others may stand inside (pancake, cornflour).
+  // 5 is a whole word, or it finds week 50
+  var IN = /^(cake|fish|nut|berry|dough|bread|sauce|cream|milk|flour|steak|beans|corn|suppe|salat|torte|fisch)s?$/;
+  function has(h, a) { return /^\d+$/.test(a) ? h.indexOf(" " + a + " ") >= 0 : h.indexOf((a.length < 6 && !IN.test(a) ? " " : "") + a) >= 0; }
   function any(h, g, start) { for (var i = 0; i < g.length; i++) if (has(h, (start ? " " : "") + g[i])) return true; return false; }
   function all(h, G, start) { for (var i = 0; i < G.length; i++) if (!any(h, G[i], start)) return false; return true; }
   function at(n, a) { var i = n.indexOf(" " + a), w = n.indexOf(" " + a + " "); return w == 0 ? 0 : i == 0 ? 1 : w > 0 ? 2 : i > 0 ? 3 : 9; }  // where the name has it: as the first word, inside, not at all
@@ -36,7 +38,10 @@
   function pick(list, q, G) {
     var o = [];
     for (var k = 0; k < list.length; k++) if (all(list[k][1], G)) o.push([rank(list[k][2], q, G), k]);
-    return o.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (z) { return list[z[1]][0]; });
+    o.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    // "chicken soup": with soups of that name to show, a week or an article that only mentions one stays out
+    if (o.length && o[0][0] < 6) o = o.filter(function (z) { return z[0] < 6 || !/^\/(es\/|de\/)?meal-prep\//.test(list[z[1]][0][2]); });
+    return o.map(function (z) { return list[z[1]][0]; });
   }
   // one letter wrong, missing, extra or swapped; two in a word of eight letters or more
   function near(a, b, max) {
