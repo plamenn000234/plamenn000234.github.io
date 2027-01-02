@@ -197,7 +197,7 @@ When you quote a card, link to its page: the grams scale on the page with ?p=<po
 # offline it serves what was saved with "Save offline" or seen before. ----------
 SW_JS = """const C="tq-saved-v1";self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==="navigate"||/\\.(css|js|woff2|webp)$/.test(new URL(r.url).pathname)))caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{if(m)c.put(r,res.clone())})).catch(()=>{});return res}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true})).then(m=>m||Response.error())))});
+e.respondWith(fetch(r).then(res=>{if(res.ok&&(r.mode==="navigate"||/\\.(css|js|woff2|webp)$/.test(new URL(r.url).pathname)))caches.open(C).then(c=>c.match(r,{ignoreSearch:true}).then(m=>{if(m)c.put(r,res.clone())})).catch(()=>{});return res}).catch(()=>caches.open(C).then(c=>c.match(r,{ignoreSearch:true})).then(m=>m||r.mode==="navigate"&&caches.open(C).then(c=>{const p=["/saved/","/es/guardados/"];if(new URL(r.url).pathname.startsWith("/es/"))p.reverse();return c.match(p[0]).then(x=>x||c.match(p[1]))}).then(x=>x||Response.error())||Response.error())))});
 """
 
 # ---------- 17: goals without cookies. One anonymous count per action, only from browsers that run JavaScript

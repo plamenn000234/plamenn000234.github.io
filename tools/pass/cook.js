@@ -110,7 +110,10 @@
       if (on) { if (window.caches) caches.open("tq-saved-v1").then(function (c) { c.delete(me); }).catch(function () {}); return; }
       if (window.tq1) tq1("site:save");
       if ("serviceWorker" in navigator && window.caches) navigator.serviceWorker.register("/sw.js").then(function () { return caches.open("tq-saved-v1"); }).then(function (c) {
-        var u = [me, es ? "/es/guardados/" : "/saved/"]; all("link[rel=stylesheet],script[src],main img").forEach(function (x) { var h = x.href || x.currentSrc || x.src; if (h && h.indexOf(location.origin) == 0 && u.indexOf(h) < 0) u.push(h); });
+        var sv = es ? "/es/guardados/" : "/saved/", u = [me, sv, "/img/dish/" + d.i + ".webp", "/img/big/pot.webp"]; all("link[rel=stylesheet],script[src],main img").forEach(function (x) { var h = x.href || x.currentSrc || x.src; if (h && h.indexOf(location.origin) == 0 && u.indexOf(h) < 0) u.push(h); });
+        performance.getEntriesByType("resource").forEach(function (x) { if (/\.woff2$/.test(x.name) && x.name.indexOf(location.origin) == 0) u.push(x.name); });
+        // the list page has a script of its own
+        fetch(sv).then(function (r) { return r.text(); }).then(function (t) { return Promise.all((t.match(/\/saved\.js\?v=\w+/g) || []).map(function (x) { return c.add(x); })); }).catch(function () {});
         return Promise.all(u.map(function (x) { return c.add(x).catch(function () {}); }));
       }).catch(function () {});
     });
