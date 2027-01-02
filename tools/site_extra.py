@@ -108,7 +108,7 @@ TR = {
     "Seared outside, raw centre": ("Sellado fuera, crudo dentro", "Außen angebraten, innen roh"), "Translucent, flakes slightly": ("Translúcido, se lamina un poco", "Glasig, blättert leicht"),
     "Opaque, flakes": ("Opaco, se lamina", "Opak, blättert"), "Opaque, flakes easily": ("Opaco, se lamina fácilmente", "Opak, blättert leicht"),
     "Steak 2–3 cm": ("Steak de 2–3 cm", "Steak 2–3 cm"), "Thick steak, tomahawk, picanha": ("Steak grueso, tomahawk, picaña", "Dickes Steak, Tomahawk, Picanha"),
-    "Chicken breast / thigh": ("Pechuga / contramuslo de pollo", "Hähnchenbrust / -schenkel"), "Pork neck, chops": ("Cabezada, chuletas de cerdo", "Schweinenacken, Koteletts"),
+    "Chicken breast / thigh": ("Pechuga / contramuslo de pollo", "Hähnchenbrust / -\u2060schenkel"), "Pork neck, chops": ("Cabezada, chuletas de cerdo", "Schweinenacken, Koteletts"),
     "Lamb rack": ("Costillar de cordero", "Lammkarree"), "Whole roast": ("Asado entero", "Ganzer Braten"), "15–20 min, loosely covered": ("15–20 min, tapado sin apretar", "15–20 Min., locker abgedeckt"),
 }
 
@@ -361,8 +361,8 @@ DONE_ROWS = {
 def calc_body(key, lang, learn, e):
     T = C_TXT[key][lang]; l = T["l"]; t = lambda s: e(tr(s, lang))
     if key == "cost":
-        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
-               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", "Food cost", "%")])}<h2>{l[6]}</h2>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
+        return f'<div class="calc" data-calc="cost"><div class="g2">{fld("c", l[0], 3.2)}{fld("v", l[1], 7 if lang == "de" else 10, "%")}</div>{fld("fc", l[2], 30, "%")}' \
+               f'{outs([("o1", l[3], ""), ("o2", l[4], ""), ("o3", l[5], ""), ("o0", {"de": "Wareneinsatz"}.get(lang, "Food cost"), "%")])}<h2>{l[6]}</h2>{fld("mp", l[3], 12)}{outs([("o4", l[7], "%"), ("o5", l[8], "")])}</div>'
     if key == "scale":
         return f'<div class="calc" data-calc="scale"><label class="f"><span>{l[0]}</span><textarea id="ing" rows="7" spellcheck="false">{e(T["ex"])}</textarea></label>' \
                f'<div class="g2">{fld("n0", l[1], 10, "", "1")}{fld("n1", l[2], 80, "", "1")}</div>' \
@@ -391,7 +391,7 @@ def calc_body(key, lang, learn, e):
     if key == "salt":
         dry = rows_of(learn, "salt-tables", 0); br = rows_of(learn, "salt-tables", 1)
         dc = lambda x: x if lang == "en" else re.sub(r"(\d)\.(\d)", r"\1,\2", x)
-        opts = [(f"0|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]), "") for r in dry] + [(f"1|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]) + " · " + l[2].split(" (")[0].lower(), "") for r in br]
+        opts = [(f"0|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]), "") for r in dry] + [(f"1|{mid(r[1])}|{dc(t(r[2]))}", t(r[0]) + " · " + dc(r[1]) + " · " + (l[2].split(" (")[0] if lang == "de" else l[2].split(" (")[0].lower()), "") for r in br]
         return f'<div class="calc" data-calc="salt">{sel("p", l[0], opts, 3)}<div class="g2">{fld("w", l[3], 1000, "g")}{fld("s", l[4], 1.0, "%")}</div>' \
                f'{sel("cv", l[5], [(1, l[6]), (1.5, l[7])])}{outs([("o1", l[8], "g"), ("o2", l[9], "g"), ("o3", l[10], "")])}</div>'
     if key == "lam":
@@ -504,7 +504,7 @@ GL = {
     "Chinois / Sieve": ("Chino / Colador", "Spitzsieb / Sieb"), "Mandoline / Blender / Robot coupe": ("Mandolina / Batidora / Robot coupe", "Gemüsehobel / Mixer / Robot Coupe"),
     "Vacuum packer": ("Envasadora al vacío", "Vakuumiergerät"), "Pass / Heat lamp": ("Pase / Lámpara de calor", "Pass / Wärmelampe"),
     "Beef tenderloin / Sirloin / Ribeye": ("Solomillo / Lomo bajo / Lomo alto (ribeye)", "Rinderfilet / Roastbeef / Entrecôte (Ribeye)"), "Pork neck / Pork loin / Belly": ("Cabezada / Lomo / Panceta de cerdo", "Schweinenacken / Schweinerücken / Bauch"),
-    "Lamb leg / Lamb rack": ("Pierna / Costillar de cordero", "Lammkeule / Lammkarree"), "Chicken breast / thigh / wings": ("Pechuga / Contramuslo / Alitas de pollo", "Hähnchenbrust / -schenkel / -flügel"),
+    "Lamb leg / Lamb rack": ("Pierna / Costillar de cordero", "Lammkeule / Lammkarree"), "Chicken breast / thigh / wings": ("Pechuga / Contramuslo / Alitas de pollo", "Hähnchenbrust / -\u2060schenkel / -flügel"),
     "Minced meat": ("Carne picada", "Hackfleisch"), "Bones / Stock / Broth": ("Huesos / Fondo / Caldo", "Knochen / Fond / Brühe"), "Sea bass / Sea bream / Trout / Salmon": ("Lubina / Dorada / Trucha / Salmón", "Wolfsbarsch / Dorade / Forelle / Lachs"),
     "Prawns / Mussels / Squid": ("Gambas / Mejillones / Calamar", "Garnelen / Miesmuscheln / Kalmar"), "White cheese / Yellow cheese": ("Queso fresco / Queso curado", "Weißkäse (Feta-Art) / Schnittkäse"),
     "Butter / Cream / Yoghurt": ("Mantequilla / Nata / Yogur", "Butter / Sahne / Joghurt"), "Flour / Breadcrumbs / Yeast": ("Harina / Pan rallado / Levadura", "Mehl / Semmelbrösel / Hefe"),
@@ -873,7 +873,7 @@ def build(ctx):
             else: link = f'<a class="btn p" href="{recipe_url[a["card"]]}">{CARD_LINK[lang]}: {e(names[a["card"]])}</a>'
             nxt = "".join(art_row(by_slug[x], lang) for x in ART_NEXT[a["en"]["slug"]].split())
             page(u, A.get("st", A["t"]) + " | Toquebook", A["d"], f'<p class="crumb"><a href="{sp("arts", lang)}">{sn("arts", lang)}</a></p><article class="art"><h1>{e(A["t"])}</h1><p class="lead">{e(A["d"])}</p>{body}</article>'
-                 f'<p>{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div><h2>{dict(en="Read next", es="Sigue leyendo", de="Weiterlesen")[lang]}</h2><ul class="list arl">{nxt}</ul>',
+                 f'<p class="np">{link}</p><div class="cta"><h2>{W[lang]["in_app"]}</h2><p>{W[lang]["app_read"]}</p>{buttons(lang=lang)}</div><div class="np"><h2>{dict(en="Read next", es="Sigue leyendo", de="Weiterlesen")[lang]}</h2><ul class="list arl">{nxt}</ul></div>',
                  ld, lang, {l: sp("arts", l) + a[l]["slug"] + "/" for l in LANGS})
             urls.append(u)
             lst += art_row(a, lang)
