@@ -2,7 +2,7 @@
 (function () {
   var lang = document.documentElement.lang, T = [], V = null;
   var SAY = { en: ["Nothing has all of these words.", "Results for", "The closest:"], es: ["Nada tiene todas estas palabras.", "Resultados para", "Lo más parecido:"], de: ["Kein Treffer mit allen Wörtern.", "Ergebnisse für", "Am nächsten:"] }[lang] || [];
-  var STOP = /^(and|with|the|of|an?|in|for|to|my|is|are|do|does|can|i|what|con|de|del|la|el|los|las|y|un|una|para|en|und|mit|der|die|das|ein|eine|fur)$/;
+  var STOP = /^(and|with|the|of|an?|in|for|to|my|is|are|do|does|can|i|what|con|de|del|la|el|los|las|y|un|una|para|en|und|mit|der|die|das|ein|eine|fur|por|pro|tonight|today|hoy|heute)$/;
   // no card has "easy" or "air fryer" in it, and a question is more than its subject: with no answer the search runs again without such words
   var FILL = / (air ?fryer|slow ?cooker|crock ?pot|instant ?pot|sheet ?pan|one ?pot|one ?pan|easy|quick|fast|simple|healthy|cheap|best|homemade|leftovers?|recipes?|dinners?|lunch(es)?|meals?|weeknight|ideas?|how|long|much|many|when|which|make|cook(ed|ing)?|keep|people|guests|for two|freidora( de aire)?|olla lenta|al horno|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|caser[oa]s?|recetas?|cenas?|comidas?|como|cuant[oa]s?|hacer|cocinar|rezepte?|einfach(e|es)?|schnell(e|es)?|gesund(e|es)?|wie|viel|lange|kochen|machen)(?= )/g;
 
@@ -18,7 +18,7 @@
   function groups(q) {
     var g = [], w, b;
     q = " " + q + " ";
-    T.forEach(function (r) { q = q.replace(r[0], r[3] || function (m) { g.push(own(m.trim()).concat(r[1])); return ""; }); });
+    T.forEach(function (r) { q = q.replace(r[0], r[3] || function (m) { g.push(r[4] || own(m.trim()).concat(r[1])); return ""; }); });
     w = q.split(" ").filter(Boolean); b = w.filter(function (x) { return !STOP.test(x); });
     (b.length || g.length ? b : w).forEach(function (x) { g.push(own(x)); });
     return g;
@@ -103,7 +103,7 @@
   F.table = function (j) {
     j.r.forEach(function (x) { x.i = j.d[x.pop()]; if (x[2][0] == "-") x[2] = F.slug(x[0]) + x[2]; });
     (j.x || []).concat(j.de || []).forEach(function (x) { if (x.length > 4) x.i = j.d[x[4]]; });
-    T = (j.s[lang] || j.s.en || []).map(function (r) { return [new RegExp(" (?:" + r[0] + ")(?:e?s)?(?= )", "g"), r[1].split("|"), r[0], r[1][0] == "=" && " " + r[1].slice(1)]; }); V = null;
+    T = (j.s[lang] || j.s.en || []).map(function (r) { return [new RegExp(" (?:" + r[0] + ")(?:e?s)?(?= )", "g"), r[1].split("|"), r[0], r[1][0] == "=" && " " + r[1].slice(1), r[1][0] == "!" && r[1].slice(1).split("|").map(function (w) { return w + " "; })]; }); V = null;
   };
   // the small drawing of a row
   F.pic = function (x) { return x.i ? '<img src="/img/' + (x.i.indexOf("t-") ? "dish/" + x.i : "tool/" + x.i.slice(2)) + '.webp" alt="" width="48" height="48" loading="lazy" decoding="async">' : ""; };
