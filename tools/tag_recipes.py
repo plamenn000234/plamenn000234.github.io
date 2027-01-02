@@ -6,6 +6,7 @@ Also moves the old "Bulgarian Classics" collection into "Adriatic & Balkan" (sub
 Usage: python3 tools/tag_recipes.py [--dry]
 """
 import json, re, sys, collections, os
+from index_file import write_index
 
 from tag_recipes_names import COURSES, MAINS, CUISINES  # noqa
 DRY = "--dry" in sys.argv
@@ -176,7 +177,7 @@ for r in D["r"]:
     cnt[COURSES[c]] += 1; mc[MAINS[m] if m >= 0 else "-"] += 1; rc[CUISINES[k] if k >= 0 else "International"] += 1
 print(cnt.most_common()); print(mc.most_common()); print(rc.most_common())
 if not DRY:
-    json.dump(D, open("index.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    write_index(D)
 if "--sample" in sys.argv:
     import random; random.seed(1)
     for ci, cn in enumerate(COURSES):

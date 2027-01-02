@@ -17,6 +17,7 @@ Run from the repo root after cards change (tools/add_recipes.py does it):
   python3 tools/week_data.py --show 40  print a random sample to read
 """
 import collections, json, os, random, re, sys
+from index_file import write_index
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -161,7 +162,7 @@ def main():
         random.seed(int(os.environ.get("SEED", 1)))
         for r, w in random.sample(rows, int(sys.argv[sys.argv.index("--show") + 1])): print(w, r[1][:60], "|", docs[r[0]].get("st", "")[:200])
     else:
-        json.dump(D, open("index.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        write_index(D)
     meals = [w for r, w in rows if (r[12] or [-1])[0] <= 5]
     print("changed", stale, "| all", collections.Counter(w[0] for _, w in rows), "| dishes", collections.Counter(w[0] for w in meals),
           "| freezer", sum(w[2] > 0 for w in meals), "| hours", sorted(collections.Counter(w[1] for w in meals).items()), "| plain name second", sum(w[4] for _, w in rows))

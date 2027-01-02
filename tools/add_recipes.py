@@ -23,6 +23,7 @@ Writes one HTML file per card to --html <dir> (Drive converts it to a Google Doc
 Usage: python3 tools/add_recipes.py [--dry] [--html DIR] [files…]
 """
 import json, re, sys, os, glob, hashlib, html, subprocess
+from index_file import write_index
 
 sys.path.insert(0, os.path.dirname(__file__))
 from nutrition import look
@@ -152,7 +153,7 @@ for slug, add in rjs.items():
     p = os.path.join(ROOT, "r", slug + ".json")
     d = json.load(open(p, encoding="utf-8")); d.update(add)
     json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-json.dump(D, open(os.path.join(ROOT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+write_index(D, os.path.join(ROOT, "index.json"))
 json.dump(tags, open(TP, "w"), separators=(",", ":"), sort_keys=True)
 subprocess.run([sys.executable, "tools/build_order_lines.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, "tools/tag_recipes.py"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
