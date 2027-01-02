@@ -139,7 +139,7 @@ def hub(ctx, h, lang, sets, card):
     rows = sorted(seen.values(), key=lambda x: h[4](x[1])); u = hub_url(h, lang); fit = [s for s in sets if all(h[3](d) for d in s["dishes"])]
     link = lambda s, d: HR.address(ctx, d, lang)
     keeps = lambda d: c["mon"].format(m=round(d["fz"] / 30)) if d["fz"] >= 45 else ("1 " + ("month" if li == 0 else "mes")) if d["fz"] else c["no"]
-    tr = "".join(f'<tr><td><a href="{link(s, d)}">{e(d["n"][li])}</a><small>{c["cols"][4]}: {keeps(d)}</small></td><td>{d["nu"][0]} g</td><td>{d["nu"][3]}</td><td>{mins(d["min"])}</td><td>{keeps(d)}</td></tr>' for s, d in rows)
+    tr = "".join(f'<tr><td><a href="{link(s, d)}"><img src="/img/dish/{d["art"]}.webp" alt="" width="48" height="48" loading="lazy" decoding="async">{e(d["n"][li])}</a><small>{c["cols"][4]}: {keeps(d)}</small></td><td>{d["nu"][0]} g</td><td>{d["nu"][3]}</td><td>{mins(d["min"])}</td><td>{keeps(d)}</td></tr>' for s, d in rows)
     n = len(rows)
     ctx["page"](u, HR.brand(t["h1"].format(n=n)), t["desc"].format(n=n),
                 f'<p class="crumb"><a href="{PATH[lang]}">{T[lang]["all"]}</a></p><h1>{t["h1"].format(n=n)}</h1><p class="lead">{t["p"]}</p>{hub_links(lang, h[0])}'
