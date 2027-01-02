@@ -9,6 +9,7 @@
   import { toast } from "../core/ui.svelte";
   import { CURS } from "../core/constants";
   import { fold } from "../core/util";
+  import { amount, decimalOf, priceRows } from "../core/amount";
   let { rid = "" }: { rid?: string } = $props();
   // svelte-ignore state_referenced_locally
   const r = rid ? byId.get(rid) : undefined;
@@ -40,12 +41,10 @@
   // Import: one product per line, "name; price; pack" (tab, ; or , between; pack optional), e.g. pasted from a supplier's price list.
   let imp = $state(false), txt = $state(""), miss = $state<string[]>([]);
   const byName = new Map(D.products.map((p) => [fold(p[0]).trim(), p[0]]));
-  const num = (x: string | undefined) => { const n = parseFloat(String(x ?? "").replace(/[^\d.,-]/g, "").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; };
   function doImport() {
     let ok = 0; const no: string[] = [];
-    for (const line of txt.split(/\r?\n/)) {
-      if (!line.trim()) continue;
-      const c = line.includes("\t") ? line.split("\t") : line.includes(";") ? line.split(";") : line.split(/,(?=\s*[\d€$£])/);
+    const rows = priceRows(txt), d = decimalOf(rows.flatMap((c) => c.slice(1))), num = (x?: string) => { const n = amount(x, d); return n > 0 ? n : 0; };
+    for (const c of rows) {
       const name = byName.get(fold(c[0]).trim()) ?? libName(c[0]), pv = num(c[1]), pk = num(c[2]);
       if (!name || !pv) { if (c[0].trim()) no.push(c[0].trim()); continue; }
       setNamed(prices.v, name, Math.round(pv * 100) / 100); if (pk) setNamed(packs.v, name, pk); ok++;

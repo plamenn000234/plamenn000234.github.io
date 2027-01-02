@@ -303,7 +303,7 @@ export async function svcPdf(list: Recipe[]) {
 type Tok = { t: string; b: boolean };
 const labelName = (n: string) => n.replace(/\s*\([^)]*\)/g, "").split(",")[0].replace(/\s+/g, " ").trim();
 async function ppdsIngr(d: Detail | null, depth = 0): Promise<Tok[][]> {
-  const { guessAlgs } = await import("./importer");
+  const { guessAlgs } = await import("./allergenWords");
   const m = new Map<string, { n: string; g: number; raw: string }>(), order: string[] = [];
   (d?.c || []).forEach((c) => c[2].forEach((x) => {
     const raw = String(x[0]).trim(); if (!raw || isYield(raw) || /^total\b/i.test(raw) || /\([A-Z]\)\s*$/.test(raw)) return;

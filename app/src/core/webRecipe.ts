@@ -3,7 +3,8 @@
 // keeps its amount in the name, so nothing of the page is lost, and the cook sees every line before saving.
 import { libName, type Mine } from "./catalog";
 import type { HomeData } from "./home";
-import { guessAlgs, type Draft } from "./importer";
+import { guessAlgs } from "./allergenWords";
+import type { Draft } from "./importer";
 import { fold } from "./util";
 
 export interface WebRecipe { name: string; y: string; ing: string[]; steps: string[]; by: string; url: string }
