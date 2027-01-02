@@ -124,7 +124,7 @@ OVERRIDE = {}
 for sec, unit, names in [
     (M, "kg", "Chuck roll Black Angus, trimmed|House coppa (cured)|House finocchiona (cured)"),
     (F, "kg", "Hamachi (yellowtail) collar|Red mullet, whole (AP)"),
-    (O, "L", "Absinthe|Amaretto|Aperol|Champagne brut|Crème de cassis|Green Chartreuse|Marc de Champagne|Pastis (anise spirit)|Pisco|Tequila blanco (100% agave)|Verjus|Cherry brandy|Orange bitters|Peach liqueur|Garlic-infused olive oil|Mineral water, 500 ml bottle"),
+    (O, "L", "Mezcal|Yellow Chartreuse|Amaro|Fernet|Crème de menthe, green|Crème de menthe, white|Crème de cacao, white|White port|Blue curaçao|Lime cordial|Gin|Ouzo|Prosecco|Stout|Armagnac|Tequila|Absinthe|Amaretto|Aperol|Champagne brut|Crème de cassis|Green Chartreuse|Marc de Champagne|Pastis (anise spirit)|Pisco|Tequila blanco (100% agave)|Verjus|Cherry brandy|Orange bitters|Peach liqueur|Garlic-infused olive oil|Mineral water, 500 ml bottle"),
     (O, "kg", "Unagi tare (house eel sauce)|Bajan seasoning (herbs, chilli, garlic, lime)|Plant beurre blanc|Calabrian chillies, crushed"),
     (V, "kg", "Bottle gourd (lauki), peeled|Broccoli stalks, peeled|Burdock root (gobo)|Cauliflower leaves & core|Clementines|Dandelion leaves, young|Elderflower heads|Lotus root|Lychees, peeled, stoned|Persimmon (kaki)|Rosehips, halved & deseeded|Spruce tips, young|Stinging nettle tops|Taro root|Watermelon rind, green skin removed"),
     (H, "kg", "Perilla leaves (kkaennip)|Lemon thyme, fresh|Lemon verbena, fresh|Chinese chives (garlic chives)"),

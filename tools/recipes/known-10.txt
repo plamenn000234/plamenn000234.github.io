@@ -34,7 +34,7 @@ Raspberries | 8
 Yield | 120
 1. Chill a coupe; juice the lemons per shift.
 2. Measure the gin, raspberry syrup, lemon juice and egg white into a shaker with a jigger.
-3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass.
+3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice (to ≈ −3 °C); double strain into the glass.
 4. Garnish with two raspberries on a pick.
 5. Allergens: eggs; 18+ only.
 6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
@@ -271,7 +271,7 @@ Red wine | 15
 Yield | 155
 1. Chill a rocks glass; juice the lemons per shift.
 2. Measure the bourbon, lemon juice, sugar syrup and egg white into a shaker with a jigger.
-3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass over fresh ice.
+3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice (to ≈ −3 °C); double strain into the glass over fresh ice.
 4. Pour the red wine slowly over the back of a spoon, just above the foam: it settles as a dark band.
 5. Allergens: eggs, sulphites; 18+ only.
 6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
@@ -368,7 +368,7 @@ Ginger beer (non-alcoholic) | 90
 Water absorbed from the ice | 15
 Limes | 8
 Yield | 180
-1. Chill a highball glass; juice the limes per shift.
+1. Chill a highball glass at 0–4 °C; juice the limes per shift.
 2. Fill the glass with cubed ice; measure in the tequila, crème de cassis and lime juice with a jigger.
 3. Top with the cold ginger beer; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lime wheel.
@@ -417,7 +417,7 @@ Yield | 230
 1. Chill a highball glass; juice the lemons and limes per shift.
 2. Measure the gin, lemon juice, lime juice, sugar syrup, cream, egg white, orange blossom water and vanilla into a shaker with a jigger.
 3. Shake the full minute of work in two rounds; the foam must stand 1 cm above the rim when the soda goes in.
-4. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass.
+4. Shake 15 s without ice for the foam, then 12 s hard with cubed ice (to ≈ −3 °C); double strain into the glass.
 5. Top with the cold soda; lift once with a bar spoon to keep the bubbles.
 6. Allergens: eggs, milk; 18+ only.
 7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
@@ -493,7 +493,7 @@ Aromatised white wine (Lillet Blanc) | 8
 Water absorbed from the ice | 27
 Lemon zest | 1
 Yield | 95
-1. Chill a small martini glass.
+1. Chill a small martini glass at 0–4 °C.
 2. Measure the gin, vodka and Lillet Blanc into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
 4. Stirred it stays clear; shaken, as in the novel, it is colder and cloudy. Ask the guest.
@@ -513,7 +513,7 @@ Angostura bitters | 2
 Water absorbed from the ice | 23
 Amarena cherries | 8
 Yield | 100
-1. Chill a small martini glass.
+1. Chill a small martini glass at 0–4 °C.
 2. Measure the Scotch, sweet vermouth and Angostura into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
 4. Garnish with a cherry on a pick.
@@ -532,7 +532,7 @@ Fernet | 5
 Water absorbed from the ice | 25
 Orange zest | 2
 Yield | 120
-1. Chill a small martini glass.
+1. Chill a small martini glass at 0–4 °C.
 2. Measure the gin, sweet vermouth and fernet into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
 4. Twist the orange zest over the drink and drop it in.
@@ -550,7 +550,7 @@ Whisky and honey liqueur | 25
 Water absorbed from the ice | 25
 Lemon zest | 1
 Yield | 95
-1. Chill a rocks glass.
+1. Chill a rocks glass at 0–4 °C.
 2. Measure the Scotch and whisky and honey liqueur into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
 4. Twist the lemon zest over the drink and drop it in.
@@ -567,7 +567,7 @@ Scotch whisky | 45
 Amaretto liqueur | 20
 Water absorbed from the ice | 25
 Yield | 90
-1. Chill a rocks glass.
+1. Chill a rocks glass at 0–4 °C.
 2. Measure the Scotch and amaretto into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
 4. Amaretto is made from apricot kernels or almonds: read the label before you tell a guest it is nut-free.
@@ -584,7 +584,7 @@ Vodka | 50
 Coffee liqueur | 20
 Water absorbed from the ice | 25
 Yield | 95
-1. Chill a rocks glass.
+1. Chill a rocks glass at 0–4 °C.
 2. Measure the vodka and coffee liqueur into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
 4. No declared allergens; 18+ only.
@@ -601,7 +601,7 @@ Crème de menthe, white | 20
 Water absorbed from the ice | 25
 Mint leaves | 1
 Yield | 95
-1. Chill a small martini glass.
+1. Chill a small martini glass at 0–4 °C.
 2. Measure the cognac and white crème de menthe into a mixing glass with a jigger.
 3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
 4. Garnish with one small mint leaf.
@@ -619,7 +619,7 @@ Sugar syrup 1:1 | 10
 Water absorbed from the ice | 30
 Mint leaves | 6
 Yield | 100
-1. Chill a julep cup or rocks glass; press the mint against the wall with the syrup, without tearing it.
+1. Chill a julep cup or rocks glass at 0–4 °C; press the mint against the wall with the syrup, without tearing it.
 2. Fill the glass with crushed ice; measure in the bourbon and sugar syrup with a jigger.
 3. Stir until the cup frosts outside, about 30 s; mound more crushed ice on top.
 4. Garnish with a mint bunch beside a short straw, so the nose meets the mint first.
@@ -637,7 +637,7 @@ Angostura bitters | 1
 Champagne brut | 100
 Sugar cubes | 4
 Yield | 111
-1. Chill a flute.
+1. Chill a flute at 0–4 °C.
 2. Put the sugar cube in the flute and soak it with the Angostura; add the cognac.
 3. Pour the champagne at 4–6 °C down the tilted glass in two goes: the cube makes it foam.
 4. Allergens: sulphites; 18+ only.
@@ -654,7 +654,7 @@ Water absorbed from the ice | 15
 Dark rum | 50
 Limes | 8
 Yield | 195
-1. Chill a highball glass; juice the limes per shift.
+1. Chill a highball glass at 0–4 °C; juice the limes per shift.
 2. Fill the glass with cubed ice; measure in the lime juice and ginger beer with a jigger.
 3. Pour the rum last, over the back of a spoon, so it stays on top as the storm.
 4. Garnish with a lime wheel.
@@ -672,7 +672,7 @@ Tonic water | 150
 Water absorbed from the ice | 15
 Limes | 8
 Yield | 215
-1. Chill a large wine glass; keep the tonic at 4 °C: warm tonic melts the ice and goes flat.
+1. Chill a large wine glass at 0–4 °C; keep the tonic at 4 °C: warm tonic melts the ice and goes flat.
 2. Fill the glass with cubed ice; measure in the gin with a jigger.
 3. Top with the cold tonic; lift once with a bar spoon to keep the bubbles.
 4. Garnish to match the gin: lime for a dry one, grapefruit or rosemary for a citrus one.
@@ -691,7 +691,7 @@ Cola | 120
 Water absorbed from the ice | 15
 Limes | 8
 Yield | 195
-1. Chill a highball glass; juice the limes per shift.
+1. Chill a highball glass at 0–4 °C; juice the limes per shift.
 2. Fill the glass with cubed ice; measure in the white rum and lime juice with a jigger.
 3. Top with the cold cola; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lime wheel.
@@ -710,7 +710,7 @@ Grapefruit juice, fresh | 30
 Water absorbed from the ice | 15
 Limes | 8
 Yield | 195
-1. Chill a highball glass; juice the grapefruit per shift.
+1. Chill a highball glass at 0–4 °C; juice the grapefruit per shift.
 2. Fill the glass with cubed ice; measure in the vodka, cranberry juice and grapefruit juice with a jigger.
 3. With pineapple in place of the grapefruit it is a Bay Breeze.
 4. Garnish with a lime wheel.
@@ -728,7 +728,7 @@ Orange juice, fresh | 110
 Water absorbed from the ice | 15
 Orange | 10
 Yield | 175
-1. Chill a highball glass; juice the oranges per shift.
+1. Chill a highball glass at 0–4 °C; juice the oranges per shift.
 2. Fill the glass with cubed ice; measure in the vodka and orange juice with a jigger.
 3. Garnish with half an orange slice.
 4. No declared allergens; 18+ only.
@@ -746,7 +746,7 @@ Water absorbed from the ice | 15
 Vanilla liqueur (Galliano) | 15
 Orange | 10
 Yield | 165
-1. Chill a highball glass; juice the oranges per shift.
+1. Chill a highball glass at 0–4 °C; juice the oranges per shift.
 2. Fill the glass with cubed ice; measure in the vodka and orange juice with a jigger.
 3. Float the Galliano over the back of a spoon; do not stir.
 4. Garnish with half an orange slice.
@@ -765,7 +765,7 @@ Water absorbed from the ice | 15
 Grenadine | 15
 Orange | 10
 Yield | 175
-1. Chill a highball glass; juice the oranges per shift.
+1. Chill a highball glass at 0–4 °C; juice the oranges per shift.
 2. Fill the glass with cubed ice; measure in the tequila and orange juice with a jigger.
 3. Pour the grenadine down the inside of the glass: it sinks and rises as the sunrise. Do not stir.
 4. Garnish with half an orange slice.
@@ -783,7 +783,7 @@ Orange juice, fresh | 120
 Water absorbed from the ice | 15
 Orange | 10
 Yield | 180
-1. Chill a highball glass; chill the oranges to 4 °C.
+1. Chill a highball glass at 0–4 °C; chill the oranges to 4 °C.
 2. Fill the glass with cubed ice; measure in the Campari and orange juice with a jigger.
 3. The juice must be fluffy: squeeze to order and whip 10 s with a stick blender or milk frother.
 4. Garnish with an orange wedge on the rim.
@@ -803,7 +803,7 @@ Water absorbed from the ice | 15
 Mint leaves | 3
 Limes | 8
 Yield | 180
-1. Chill a large wine glass; keep the prosecco and soda at 4–6 °C.
+1. Chill a large wine glass at 0–4 °C; keep the prosecco and soda at 4–6 °C.
 2. Fill the glass with cubed ice; measure in the elderflower cordial with a jigger.
 3. Top with the cold prosecco and soda; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a clapped mint sprig and a lime wheel.
@@ -822,7 +822,7 @@ Sparkling water | 30
 Water absorbed from the ice | 15
 Lemon | 10
 Yield | 180
-1. Chill a large wine glass; keep the limoncello in the freezer, the prosecco at 4–6 °C.
+1. Chill a large wine glass at 0–4 °C; keep the limoncello in the freezer, the prosecco at 4–6 °C.
 2. Fill the glass with cubed ice; measure in the limoncello with a jigger.
 3. Top with the cold prosecco and soda; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lemon slice.
@@ -841,7 +841,7 @@ Water absorbed from the ice | 15
 Orange | 10
 Mint leaves | 2
 Yield | 195
-1. Chill a large wine glass; keep the port and the tonic at 4–6 °C.
+1. Chill a large wine glass at 0–4 °C; keep the port and the tonic at 4–6 °C.
 2. Fill the glass with cubed ice; measure in the white port with a jigger.
 3. Top with the cold tonic; lift once with a bar spoon to keep the bubbles.
 4. Garnish with an orange slice and a mint sprig.
@@ -859,7 +859,7 @@ Lemon-lime soda | 140
 Water absorbed from the ice | 15
 Mint leaves | 3
 Yield | 225
-1. Chill a large wine glass; keep the sherry at 4–6 °C.
+1. Chill a large wine glass at 0–4 °C; keep the sherry at 4–6 °C.
 2. Fill the glass with cubed ice; measure in the dry sherry with a jigger.
 3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a mint sprig.
@@ -877,7 +877,7 @@ Lemon-lime soda | 120
 Water absorbed from the ice | 15
 Lemon | 10
 Yield | 255
-1. Chill a highball glass; chill the wine to 8 °C.
+1. Chill a highball glass at 0–4 °C; chill the wine to 8 °C.
 2. Fill the glass with cubed ice; measure in the red wine with a jigger.
 3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
 4. Young, unoaked red only: oak turns bitter with the soda.
@@ -897,7 +897,7 @@ Water absorbed from the ice | 30
 Orange | 20
 Raspberries | 8
 Yield | 135
-1. Chill a highball glass; press one orange slice with the syrup in the glass.
+1. Chill a highball glass at 0–4 °C; press one orange slice with the syrup in the glass.
 2. Fill the glass with crushed ice; measure in the dry sherry and sugar syrup with a jigger.
 3. Churn with a bar spoon 10 s; top up with crushed ice.
 4. Garnish with an orange slice and two raspberries; serve with a straw.
@@ -917,7 +917,7 @@ Lager beer, chilled | 300
 Water absorbed from the ice | 14
 Chilli-lime salt | 3
 Yield | 350
-1. Chill a pint glass; juice the limes per shift; rim half the glass with lime and chilli salt.
+1. Chill a pint glass at 0–4 °C; juice the limes per shift; rim half the glass with lime and chilli salt.
 2. Fill the glass with cubed ice; measure in the lime juice, Worcestershire sauce and Tabasco with a jigger.
 3. Top with the cold lager; lift once with a bar spoon to keep the bubbles.
 4. Worcestershire contains fish (anchovy), often barley malt vinegar or soy: check the label.
@@ -936,7 +936,7 @@ Sparkling water | 130
 Water absorbed from the ice | 15
 Limes | 8
 Yield | 220
-1. Chill a highball glass; juice the limes per shift.
+1. Chill a highball glass at 0–4 °C; juice the limes per shift.
 2. Fill the glass with cubed ice; measure in the tequila and lime juice with a jigger.
 3. Top with the cold soda; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lime wheel.
@@ -956,7 +956,7 @@ Ginger ale | 120
 Water absorbed from the ice | 14
 Limes | 8
 Yield | 195
-1. Chill a highball glass; juice the limes per shift.
+1. Chill a highball glass at 0–4 °C; juice the limes per shift.
 2. Fill the glass with cubed ice; measure in the pisco, lime juice and Angostura with a jigger.
 3. Top with the cold ginger ale; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lime wheel.
@@ -980,7 +980,7 @@ Cola | 50
 Water absorbed from the ice | 15
 Lemon | 10
 Yield | 180
-1. Chill a highball glass; juice the lemons per shift.
+1. Chill a highball glass at 0–4 °C; juice the lemons per shift.
 2. Fill the glass with cubed ice; measure in the vodka, gin, white rum, tequila, orange liqueur, lemon juice and sugar syrup with a jigger.
 3. Top with the cold cola; lift once with a bar spoon to keep the bubbles.
 4. Five pours make a strong drink: measure each one and serve one per guest per order.
@@ -1001,7 +1001,7 @@ Cranberry juice | 50
 Water absorbed from the ice | 15
 Orange | 10
 Yield | 175
-1. Chill a highball glass; juice the oranges per shift.
+1. Chill a highball glass at 0–4 °C; juice the oranges per shift.
 2. Fill the glass with cubed ice; measure in the vodka, peach liqueur, orange juice and cranberry juice with a jigger.
 3. The cranberry goes in last, for the two-colour look.
 4. Garnish with half an orange slice.
@@ -1021,7 +1021,7 @@ Lemon-lime soda | 110
 Water absorbed from the ice | 15
 Lemon | 10
 Yield | 195
-1. Chill a highball glass; juice the lemons per shift.
+1. Chill a highball glass at 0–4 °C; juice the lemons per shift.
 2. Fill the glass with cubed ice; measure in the vodka, blue curaçao and lemon juice with a jigger.
 3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
 4. Garnish with a lemon slice.
@@ -1037,7 +1037,7 @@ tag Drinks / - / French
 Crème de cassis | 10
 Champagne brut | 110
 Yield | 120
-1. Chill a flute.
+1. Chill a flute at 0–4 °C.
 2. Pour the cassis first, then the champagne at 6–8 °C down the tilted glass: it mixes without a spoon.
 3. For a Kir use the same weight of dry white wine, 8 °C, in a small wine glass.
 4. Allergens: sulphites; 18+ only.
@@ -1051,7 +1051,7 @@ tag Drinks / - / Central & Northern Europe
 Stout | 75
 Champagne brut | 75
 Yield | 150
-1. Chill a flute.
+1. Chill a flute at 0–4 °C.
 2. Pour the stout at 6 °C to half the glass and let the foam settle.
 3. Add the champagne at 4–6 °C over the back of a spoon: two layers.
 4. Allergens: gluten, sulphites; 18+ only.
@@ -1132,7 +1132,7 @@ Limes | 50
 Sugar | 10
 Water absorbed from the ice | 30
 Yield | 150
-1. Chill a rocks glass; muddle the lime, cut into 8 wedges without the white core, with the sugar in the glass, 6–8 presses.
+1. Chill a rocks glass at 0–4 °C; muddle the lime, cut into 8 wedges without the white core, with the sugar in the glass, 6–8 presses.
 2. Fill the glass with crushed ice; measure in the vodka with a jigger.
 3. Press only until the juice runs: the white pith makes the drink bitter.
 4. No declared allergens; 18+ only.
@@ -1208,7 +1208,7 @@ Coffee liqueur | 20
 Irish cream liqueur | 20
 Orange liqueur | 20
 Yield | 60
-1. Chill a shot glass.
+1. Chill a shot glass at 0–4 °C.
 2. Pour the coffee liqueur first; lay the Irish cream on it over the back of a spoon, then the orange liqueur: heaviest at the bottom.
 3. Serve it unlit: a burning shot is a burn and fire risk.
 4. Allergens: milk; 18+ only.
@@ -1245,7 +1245,7 @@ Water absorbed from the ice | 15
 Celery salt | 2
 Celery stalk | 20
 Yield | 225
-1. Chill a highball glass; rim half the glass with lime and celery salt.
+1. Chill a highball glass at 0–4 °C; rim half the glass with lime and celery salt.
 2. Fill the glass with cubed ice; measure in the vodka, tomato and clam juice, lime juice, Worcestershire sauce and Tabasco with a jigger.
 3. Worcestershire contains fish (anchovy), often barley malt vinegar or soy: check the label.
 4. Garnish with a celery stalk.
@@ -1263,7 +1263,7 @@ Prosecco | 60
 Vodka | 15
 Mint leaves | 1
 Yield | 155
-1. Chill a flute; chill a steel bowl to −18 °C.
+1. Chill a flute at 0–4 °C; chill a steel bowl to −18 °C.
 2. Whisk the sorbet with the vodka in the cold bowl until smooth; fold in the prosecco at 4 °C in three parts.
 3. Pour at once: after 5 min it splits.
 4. Garnish with a small mint leaf.
