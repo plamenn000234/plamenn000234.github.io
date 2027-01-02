@@ -9,7 +9,7 @@
     if (g >= 10) return Math.round(g) + " g";
     return (Math.round(g * 10) / 10).toLocaleString(L) + " g";
   }
-  function grams() { box.querySelectorAll("[data-h]").forEach(function (b) { b.textContent = amount(+b.dataset.h * n / 2); }); box.querySelectorAll(".np").forEach(function (b) { b.textContent = n; }); }
+  function grams() { box.querySelectorAll("[data-h]:not(a)").forEach(function (b) { b.textContent = amount(+b.dataset.h * n / 2); }); box.querySelectorAll(".np").forEach(function (b) { b.textContent = n; }); }
   function set(v, quiet) {
     n = v; var pro = v > 12;
     H.classList.toggle("pro", pro);
@@ -32,6 +32,6 @@
   fetch(south ? wk.dataset.src.replace(".json", "-south.json") : wk.dataset.src).then(function (r) { return r.json(); }).then(function (j) {
     var hold = D.createElement("div"); hold.innerHTML = j.stage[now - 1]; wk.replaceWith(hold.firstElementChild);
     var nx = D.querySelector("[data-next]"); if (nx) nx.innerHTML = j.next[now - 1];
-    if (!H.classList.contains("pro")) grams(); else box.querySelectorAll("[data-h]").forEach(function (b) { b.textContent = amount(+b.dataset.h * 2); });
+    if (!H.classList.contains("pro")) grams(); else box.querySelectorAll("[data-h]:not(a)").forEach(function (b) { b.textContent = amount(+b.dataset.h * 2); });
   }).catch(function () {});
 })();

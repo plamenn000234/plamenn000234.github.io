@@ -9,12 +9,15 @@ Styles and scripts are plain files in tools/pass/: pass.css goes last into s.css
 import html, json, os, re, shutil
 from concurrent.futures import ThreadPoolExecutor
 
+import home_art
 import site_extra as X
 import site_global as G
 import site_home as HR
 import site_saved as SV
 import site_sets as SE
+import site_look as LK
 import site_year as Y
+import site_press as PR
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pass")
 
@@ -136,7 +139,7 @@ HT = {
                lib="La biblioteca", libp="{n} fichas técnicas en español, abiertas para todos. Busca por plato, producto o cocina.", libs="Buscar entre {n} fichas", liba="Todas las colecciones", libg=[("Cocinas", "cuisine"), ("Platos", "dish"), ("Pastelería y pan", "pastry"), ("Eventos", "event")],
                app="Llévala a los fogones", appp="La app gratis ajusta la receta, escribe una sola lista de la compra o de pedido y canta los pasos con temporizadores. Funciona sin conexión.", appi=("La app: una semana de cenas", "La app: la lista de la compra"),
                kit="¿Necesitas fichas para tu carta?", kitp="Envía tu carta y recibe fichas técnicas profesionales, con escandallo y alérgenos. Las 5 primeras son gratis."),
-    "de": dict(h1="Rezepturen in Gramm, von zwanzig bis zweihundert Gästen", q="Für wie viele kochst du?", pro="",
+    "de": dict(h1="Rezepturen in Gramm, für zwanzig bis zweihundert Gäste", q="Für wie viele kochst du?", pro="",
                ph="{n} Rezepturen, die deinen Gästen folgen", pp="Gramm, Temperaturen, HACCP-Punkte und 14 Allergene auf jeder Karte. Ändere die Zahl, und jede Zeile folgt. Die Rezepturen sind auf Englisch.", browse="Rezepturen ansehen", event="Event planen",
                ban="Ein Event für <span class=\"np2\">80</span>", banp="Menüs mit Mengen, Bestellliste und Produktionsplan nach Tagen (Englisch).", bl=[("Hochzeitsbankett", "/plan/wedding-banquet-120-guests/"), ("Buffet", "/plan/buffet-dinner-100-guests/"), ("Canapé-Empfang", "/plan/canape-reception-100-guests/"), ("Alle Event-Planer", "/plan/")],
                cal="Nachrechnen", calp="Küchenrechner, die sofort offen sind, ohne Anmeldung.",
@@ -145,7 +148,7 @@ HT = {
                kit="Rezepturen für deine eigene Karte?", kitp="Schick deine Karte und bekomme professionelle Rezepturen mit Wareneinsatz und Allergenen. Die ersten 5 sind kostenlos."),
 }
 NUM = {"home": (2, 4, 6, 8), "pro": (20, 40, 80, 200)}
-TOOL_PIC = {"cost": "cost", "scale": "yield", "trim": "ratios", "yield": "doneness", "conv": "convert", "pans": "pans", "salt": "salt", "done": "doneness", "lam": "pastry", "bak": "bakers", "cool": "shelf"}
+TOOL_PIC = X.TOOL_PIC
 SHELF = {  # one or two words under a tool on the shelf
     "en": dict(cost="Food cost", scale="Recipe scaler", trim="Gross and net", conv="Units", pans="Pans and trays", salt="Brine and salt", done="Doneness", lam="Lamination", bak="Baker's %", cool="Cooling", **{"yield": "Cooking yield"}),
     "es": dict(cost="Escandallo", scale="Escalar recetas", trim="Bruto y neto", conv="Unidades", pans="Bandejas GN", salt="Salmueras", done="Punto de cocción", lam="Laminado", bak="% panadero", cool="Enfriamiento", **{"yield": "Rendimiento"}),
@@ -193,6 +196,13 @@ def next_four(w, order, by, lang):
                    for k in [(w + i) % 52 + 1 for i in range(4)] for s in [by[order[k - 1]]])
 
 
+# the collections are in English, the German front page says what is in them
+COLL_DE = {"pan-asian": "Panasiatisch", "italian": "Italienisch", "french": "Französisch", "adriatic-balkan": "Adria und Balkan", "latin-american": "Lateinamerikanisch", "greek": "Griechisch", "indian": "Indisch", "middle-eastern": "Naher Osten",
+           "eastern-european": "Osteuropäisch", "turkish": "Türkisch", "german-austrian": "Deutsch und österreichisch", "vegetarian-mains": "Vegetarische Hauptgerichte", "sauces": "Saucen", "breakfast": "Frühstück", "seafood-raw-bar": "Fisch und Meeresfrüchte",
+           "sides": "Beilagen", "soups": "Suppen", "game": "Wild", "main-courses": "Hauptgerichte", "salads": "Salate", "starters": "Vorspeisen", "patisserie-boutique": "Pâtisserie", "gelato-frozen-desserts": "Gelato und Eisdesserts", "bakery-bread": "Brot und Gebäck",
+           "gluten-free-bakery-pastry": "Glutenfrei backen", "a-la-carte-plated-desserts": "Tellerdesserts à la carte", "asian-patisserie": "Asiatische Pâtisserie", "celebration-wedding-cakes": "Fest- und Hochzeitstorten", "viennoiserie-lab": "Viennoiserie",
+           "plated-banquet-wedding": "Bankett und Hochzeit", "modern-fine-dining": "Moderne Spitzenküche", "island-resort": "Inselhotel", "bowl-food-flying-dishes": "Bowls und Flying Buffet", "staff-canteen": "Personalkantine", "modern-bistro": "Modernes Bistro",
+           "festive-holidays": "Feste und Feiertage"}
 def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
     """groups: {kind: [(name, address, count)]} of the collections. ticket: the HTML of the Béarnaise ticket (build_site.py)."""
     t = HT[lang]; px = "" if lang == "en" else "/" + lang; T = TOP[lang]
@@ -216,16 +226,17 @@ def home_body(lang, ctx, ticket, groups, n_rec, n_col, apps, countdown):
               f'<p class="ln"><a href="{Y.PATH[lang]}">{t["all"]}</a><a href="{T["home"][0]}">{t["more"]}</a><a href="{HR.PATHS[lang]}">{t["single"].format(n=ctx["n_home"])}</a></p></section>')
         din = "".join(f'<li><a href="{HR.address(ctx, d, lang)}"><img src="/img/big/{d["art"]}.webp" alt="" width="520" height="520" loading="lazy" decoding="async"><b>{e(d["n"][0 if lang == "en" else 1])}</b><small>{HR.mins(d["min"])}</small></a></li>' for d in ctx["tonight"])
         nx += f'<section class="shf din"><div class="sh"><h2>{t["din"]}</h2><p>{t["dinp"]}</p></div><div class="shw2"><ul>{din}</ul></div></section>'
-    cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{e(n)} <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
+    if lang == "de": groups = {k: [(COLL_DE.get(u.strip("/").split("/")[-1], n), u, c) for n, u, c in g] for k, g in groups.items()}
+    cols = "".join(f'<div><h3>{h}</h3><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{coll_pic(u)}<span>{e(n)}</span> <small>{c}</small></a></li>" for n, u, c in groups[k][:9])}</ul></div>' for h, k in t["libg"] if groups.get(k))
     lib = (f'<section class="lb bleed"><div class="w"><div class="sh"><h2>{t["lib"]}</h2><p>{t["libp"].format(n=n_rec, c=n_col)}</p><button class="ms" type="button" data-search=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>{t["libs"].format(n=n_rec)}</button></div>'
            f'<div class="lbc">{cols}</div><p class="ln"><a href="{T["lib"][0]}">{t["liba"]}</a></p></div></section>')
     shelf = "".join(f'<li><a href="{u}"><img src="/img/big/t-{TOOL_PIC[k]}.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><b>{e(SHELF[lang].get(k) or n)}</b></a></li>' for k, (u, n) in ci.items())
     calc = f'<section class="shf"><div class="sh"><h2>{T["calc"][1]}</h2><p>{t["calp"]}</p></div><div class="shw2"><ul>{shelf}</ul></div></section>'
-    end = (f'<section class="two2"><div class="ap"><div><h2>{t["app"]}</h2><p>{t["appp"]}</p>{apps}</div><span class="ph"><img src="/img/app-week.webp" alt="{t["appi"][0]}" width="560" height="901" loading="lazy" decoding="async"><img src="/img/app-shop.webp" alt="{t["appi"][1]}" width="560" height="901" loading="lazy" decoding="async"></span></div><div><h2>{t["kit"]}</h2><p>{t["kitp"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div></section>')
+    end = (f'<section class="two2"><div class="ap"><div><h2>{t["app"]}</h2><p>{t["appp"]}</p>{apps}</div>{PR.phones(lang, t["appi"], " loading=\"lazy\"")}</div><div><h2>{t["kit"]}</h2><p>{t["kitp"]}</p><div class="acts"><a class="btn p" href="{px}/services/?k=0#enq">{G.KIT[lang]["free"][4]}</a><a class="btn" href="{px}/services/">{G.KIT_NAME[lang]}</a></div></div></section>')
     return hero + nx + lib + calc + f'<div class="cdx">{countdown}</div>' + end + '<script src="/s.js" defer></script><script src="/home.js" defer></script><script src="/fuego/f.js" defer></script><script src="/fuego/ui.js" defer></script>'
 
 
-_HOT = re.compile(r"(?:(?:[≥≤]|&[lg]t;)[\s\u00a0]?)?\d[\d½¼¾⅓⅔.,]*(?:(?: ?[–-] ?| to | a )\d[\d½¼¾⅓⅔.,]*)?[\s\u00a0](?:°C|minutes?|minutos?|min|hours?|horas?|h)(?![\wáéíóú])|[½¼¾][\s\u00a0](?:hour|hora|h)\b")
+_HOT = re.compile(r"(?:(?:[≥≤]|&[lg]t;)[\s\u00a0]?)?\d[\d½¼¾⅓⅔.,]*(?:(?: ?[–-] ?| to | a )\d[\d½¼¾⅓⅔.,]*)?[\s\u00a0](?:°C|minutes?|minutos?|min|(?:hours?|horas?|h)(?:[\s\u00a0](?:and |y )?\d+[\s\u00a0]min(?:utes?|utos?)?)?)(?![\wáéíóú])|[½¼¾][\s\u00a0](?:hour|hora|h)\b")
 
 
 def hot(text):
@@ -233,11 +244,17 @@ def hot(text):
     return _HOT.sub(lambda m: f"<b>{m.group(0)}</b>", text)
 
 
+def coll_pic(u):
+    """The small drawing of a collection, by its address."""
+    k = LK.ART["folders"].get(u.strip("/").split("/")[-1])
+    return LK.small_pic(k, 44) if k else ""
+
+
 def index_row(card):
     """A collection tile as a line of the index: the name and the number of cards."""
     u, n = re.search(r'href="([^"]+)"', card).group(1), re.search(r"<small>([\d,.]+)", card).group(1)
     pic = re.search(r'src="([^"]+)"', card).group(1)
-    return f'<li><a href="{u}"><img src="{pic}" alt="" width="36" height="36" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
+    return f'<li><a href="{u}"><img src="{pic}" alt="" width="44" height="44" loading="lazy" decoding="async">{re.search(r"<b>(.*?)</b>", card).group(1)}<small>{n}</small></a></li>'
 
 
 def big_pictures(root, out):
@@ -271,7 +288,7 @@ def big_pictures(root, out):
         p = p.crop(ink(p)); k = 520 / max(p.size); p = p.resize((round(p.width * k), round(p.height * k)), Image.LANCZOS)
         im = white((520, 520)); im.paste(p, ((520 - p.width) // 2, (520 - p.height) // 2))
         cut_out(im, os.path.join(root, "img/dish", f[:-8] + ".webp")).save(os.path.join(dst, f[:-8] + ".webp"), "WEBP", quality=70, method=4)
-    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg"))))
+    with ThreadPoolExecutor(os.cpu_count()) as pool: list(pool.map(tool, sorted(os.listdir(big)))); list(pool.map(dish, sorted(f for f in os.listdir(src) if f.endswith("-1x1.jpg") and not os.path.exists(os.path.join(root, home_art.CARDS, f[:-8] + ".webp")))))
 
 
 FOOT = {"en": ("At home", "Recipes", "Kitchen tools", "Learn", "Toquebook"), "es": ("En casa", "Fichas", "Herramientas", "Aprender", "Toquebook"), "de": ("Zu Hause", "Rezepturen", "Werkzeuge", "Lernen", "Toquebook")}

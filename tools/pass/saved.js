@@ -23,4 +23,5 @@
     b.onclick = function () { l.splice(last[0], 0, last[1]); keep(); say.textContent = ""; draw(); }; say.appendChild(b); b.focus();
   }
   draw();
+  if (!/^\/(saved|es\/guardados)\//.test(location.pathname)) say.textContent = box.dataset.off;  // sw.js shows this page for one that is not on the phone
 })();
