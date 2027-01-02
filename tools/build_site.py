@@ -1047,6 +1047,8 @@ def main():
             if f == "ing.json": ING = dd
             elif f == "collections.json": ESF = dd
             else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
+        import build_es_names
+        ING = build_es_names.names()  # ing.json and es_names.txt, the same names as in the app
     # a Spanish name reads "Dish · what it is · Salsa fresca": the parts are shown joined by commas, so the third one starts in lower case
     # unless the cards write the word with a capital inside a sentence (Navidad, Yucatán)
     tx_ = json.dumps(list(ES.values()), ensure_ascii=False)

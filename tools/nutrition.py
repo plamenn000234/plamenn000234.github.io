@@ -8,6 +8,25 @@ import re
 
 T = [
     # ---- 10.12.2026 service pack ----
+    (r"^(?:dried soybeans|soybeans, dried)", 36, 20, 15, [6], 2),
+    (r"^(?:dried green peas|marrowfat peas, dried)", 22, 1.5, 50, [], 2),
+    (r"^lentils, cooked", 9, 0.4, 20, [], 2),
+    (r"^calf's feet", 7, 1.5, 0, [], 0),
+    (r"^cannelloni sheets", 12.5, 1.5, 72, [1], 2),
+    (r"^sponge cake, plain", 7, 8, 55, [1, 3], 1),
+    (r"^fresh white beans", 9, 0.6, 22, [], 2),
+    (r"^butifarra", 18, 24, 1, [], 0),
+    (r"^corn chips", 6.5, 33, 56, [], 2),
+    (r"^american cheese", 18, 25, 8, [7], 1),
+    (r"^marinara|^pizza sauce", 1.5, 3, 8, [], 2),
+    (r"^meat ravioli", 11, 7, 36, [1, 3, 7], 0),
+    (r"^potato tots", 2, 9, 26, [], 2),
+    (r"^dried currants", 3, 0.3, 75, [], 2),
+    (r"^sun-?dried tomatoes", 5, 12, 20, [], 2),
+    (r"jelly, set \(gelatine", 1.3, 0, 15, [], 0),
+    (r"^pigeon peas.*cooked", 6.8, 0.4, 20, [], 2),
+    (r"^pigeon peas", 7.2, 1.6, 19, [], 2),
+    (r"^aged cheese", 27, 33, 2, [7], 1),
     (r"^dried broad beans", 26, 1.5, 58, [], 2),
     (r"^broad beans, shelled", 6, 0.6, 12, [], 2),
     (r"^curry powder", 12, 10, 45, [10], 2),
@@ -344,6 +363,7 @@ T = [
     (r"^chipolatas?", 14, 25, 6, [1], 0),
     (r"^crab apples?", 0.4, 0.3, 20, [], 2),
     (r"^damsons?", 0.5, 0, 10, [], 2),
+    (r"^kangaroo", 22, 1.5, 0, [], 0),
     (r"^venison|^wild boar|^hare\b", 21, 4, 0, [], 0),
     (r"^cavolo nero", 3, 0.7, 5, [], 2),
     (r"^redcurrant jelly|^rowan jelly|^crab apple jelly", 0.2, 0, 65, [], 2),
@@ -511,6 +531,16 @@ T = [
     (r"^gundruk", 20, 2, 35, [], 2),
     (r"^bryndza", 18, 22, 1, [7], 1),
     (r"^bor[sș] \(fermented", 0.5, 0.1, 2, [1], 2),
+    (r"^shiitake, dried|^dried shiitake", 10, 1, 65, [], 2),
+    (r"^ricotta", 9, 11, 4, [7], 1),
+    (r"^salmon fillet, farmed", 20, 14, 0, [4], 0),
+    (r"^liver pate", 13, 26, 3, [], 0),
+    (r"^suckling pig", 18, 16, 0, [], 0),
+    (r"^floury potato", 2, 0.1, 17, [], 2),
+    (r"lavashana", 2, 1, 70, [], 2),
+    (r"^(?:house )?gf (?:plain |bread )?flour", 6, 1.5, 78, [], 2),
+    (r"^apple butter", 0.4, 0.3, 42, [], 2),
+    (r"^plant-based butter", 0.3, 79, 0.5, [], 2),
     (r"^dried osmanthus", 0, 0, 0, [], 2),
     (r"^luncheon meat", 13, 27, 3, [], 0),
     (r"^mangetout|^snow peas", 2.8, 0.2, 7.5, [], 2),
@@ -531,7 +561,7 @@ T = [
     (r"^starter culture", 0, 0, 0, [], 2),
     (r"john dory|pollack|pollock", 18, 0.9, 0, [4], 0),
     (r"^maroilles", 20, 28, 0, [7], 0),
-    (r"^fromage blanc", 8, 3, 4, [7], 0),
+    (r"^fromage blanc", 8, 3, 4, [7], 1),
     (r"^chervil, fresh$", 3, 0.5, 5, [], 0),
     (r"^black truffle$", 6, 0.5, 6, [], 0),
     (r"^ice cream, vanilla", 3.5, 11, 24, [7], 2),
@@ -663,7 +693,7 @@ T = [
     (r"baking soda|bicarbonate|baking powder", 0, 0, 25, [], 2),
     (r"^yeast|dry yeast|dried yeast|fresh yeast", 40, 7, 18, [], 2),
     (r"gelatin", 86, 0, 0, [], 0),
-    (r"black pepper|white pepper|mixed spice|baharat|banga spice|beletete|berbere|mitmita|bouillon powder|curry leaves|hibiscus|locust bean|\biru\b|advieh|ras el hanout|bzar|hawaij|curry powder|mahlab|\bginger\b(?! ?bread| biscuit)|pul biber|nigella|peppercorn|allspice|cumin|coriander seed|caraway|fenugreek|savory|sharena|chubritsa|oregano, dried|thyme, dried|bay lea|cloves|nutmeg|cinnamon|star anise|anise seed|aniseed|cardamom|paprika|chilli flakes|chili flakes|cayenne|turmeric|mint, dried|dried mint|fennel seed|mustard seed|\bmace\b|ginger, ground|ground ginger|juniper|quatre [ée]pices|sumac|saffron", 12, 10, 45, [], 2),
+    (r"black pepper|white pepper|pepperberry|mixed spice|baharat|banga spice|beletete|berbere|mitmita|bouillon powder|curry leaves|hibiscus|locust bean|\biru\b|advieh|ras el hanout|bzar|hawaij|curry powder|mahlab|\bginger\b(?! ?bread| biscuit)|pul biber|nigella|peppercorn|allspice|cumin|coriander seed|caraway|fenugreek|savory|sharena|chubritsa|oregano, dried|thyme, dried|bay lea|cloves|nutmeg|cinnamon|star anise|anise seed|aniseed|cardamom|paprika|chilli flakes|chili flakes|cayenne|turmeric|mint, dried|dried mint|fennel seed|mustard seed|\bmace\b|ginger, ground|ground ginger|juniper|quatre [ée]pices|sumac|saffron", 12, 10, 45, [], 2),
     (r"vanilla", 0, 0, 13, [], 2),
     # ---- herbs / greens ----
     (r"\b(?:parsley|dill|coriander|cilantro|mint|basil|chives|lovage|borage|chervil|burnet|tarragon|thyme|rosemary|sage|marjoram|oregano|devesil)\b", 3, 0.6, 6, [], 2),
@@ -866,6 +896,51 @@ T = [
     (r"vegetable stock", 0.5, 0.2, 1, [9], 2),
 ]
 _C = [(re.compile(p, re.I), pr, fa, ca, al, di) for p, pr, fa, ca, al, di in T]
+
+
+# Bar cards (course Drinks): per 100 g as poured, g of alcohol in the last column (7 kcal each). Syrups and liqueurs by label averages.
+_BAR = [(re.compile(rx), *v) for rx, *v in [
+    (r"^water absorbed|^sparkling water", 0, 0, 0, [], 2, 0),
+    (r"bitters$", 0, 0, 5, [], 2, 37),
+    (r"^irish cream", 3, 13, 20, [7], 1, 13.5),
+    (r"^absinthe", 0, 0, 0, [], 2, 58),
+    (r"^(yellow|green) chartreuse", 0, 0, 27, [], 1, 34),
+    (r"maraschino|^orange liqueur|bénédictine|curaçao|galliano|whisky and honey liqueur", 0, 0, 29, [], 2, 29),
+    (r"crème de|coffee liqueur|limoncello|cherry brandy", 0, 0, 37, [], 2, 18),
+    (r"amaretto|amaro$|fernet", 0, 0, 27, [], 2, 24),
+    (r"violet|raspberry liqueur|passion fruit liqueur|peach liqueur|elderflower liqueur", 0, 0, 28, [], 2, 15),
+    (r"^campari", 0, 0, 24, [], 2, 19),
+    (r"^aperol", 0, 0, 24, [], 2, 8.5),
+    (r"^(gin|vodka|rum|dark rum|gold rum|bourbon|rye whiskey|scotch|islay|cognac|brandy|tequila|mezcal|cachaça|pisco|overproof rum|white rum)\b", 0, 0, 0, [], 2, 33),
+    (r"vermouth|lillet", 0, 0, 14, [12], 2, 12.5),
+    (r"\bport\b", 0, 0, 10, [12], 2, 15.5),
+    (r"dry sherry", 0, 0, 1, [12], 2, 12.5),
+    (r"champagne|prosecco|cava|red wine|white wine|sparkling wine", 0.1, 0, 1.5, [12], 2, 9.8),
+    (r"^stout|^lager", 0.5, 0, 3.6, [1], 2, 4),
+    (r"^sugar syrup", 0, 0, 50, [], 2, 0),
+    (r"^honey syrup", 0.1, 0, 41, [], 1, 0),
+    (r"(raspberry|passion fruit|vanilla) syrup", 0, 0, 65, [], 2, 0),
+    (r"^lime cordial", 0, 0, 45, [], 2, 0),
+    (r"^elderflower cordial", 0, 0, 55, [], 2, 0),
+    (r"^orgeat", 1, 2, 60, [8], 2, 0),
+    (r"^ginger juice", 0.5, 0.2, 4, [], 2, 0),
+    (r"^(lemon juice|key lime / lime juice|lime juice)", 0.4, 0.1, 3, [], 2, 0),
+    (r"^(orange|grapefruit|pineapple) juice", 0.6, 0.1, 10, [], 2, 0),
+    (r"^cranberry juice", 0, 0, 11.5, [], 2, 0),
+    (r"^tomato and clam juice", 0.6, 0.1, 9, [9, 14], 0, 0),
+    (r"^ginger ale|^lemon-lime soda", 0, 0, 9, [], 2, 0),
+    (r"^sugar cubes|^sugarloaf", 0, 0, 100, [], 2, 0),
+    (r"^celery salt", 0, 0, 0, [9], 2, 0),
+    (r"^chilli-lime salt", 0, 0, 0, [], 2, 0),
+]]
+
+
+def bar(name):
+    """(protein, fat, carbs, allergens, diet, alcohol) for a drink, None when the kitchen table is right."""
+    for rx, *v in _BAR:
+        if rx.search(name.lower()):
+            return v
+    return None
 
 
 def look(name):
