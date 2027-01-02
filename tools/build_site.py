@@ -1009,6 +1009,7 @@ def main():
     V["fuego"] = h(fjs.encode()); V["ui"] = h(ujs.encode())
     css_all = P.gate_hover(CSS.strip() + X.EXTRA_CSS + NEW_CSS + G.SEARCH_CSS + P.POLISH_CSS + HQ_CSS + P.FD_CSS + LK.LOOK_CSS + SE.CSS + SE.HR.CSS + SE.SK.CSS + KW.CSS) + PS.read("pass.css")
     css_all = re.sub(r"\bPlex,(?=Inter|sans-serif|system-ui)", "Plex,PlexF,PlexG,", css_all)  # the stand-in for Plex, see the end of pass.css
+    css_all = re.sub(r"\n+", "", re.sub(r"/\*.*?\*/", "", css_all, flags=re.S))  # comments stay in the sources: a tenth of the file on the wire
     open(os.path.join(OUT, "s.css"), "w").write(css_all)
     open(os.path.join(OUT, "s.js"), "w").write(SCALE_JS)
     open(os.path.join(OUT, "sw.js"), "w").write(G.SW_JS)
@@ -1333,7 +1334,7 @@ def main():
                 pics.append(pic_of(b)); seen |= w_; out.append(b)
         if len(out) < 6: return ""
         return (f'<section class="fst np"><h2>{dict(en="Start with these", es="Para empezar")[lang]}</h2><ul>' + "".join(
-            f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" srcset="/img/dish/{pic_of(b)}.webp 192w, /img/big/{pic_of(b)}.webp 520w" sizes="(max-width:620px) 96px, 132px" alt="" width="132" height="132" decoding="async"><b>{e(short(name_of(b, lang)))}</b></a></li>' for b in out) + "</ul></section>")
+            f'<li><a href="{url_of(b[0], lang)}"><img src="/img/dish/{pic_of(b)}.webp" srcset="/img/dish/{pic_of(b)}.webp 192w, /img/big/{pic_of(b)}.webp 520w" sizes="(max-width:620px) 96px, 132px" alt="" width="132" height="132" loading="lazy" decoding="async"><b>{e(short(name_of(b, lang)))}</b></a></li>' for b in out) + "</ul></section>")
     def sec_pics(groups, lang, fi):
         """A drawing for each section: what its name says, else its best known dish; no drawing twice on a page."""
         out, used = {}, set()

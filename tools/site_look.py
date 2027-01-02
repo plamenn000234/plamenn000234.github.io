@@ -418,6 +418,12 @@ def art_src(k, big=False):  # lessons have no big picture
     return f"/img/big/{k}.webp" if big and k[:2] != "l-" else f"/img/tool/{k[2:]}.webp" if k.startswith("t-") else f"/img/dish/{k}.webp"
 
 
+def small_src(k):
+    """A phone shows the drawing beside the title 96 px wide: the 192 px copy is enough there (9 KB, not 40)."""
+    if k[:2] == "l-": return ""
+    return f' srcset="{art_src(k)} 192w, {art_src(k, True)} {384 if k[:2] == "t-" else 520}w" sizes="(max-width:620px) 96px, 17vw"'
+
+
 def small_pic(k, size=64):
     return f'<img src="{art_src(k)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async">'
 
@@ -443,7 +449,7 @@ def with_pic(path, alts, body):
     m = re.match(r'((?:<article class="art">)?)(<p class="crumb">.*?</p>)(<article class="art">)?', body, re.S)
     art = ""
     if m and m[3]: body, art = m[2] + body[m.end():], m[3]
-    return _HEAD.sub(lambda g: f'<div class="mhd sbj"><img src="{art_src(k, True)}" alt="" width="240" height="240" fetchpriority="low" decoding="async"><div>{g[2]}</div></div>{art or g[1]}', body, count=1)
+    return _HEAD.sub(lambda g: f'<div class="mhd sbj"><img src="{art_src(k, True)}"{small_src(k)} alt="" width="240" height="240" fetchpriority="low" decoding="async"><div>{g[2]}</div></div>{art or g[1]}', body, count=1)
 
 
 # the drawing at the head of a section of a collection: what the word means to a cook; no line = the best known dish of the section
