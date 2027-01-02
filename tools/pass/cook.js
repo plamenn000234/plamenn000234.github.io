@@ -227,7 +227,7 @@
       all("b", box).forEach(function (x) {
         if (x.closest(".us")) return; var pre = "", y = x; while ((y = y.previousSibling)) pre = y.textContent + pre;
         var m = times(pre.slice(-24) + x.textContent).pop(); if (!m || m.s < 60 || !times(x.textContent).length) return;
-        var g = el("button", "tmb"); g.type = "button"; while (x.firstChild) g.appendChild(x.firstChild); g.title = say("tm", { t: m.l }); x.replaceWith(g);
+        var g = el("button", "tmb"); g.type = "button"; while (x.firstChild) g.appendChild(x.firstChild); g.title = say("tm", { t: m.l }); x.replaceWith(g); var q = g.nextSibling, c = q && q.nodeType == 3 && /^[,.;:)]+/.exec(q.data); if (c) { var w = el("span", "nw"); g.replaceWith(w); w.append(g, c[0]); q.data = q.data.slice(c[0].length); }  // the comma after a time never starts a line
         g.onclick = function () { if (!dlg) build(); start(m.s, first + i + 1); };
       });
     });

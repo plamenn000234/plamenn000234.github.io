@@ -182,7 +182,7 @@ window.tqCopy = function (s, done) {
     raf = 0; var k = null; parts.forEach(function (p) { if (!p.x) return; var r = p.x.getBoundingClientRect(); p.a.hidden = !r.height; if (r.height && r.top < 170) k = p; });
     if (k == on) return; on = k;
     parts.forEach(function (p) { if (p == k) p.a.setAttribute("aria-current", "true"); else p.a.removeAttribute("aria-current"); });
-    if (k) bar.scrollTo({ left: k.a.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (k) bar.scrollTo({ left: k.a.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else bar.scrollTo({ left: 0 });
   }
   function soon() { if (!raf) raf = requestAnimationFrame(mark); }
   addEventListener("scroll", soon, { passive: true }); D.addEventListener("input", soon); D.addEventListener("click", soon); mark();
