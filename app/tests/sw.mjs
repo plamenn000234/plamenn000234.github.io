@@ -9,12 +9,13 @@ import { join, extname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = new URL("../../", import.meta.url).pathname, PORT = 8771;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".wasm": "application/wasm", ".riv": "application/octet-stream", ".ttf": "font/ttf" };
-let reset = "a", down = false;
+let reset = "a", down = false, busy = false;
 const srv = createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname.endsWith("/index.html")) { res.writeHead(308, { Location: u.pathname.slice(0, -10) || "/" }); return res.end(); }
   if (down && u.pathname === "/v3/") { res.writeHead(503); return res.end("down"); }
   if (u.pathname === "/v3/ok.json") { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }); return res.end(JSON.stringify({ reset })); }
+  if (busy && /jspdf|lessons\/|\/learn\//.test(u.pathname)) { res.writeHead(503); return res.end("busy"); }
   let f = join(ROOT, decodeURIComponent(u.pathname)); if (f.endsWith("/")) f += "index.html";
   try { const b = await readFile(f); res.writeHead(200, { "Content-Type": TYPES[extname(f)] || "application/octet-stream" }); res.end(b); }
   catch { res.writeHead(404); res.end(); }
@@ -79,6 +80,16 @@ await test("at home the drawings of every home dish are saved for offline", asyn
   await q.click("button:has-text('Save all recipes now')");
   const has = (u) => q.waitForFunction(async (x) => !!(await caches.match(x)), u, { timeout: 60000, polling: 500 });
   await has("/r/breakfast.json"); await has("/img/dish/lasagne.webp"); await c.close();
+});
+// The PDF parts and the pictures and texts of the lessons (1.4 MB) do not hold up the first start: the worker saves them right after it
+await test("lessons and the PDF parts are saved after the first start and do not block it", async () => {
+  const c = await b.newContext(); await c.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
+  const has = (q) => q.evaluate(async () => { const all = []; for (const k of await caches.keys()) all.push(...(await (await caches.open(k)).keys()).map((r) => r.url)); return ["/assets/jspdf", "Inter-Bold-pdf.ttf", "/lessons/", "/learn/fridge.webp"].map((x) => all.some((u) => u.includes(x))); });
+  let q; busy = true;
+  try { q = await c.newPage(); await q.goto(URL0 + "#tools"); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 }); } finally { busy = false; }
+  await q.goto(URL0 + "#settings"); await q.reload(); // the next start finds what is missing
+  for (let i = 0; i < 60 && (await has(q)).includes(false); i++) await q.waitForTimeout(500);
+  const n = await has(q); await c.close(); assert(!n.includes(false), "saved: " + n);
 });
 await b.close(); srv.close();
 console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);

@@ -12,15 +12,18 @@ const LIMITS = { "fuego-": 1_200_000, "ui-": 200_000, "rive-": 2_600_000 }; // .
 // 25.12: 7.8 -> 8.2 MB for single home dinners (fish, plant protein) and more breakfasts, sides and sweets: text only, ~2 KB per recipe, a third of it on the wire.
 // 25.12: 8.2 -> 8 MB: the Spanish words (0.4 MB) are saved only where the app speaks Spanish.
 // 01.01.2027: 8 -> 8.2 MB for 32 quick dinners (~70 KB of text), until the home recipes load on their own and not with the first start.
-const SHELL_MAX = 8_200_000;
+// 02.01.2027: 8.2 -> 7 MB: the PDF library and the texts and pictures of the lessons (1.4 MB) are saved right after the first start and no longer hold it up.
+const SHELL_MAX = 7_000_000, LATER_MAX = 1_700_000;
 let bad = 0;
 for (const f of readdirSync(V3 + "assets")) {
   for (const [pre, max] of Object.entries(LIMITS)) {
     if (f.startsWith(pre) && /\.(riv|wasm)$/.test(f)) { const n = statSync(V3 + "assets/" + f).size; if (n > max) { bad++; console.log(`over budget: ${f} ${n} > ${max}`); } }
   }
 }
-const sw = readFileSync(V3 + "sw.js", "utf8"), shell = JSON.parse(sw.match(/const SHELL = (\[.*?\]);/)[1]);
-const total = shell.reduce((s, u) => s + statSync(V3 + (u === "./" ? "index.html" : u)).size, 0);
+const sw = readFileSync(V3 + "sw.js", "utf8"), list = (n) => JSON.parse(sw.match(new RegExp("const " + n + " = (\\[.*?\\]);"))[1]);
+const size = (l) => l.reduce((s, u) => s + statSync(V3 + (u === "./" ? "index.html" : u)).size, 0);
+const total = size(list("SHELL")), after = size(list("LATER"));
 console.log(`offline cache on first start: ${(total / 1e6).toFixed(2)} MB (limit ${SHELL_MAX / 1e6} MB)`);
-if (total > SHELL_MAX) bad++;
+console.log(`saved right after it: ${(after / 1e6).toFixed(2)} MB (limit ${LATER_MAX / 1e6} MB)`);
+if (total > SHELL_MAX || after > LATER_MAX) bad++;
 process.exit(bad ? 1 : 0);
