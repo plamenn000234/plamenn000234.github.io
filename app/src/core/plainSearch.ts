@@ -59,3 +59,5 @@ export function maxMin(q: string): number {
   const t = fold(q), m = /(?:^| )(\d{1,3}) ?-?min(?:ute|uto)?s?(?= |$)/.exec(t); if (m) return Number(m[1]);
   return /(^| )(quick|quickest|quickly|fast|rapid[oa]s?)(?= |$)/.test(t) ? 35 : 0;
 }
+/** What the list says when it could not keep every word: a search for minutes, or words no card has. */
+export const looseNote = (q: string) => (maxMin(q) ? "The tech cards give no total time. This is what we have for" : "No recipe has all of these words. This is what we have for");

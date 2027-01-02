@@ -4162,4 +4162,11 @@ export const ES: Record<string, string> = {
 "Work one full service next to an experienced cook": "Trabajar un servicio completo junto a un cocinero con experiencia",
 "Join our kitchen “{0}” in Toquebook: Settings → Account → Join with a code: {1}": "Únete a nuestra cocina «{0}» en Toquebook: Ajustes → Cuenta → Unirse con un código: {1}",
 "Join our kitchen": "Únete a nuestra cocina",
+"A drawing for every dish": "Un dibujo para cada plato",
+"Each kind of dish, every collection, lesson and holiday now has its own engraving, large on the recipe page.": "Cada tipo de plato, colección, lección y fiesta tiene ahora su propio grabado, grande en la página de la receta.",
+"Search the way you speak": "Busca como hablas",
+"Type goulash for 12 or soup 30 minutes. The search also opens tools, settings and other screens.": "Escribe gulash para 12 o sopa 30 minutos. La búsqueda también abre herramientas, ajustes y otras pantallas.",
+"Undo instead of questions": "Deshacer en vez de preguntas",
+"Removed a dish, a list or a folder by mistake? Tap Undo in the message at the bottom.": "¿Has quitado un plato, una lista o una carpeta sin querer? Toca Deshacer en el mensaje de abajo.",
+"The tech cards give no total time. This is what we have for": "Las fichas técnicas no dan el tiempo total. Esto es lo que hay para",
 };

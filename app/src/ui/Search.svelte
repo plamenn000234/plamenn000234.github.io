@@ -7,6 +7,7 @@
   import { who } from "../core/who.svelte";
   import { TOOLS } from "../tools/registry.svelte";
   import { byId, dishPic, search } from "../core/catalog";
+  import { looseNote } from "../core/plainSearch";
   import Dish from "./Dish.svelte";
   import { lessonArt } from "../core/cardArt";
   import { untrack } from "svelte";
@@ -52,7 +53,7 @@
       {#if spots.length}<h4 class="eyebrow">{tx("In the app")}</h4><div class="tl">{#each spots as s (s.href)}<a href={s.href}><Icon name={s.icon} size={22} /><span><b>{tx(s.name)}</b><small>{tx(s.desc)}</small></span></a>{/each}</div>{/if}
       {#if who.home && toks.length}<HomeHits {q} alt={res.q} small />{/if}
       {#if tools.length}<h4 class="eyebrow">{tx("Tools")}</h4><div class="tl">{#each tools as t}<a href="#tool-{t.id}"><Icon name={t.icon} size={22} /><span><b>{tx(t.name)}</b><small>{tx(t.desc)}</small></span></a>{/each}</div>{/if}
-      {#if recipes.length}<h4 class="eyebrow">{tx("Recipes")}</h4>{#if res.q}<p class="note say">{tx("No recipe has all of these words. This is what we have for")} “{res.q}”.</p>{/if}<div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} p={res.n} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}" onclick={(e) => { e.preventDefault(); const h = e.currentTarget.hash; close(); router.ask(h); }}>{tx("All recipes for “")}{q}”</a>{/if}
+      {#if recipes.length}<h4 class="eyebrow">{tx("Recipes")}</h4>{#if res.q}<p class="note say">{tx(looseNote(q))} “{res.q}”.</p>{/if}<div class="rl">{#each recipes as r (r.id)}<RecipeRow {r} p={res.n} />{/each}</div><a class="more" href="#recipes?q={encodeURIComponent(q)}" onclick={(e) => { e.preventDefault(); const h = e.currentTarget.hash; close(); router.ask(h); }}>{tx("All recipes for “")}{q}”</a>{/if}
       {#if lessons.length}<h4 class="eyebrow">{tx("Lessons")}</h4><div class="tl">{#each lessons as l}<a href="#l-{l.id}"><Dish kind="" art={lessonArt(l.id)} size={40} /><span><b>{l.t}</b><small>{l.m}</small></span></a>{/each}</div>{/if}
       {#if gloss.length}<h4 class="eyebrow">{tx("Glossary")}</h4><div class="gl">{#each gloss as g}<div><b>{g[0]}</b><span>{g[1]}</span><span>{g[2]}</span></div>{/each}</div>{/if}
       {#if toks.length && !spots.length && !tools.length && !recipes.length && !lessons.length && !gloss.length}<p class="note" style="padding:20px 4px 6px">{tx("Nothing on the pass for “")}{q}{tx("”. Try another word.")}</p>
