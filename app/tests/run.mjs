@@ -1058,7 +1058,8 @@ await test("cards in Spanish: the app in Spanish shows the Spanish text, finds i
   assert(/Pechuga de pavo/.test(await p.locator(".hd .sub").innerText()), "no Spanish name"); assert(/recalentar/.test(await p.locator(".facts").innerText()), "no Spanish storage");
   await p.goto(BASE + "#cook-245c2b81"); await p.waitForSelector(".step .tx:has-text('pechuga')");
   await p.goto(BASE + "#recipes"); await ready(p); await p.locator(".chip:has-text('En español')").click(); await p.waitForSelector(".list .row, .list a");
-  assert(/^1[.,]?\d{3} recetas/.test((await p.locator(".count").innerText()).trim()), "wrong number: " + (await p.locator(".count").innerText()));
+  const n = Object.keys(JSON.parse(readFileSync(new URL("../../es/titles.json", import.meta.url), "utf8"))).length, shown = (await p.locator(".count").innerText()).trim();
+  assert(/^[\d.,]+ recetas/.test(shown) && Number(shown.split(" ")[0].replace(/\D/g, "")) === n, `wrong number: ${shown}, ${n} cards have Spanish text`);
   await p.fill(".sbar input[type=search]", "pechuga de pavo"); await p.waitForSelector("a[href*='245c2b81']");
   assert(!p.errors.length, p.errors.join());
   const e = await page(); await e.goto(BASE + "#r-245c2b81"); await e.waitForSelector("ol.steps li:has-text('butter')"); assert(!e.errors.length, e.errors.join());
