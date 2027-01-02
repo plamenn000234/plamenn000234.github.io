@@ -17,6 +17,17 @@ for rt,devs in d.items():
     if x['name'].startswith('$1') and (best is None or v>best[0]): best=(v,x['udid'],x['name'])
 print(best[1] if best else '')"
 }
+blank() { # true when the screenshot has almost nothing on it
+  python3 - "$1" <<'P'
+import sys
+from PIL import Image, ImageStat
+try: im = Image.open(sys.argv[1]).convert("L")
+except Exception as e: print("     no screenshot:", e); sys.exit(0)
+s = ImageStat.Stat(im); colors = len(set(im.resize((200, 400)).getdata()))
+print(f"     screenshot {im.size[0]}x{im.size[1]}, brightness spread {s.stddev[0]:.1f}, {colors} grey levels")
+sys.exit(0 if s.stddev[0] < 12 or colors < 40 else 1)
+P
+}
 run() { # name, device prefix
   local name="$1" udid; udid=$(pick "$2")
   if [ -z "$udid" ]; then echo "FAIL $name: no simulator like '$2'"; xcrun simctl list devices available; fail=1; return; fi
@@ -27,22 +38,19 @@ run() { # name, device prefix
   # no network for the app's first start would need a host change; the check below proves the files come from the app itself
   xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE" > "$OUT/$name-console.txt" 2>&1 &
   local pid=$!
+  # a slow simulator needs more than 40 s for the first screen: look every 20 s, up to 4 minutes
   sleep 40
-  xcrun simctl io "$udid" screenshot "$OUT/$name-start.png" >/dev/null
+  for _ in $(seq 1 11); do
+    xcrun simctl io "$udid" screenshot "$OUT/$name-start.png" >/dev/null
+    blank "$OUT/$name-start.png" >/dev/null || break
+    sleep 20
+  done
   kill $pid 2>/dev/null
   local log="$OUT/$name-console.txt"
   echo "-- console (first 60 lines)"; head -60 "$log"
   grep -q "Toquebook" "$log" && echo "ok   $name: native Toquebook plugin called" || { echo "FAIL $name: the web app never called the Toquebook plugin"; fail=1; }
   if grep -E "\[error\]|ERROR MESSAGE|not implemented on ios|Error loading" "$log" | grep -v "favicon" ; then echo "FAIL $name: errors above"; fail=1; else echo "ok   $name: no JS errors"; fi
-  python3 - "$OUT/$name-start.png" "$name" <<'P' || fail=1
-import sys
-from PIL import Image, ImageStat
-im = Image.open(sys.argv[1]).convert("L"); s = ImageStat.Stat(im)
-colors = len(set(im.resize((200, 400)).getdata()))
-print(f"     screenshot {im.size[0]}x{im.size[1]}, brightness spread {s.stddev[0]:.1f}, {colors} grey levels")
-if s.stddev[0] < 12 or colors < 40: print(f"FAIL {sys.argv[2]}: the first screen looks blank"); sys.exit(1)
-print(f"ok   {sys.argv[2]}: first screen has content")
-P
+  blank "$OUT/$name-start.png" && { echo "FAIL $name: the first screen looks blank"; fail=1; } || echo "ok   $name: first screen has content"
   xcrun simctl shutdown "$udid" 2>/dev/null
 }
 run iphone "iPhone 1"
