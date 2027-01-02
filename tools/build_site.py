@@ -100,6 +100,7 @@ CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (
 # 21.12 site cleanup (December core update): pages kept out of Google's index. They stay on the site for people and the app,
 # get <meta name="robots" content="noindex,follow"> and are left out of the sitemaps.
 NOINDEX = set()
+SHOWN = set()  # every drawing a page names, checked at the end: a phone with a sharp screen asks for the big one
 RICH = set()  # the pictures for search results that a page names; the others are not uploaded (20,000 files is the limit of the host)
 # parts of a whole: the courses of a tasting menu, one bonbon of a box, one lunch box of a range. Nobody searches for them alone.
 PART = re.compile(r"^((Menu I{1,3}|Plant-Based Menu) · \d|Moulded Bonbon · |Lunch Box · )")
@@ -756,7 +757,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
     if "/r/" not in path: body = P.stack_tables(P.units_page(body, not re.search(r"meal-prep|52-", path)))  # a tech card does it for its steps and storage
     html_ = ONE_RE.sub(lambda m: "1 " + ONE[m.group(1)], img_v(head + body + foot))
-    RICH.update(re.findall(r"/img/rich/([\w-]+\.jpg)", html_))
+    RICH.update(re.findall(r"/img/rich/([\w-]+\.jpg)", html_)); SHOWN.update(re.findall(r"/img/(?:big|dish|tool)/[\w-]+\.webp", html_))
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
@@ -1707,6 +1708,8 @@ def main():
     page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p><div class="nfs so" hidden></div><p><button class="btn" type="button" data-search="">Search the site</button></p></section><script src="/fuego/f.js" defer></script>')
     for f in os.listdir(os.path.join(OUT, "img/rich")):
         if f not in RICH: os.remove(os.path.join(OUT, "img/rich", f))
+    lost = sorted(u for u in SHOWN if not os.path.exists(OUT + u) and (len(os.listdir(os.path.join(OUT, "img/big"))) > 300 or "/big/" not in u))
+    if lost: sys.exit(f"{len(lost)} drawings are named by pages and do not exist: {lost[:8]}")
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
     if n_files > 19500: sys.exit("too many files for Cloudflare Pages (20,000)")
