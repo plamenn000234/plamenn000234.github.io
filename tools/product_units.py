@@ -10,6 +10,7 @@ check_cards.py calls problems().
 Usage: python3 tools/product_units.py [--check]   (writes index.json; can be run again after a merge)
 """
 import json, os, re, sys
+from index_file import write_index
 
 M, F, DA, V, H, DR, O, ST = range(8)
 SOLID = re.compile(r"\b(durum|pasta (shells|\()|linguine|spaghetti|rigatoni|farfalle|semolina|bread(?! sauce)|biscuits?|sponge|cheese|ricotta|bones?(?! broth)|fillets?|anchovies|tuna|tea leaves|(milk|syrup) powder|milk chocolate|instant coffee|ground coffee|stock cubes|cream of tartar|bicarbonate of soda|kefir grains|(halves|cherries|plums|peaches|jackfruit|ginger) in syrup|in vinegar)\b|extra-fine ground", re.I)
@@ -34,9 +35,9 @@ for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "produ
     if line.strip() and not line.startswith("#"):
         k, _, names = (x.strip() for x in line.split("|"))
         TRIM.update({n.strip(): float(k) for n in names.split(";")})
-WEIGHT = {"Tomatoes in juice", "Cultured cream starter", "Chestnut cream, sweetened"}
+WEIGHT = {"Tomatoes in juice", "Saba banana in syrup", "Cultured cream starter", "Chestnut cream, sweetened"}
 
-NOT_BOUGHT = re.compile(r"^((hot|warm|cold|boiling|ice|iced|lukewarm|salted) )?water( ?\(.*\)|,.*)?$|^(pasta|pasta cooking|bean cooking|soaking) (water|liquid)$|^(poaching|cooking) liquid, |^(bacon|beef) cooking liquor$|^(crushed ice|ice, (crushed|shaved))$|^dough yield$", re.I)
+NOT_BOUGHT = re.compile(r"^((hot|warm|cold|boiling|ice|iced|lukewarm|salted) )?water( ?\(.*\)|,.*)?$|^(pasta|pasta cooking|bean cooking|soaking) (water|liquid)$|^(poaching|cooking) liquid, |^(bacon|beef) cooking liquor$|^(crushed ice|ice, (crushed|shaved))$|^water absorbed .*|^dough yield$", re.I)
 
 
 def wanted(name, sec, unit):
@@ -73,5 +74,4 @@ if __name__ == "__main__":
         p[3] = trim(p[0], p[3])
     for a in D["r"]:
         a[10] = bought(D["products"], a[10])
-    with open("index.json", "w", encoding="utf-8") as f:
-        json.dump(D, f, ensure_ascii=False, separators=(",", ":"))
+    write_index(D)

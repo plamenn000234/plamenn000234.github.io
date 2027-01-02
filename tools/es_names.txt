@@ -1594,3 +1594,114 @@ Cassava flour, toasted | Harina de mandioca, tostada
 Sardines, whole | Sardinas enteras
 Pasteurised egg white | Clara de huevo pasteurizada
 Squid, cleaned | Calamar, limpio
+Flank steak | Falda de ternera
+Fresh wide rice noodles (ho fun) | Fideos anchos de arroz frescos (ho fun)
+Beef, lean, minced by hand | Ternera magra picada a cuchillo
+Crab, whole, live | Cangrejo entero vivo
+Alkaline wheat noodles, fresh | Fideos alcalinos de trigo frescos
+Water absorbed in boiling | Agua absorbida en la cocción
+Chinese sesame paste | Pasta de sésamo china
+Rice cakes, sliced (nian gao) | Pasteles de arroz en láminas (nian gao)
+Salted egg yolks | Yemas de huevo saladas
+Split mung beans | Judías mungo partidas
+Bamboo leaves, dried | Hojas de bambú secas
+Water absorbed in soaking and boiling | Agua absorbida en el remojo y la cocción
+Chicken, whole, jointed | Pollo entero troceado
+Sweet potato glass noodles | Fideos transparentes de boniato
+Kabocha pumpkin, peeled | Calabaza kabocha pelada
+Pork belly, thinly sliced | Panceta de cerdo en lonchas finas
+Kamaboko fish cake | Pastel de pescado kamaboko
+Pork bone broth (tonkotsu) | Caldo de huesos de cerdo (tonkotsu)
+Champon noodles, fresh | Fideos champon frescos
+Coriander seeds, ground | Semillas de cilantro molidas
+Hang lay curry powder (or Madras) | Curry en polvo hang lay (o Madrás)
+Pickled garlic | Ajo encurtido
+Jicama (yam bean) | Jícama
+Yellow bean sauce (taucheo) | Pasta de soja amarilla (taucheo)
+Popiah skins | Obleas de popiah
+Tiger prawns, cooked | Langostinos tigre cocidos
+Calamansi juice (or lemon) | Zumo de calamansi (o limón)
+Jowar flour (sorghum) | Harina de jowar (sorgo)
+Bajra flour (pearl millet) | Harina de bajra (mijo perla)
+Bottle gourd | Calabaza botella
+Bitter gourd | Melón amargo
+Green banana | Plátano verde
+Drumstick (moringa pods) | Vainas de moringa
+Lentil dumplings, dried (bori) | Bolitas de lenteja secas (bori)
+Panch phoron | Panch phoron
+Pork shoulder, bone in | Paleta de cerdo con hueso
+Salmon fillet, skinless (frozen for raw use) | Filete de salmón sin piel (congelado para consumo en crudo)
+Sweet onion | Cebolla dulce
+Saimin noodles, fresh | Fideos saimin frescos
+Char siu pork | Cerdo char siu
+Water absorbed by the noodles | Agua absorbida por los fideos
+Breakfast pork sausage, skinned | Salchicha de cerdo de desayuno sin piel
+Cake flour | Harina de repostería
+Salsa verde | Salsa verde
+Prawn shells and heads | Cáscaras y cabezas de gamba
+Dried guajillo chilli | Chile guajillo seco
+Dried árbol chilli | Chile de árbol seco
+Habanero chilli | Chile habanero
+Whole blanched almonds | Almendras enteras peladas
+Dried currants | Pasas de Corinto
+Mugwort powder | Artemisa en polvo
+Azuki beans, dried | Judías azuki secas
+Dried djon djon mushrooms | Setas djon djon secas
+Conch meat, cleaned | Carne de caracola limpia
+Hot pepper sauce | Salsa picante
+Yautía (taro root), peeled | Yautía (taro) pelada
+Sofrito | Sofrito
+Sour orange juice | Zumo de naranja agria
+Brioche buns | Panes de brioche
+Oaxaca cheese | Queso Oaxaca
+Pápalo or coriander | Pápalo o cilantro
+Chicken breast, cooked | Pechuga de pollo cocida
+Manchego or mild Gouda | Queso manchego o gouda suave
+Avocado leaf, dried | Hoja de aguacate seca
+Quesillo (Oaxaca cheese) | Quesillo (queso Oaxaca)
+Salsa roja | Salsa roja
+Green plantain, peeled | Plátano macho verde pelado
+Red snapper fillet, skin on | Filete de pargo rojo con piel
+Culantro or coriander | Culantro o cilantro
+Ripe plantain, peeled | Plátano macho maduro pelado
+Sponge cake | Bizcocho
+Alchermes or maraschino liqueur | Licor alchermes o marrasquino
+Amaretti | Amaretti
+Flour 00 | Harina 00
+Semola rimacinata | Sémola rimacinata
+Porchetta, sliced | Porchetta en lonchas
+Smoked provola | Provola ahumada
+Veal shoulder, sliced | Paleta de ternera en filetes
+Dried fairy ring mushrooms (moixernons) | Moixernons secos (senderuelas)
+Sunflower oil for frying | Aceite de girasol para freír
+Apple purée | Puré de manzana
+Belgian endives | Endibias belgas
+Saucisse aux choux (Vaud cabbage sausage) | Saucisse aux choux (salchicha de col de Vaud)
+Reindeer shoulder, frozen | Paleta de reno congelada
+Beer or water | Cerveza o agua
+Jareesh (crushed wheat) | Jareesh (trigo partido)
+Dried lime, ground | Lima seca molida
+Hawaij | Hawaij
+Fenugreek seeds, ground | Semillas de fenogreco molidas
+Beef chuck, diced | Aguja de ternera en dados
+Green bananas, peeled | Guineos verdes pelados
+Ground beef | Carne picada de ternera
+White rum | Ron blanco
+Water absorbed in cooking | Agua absorbida en la cocción
+Dulce de leche (cajeta) | Dulce de leche (cajeta)
+María biscuits | Galletas María
+Flat rice noodles | Fideos de arroz planos
+Kashmiri chillies, dried | Chiles de Cachemira secos
+Gundruk (dried fermented greens) | Gundruk (hojas fermentadas secas)
+Soybeans, dried | Soja seca
+Sangri beans, dried | Vainas sangri secas
+Ker berries, dried | Bayas ker secas
+Dried mango powder | Mango seco en polvo
+Pickled cabbage leaves | Hojas de col fermentada
+Pork crackling, ground | Chicharrón molido
+Porcini mushrooms | Boletus
+Bryndza | Bryndza (queso de oveja)
+Borș (fermented wheat bran juice) | Borș (jugo fermentado de salvado de trigo)
+Plum jam, firm | Mermelada de ciruela firme
+Mung beans, peeled, dried | Judías mungo peladas secas
+Chicken pieces, bone in | Trozos de pollo con hueso

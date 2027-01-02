@@ -5,6 +5,7 @@ Reads the "yl" text in r/<collection>.json, e.g. "Portion: 3 pcs ≈ 135 g", "50
 and listed at the end. Run from the repo root: python3 tools/fill_portion_weights.py
 """
 import json, re
+from index_file import write_index
 
 j = json.load(open("index.json", encoding="utf-8"))
 F = j["folders"]
@@ -52,7 +53,7 @@ for a in j["r"]:
     else:
         left.append((a[1], yl))
 
-open("index.json", "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+write_index(j)
 print("filled", filled, "left", len(left))
 for n, yl in left:
     print(" -", n[:70], "|", yl[:80])
