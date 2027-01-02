@@ -26,7 +26,7 @@ import json, re, sys, os, glob, hashlib, html, subprocess
 from index_file import write_index
 
 sys.path.insert(0, os.path.dirname(__file__))
-from nutrition import look
+from nutrition import look, bar
 
 ALG = {1: "Gluten", 2: "Crustaceans", 3: "Eggs", 4: "Fish", 5: "Peanuts", 6: "Soybeans", 7: "Milk", 8: "Nuts", 9: "Celery", 10: "Mustard", 11: "Sesame", 12: "Sulphites", 13: "Lupin", 14: "Molluscs"}
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -108,12 +108,15 @@ for c in cards:
     first = c["name"].split(" · ")[0].lower()
     if cid not in have and any(r[1].split(" · ")[0].lower() == first for r in D["r"]):
         print(f"warning {c['at']}: '{first}' already in the library (other collection)")
-    tot = [0.0, 0.0, 0.0]; algs = {}; diet = 2
+    tot = [0.0, 0.0, 0.0]; algs = {}; diet = 2; alcohol = 0.0
+    drink = (c.get("tag") or [""])[0] == "Drinks"
     for comp in c["c"]:
         for n, q in comp[2]:
             if re.match(r"^(cooked |total )?yield", n, re.I) or n.endswith("(above)") or not isinstance(q, (int, float)):
                 continue
-            v = look(n)
+            b = bar(n) if drink else None
+            if b: alcohol += q / 100 * b[5]
+            v = b[:5] if b else look(n)
             if v is None:
                 unknown.add(n); continue
             pr, fa, ca, al, di = v
@@ -127,10 +130,11 @@ for c in cards:
                 if nm not in algs[a]: algs[a].append(nm)
             diet = min(diet, di)
     N, pg = c["N"], c["pg"]
-    p = [round(x / N, 1) for x in tot]; p.append(round(p[0] * 4 + p[1] * 9 + p[2] * 4))
+    p = [round(x / N, 1) for x in tot]; p.append(round(p[0] * 4 + p[1] * 9 + p[2] * 4 + alcohol / N * 7))
     h = [round(x * 100 / pg, 1) for x in p[:3]]; h.append(round(p[3] * 100 / pg))
     al = " · ".join(f"{a} {ALG[a]} ({', '.join(algs[a])})" for a in sorted(algs))
     al = (al + ". Contains " + ", ".join(ALG[a].lower() for a in sorted(algs)) + ".") if algs else "None of the 14 EU allergens."
+    if alcohol / N > 1: al += " Alcoholic: serve 18+ only (responsible service)."
     unit = c.get("unit", "plates")
     yl = f"Yield: {N} {unit} · Portion: {pg} g"
     det = {"yl": yl, "c": c["c"], "st": c["st"], "al": al, "nu": {"p": p, "h": h}}

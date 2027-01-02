@@ -885,6 +885,51 @@ T = [
 _C = [(re.compile(p, re.I), pr, fa, ca, al, di) for p, pr, fa, ca, al, di in T]
 
 
+# Bar cards (course Drinks): per 100 g as poured, g of alcohol in the last column (7 kcal each). Syrups and liqueurs by label averages.
+_BAR = [(re.compile(rx), *v) for rx, *v in [
+    (r"^water absorbed|^sparkling water", 0, 0, 0, [], 2, 0),
+    (r"bitters$", 0, 0, 5, [], 2, 37),
+    (r"^irish cream", 3, 13, 20, [7], 1, 13.5),
+    (r"^absinthe", 0, 0, 0, [], 2, 58),
+    (r"^(yellow|green) chartreuse", 0, 0, 27, [], 1, 34),
+    (r"maraschino|^orange liqueur|bénédictine|curaçao|galliano|whisky and honey liqueur", 0, 0, 29, [], 2, 29),
+    (r"crème de|coffee liqueur|limoncello|cherry brandy", 0, 0, 37, [], 2, 18),
+    (r"amaretto|amaro$|fernet", 0, 0, 27, [], 2, 24),
+    (r"violet|raspberry liqueur|passion fruit liqueur|peach liqueur|elderflower liqueur", 0, 0, 28, [], 2, 15),
+    (r"^campari", 0, 0, 24, [], 2, 19),
+    (r"^aperol", 0, 0, 24, [], 2, 8.5),
+    (r"^(gin|vodka|rum|dark rum|gold rum|bourbon|rye whiskey|scotch|islay|cognac|brandy|tequila|mezcal|cachaça|pisco|overproof rum|white rum)\b", 0, 0, 0, [], 2, 33),
+    (r"vermouth|lillet", 0, 0, 14, [12], 2, 12.5),
+    (r"\bport\b", 0, 0, 10, [12], 2, 15.5),
+    (r"dry sherry", 0, 0, 1, [12], 2, 12.5),
+    (r"champagne|prosecco|cava|red wine|white wine|sparkling wine", 0.1, 0, 1.5, [12], 2, 9.8),
+    (r"^stout|^lager", 0.5, 0, 3.6, [1], 2, 4),
+    (r"^sugar syrup", 0, 0, 50, [], 2, 0),
+    (r"^honey syrup", 0.1, 0, 41, [], 1, 0),
+    (r"(raspberry|passion fruit|vanilla) syrup", 0, 0, 65, [], 2, 0),
+    (r"^lime cordial", 0, 0, 45, [], 2, 0),
+    (r"^elderflower cordial", 0, 0, 55, [], 2, 0),
+    (r"^orgeat", 1, 2, 60, [8], 2, 0),
+    (r"^ginger juice", 0.5, 0.2, 4, [], 2, 0),
+    (r"^(lemon juice|key lime / lime juice|lime juice)", 0.4, 0.1, 3, [], 2, 0),
+    (r"^(orange|grapefruit|pineapple) juice", 0.6, 0.1, 10, [], 2, 0),
+    (r"^cranberry juice", 0, 0, 11.5, [], 2, 0),
+    (r"^tomato and clam juice", 0.6, 0.1, 9, [9, 14], 0, 0),
+    (r"^ginger ale|^lemon-lime soda", 0, 0, 9, [], 2, 0),
+    (r"^sugar cubes|^sugarloaf", 0, 0, 100, [], 2, 0),
+    (r"^celery salt", 0, 0, 0, [9], 2, 0),
+    (r"^chilli-lime salt", 0, 0, 0, [], 2, 0),
+]]
+
+
+def bar(name):
+    """(protein, fat, carbs, allergens, diet, alcohol) for a drink, None when the kitchen table is right."""
+    for rx, *v in _BAR:
+        if rx.search(name.lower()):
+            return v
+    return None
+
+
 def look(name):
     n = name.lower()
     if re.search(r"vegetable stock|vegetable broth|mushroom stock", n):

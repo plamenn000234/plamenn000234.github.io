@@ -1,0 +1,1322 @@
+#! Classic cocktails that were missing from the bar card, 02.01.2027, part 10. Water absorbed from the ice = dilution.
+
+=== Aviation · Gin, Maraschino, Violet Liqueur, Lemon
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 110 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 45
+Maraschino liqueur | 15
+Lemon juice | 15
+Violet liqueur | 5
+Water absorbed from the ice | 30
+Amarena cherries | 8
+Yield | 110
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, maraschino, lemon juice and violet liqueur into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Keep to 5 g of violet liqueur: more turns the drink grey and soapy.
+5. Garnish with a cherry on a pick.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 110 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Clover Club · Gin, Raspberry Syrup, Lemon, Egg White
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 120 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 45
+Raspberry syrup | 15
+Lemon juice | 15
+Egg whites, pasteurised | 15
+Water absorbed from the ice | 30
+Raspberries | 8
+Yield | 120
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, raspberry syrup, lemon juice and egg white into a shaker with a jigger.
+3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass.
+4. Garnish with two raspberries on a pick.
+5. Allergens: eggs; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h. Pasteurised egg white, opened: 0–4 °C 48 h.
+
+=== Corpse Reviver No. 2 · Gin, Orange Liqueur, Lillet Blanc, Lemon
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 130 · drink
+tag Drinks / -
+## SPEC
+Gin | 25
+Orange liqueur | 25
+Aromatised white wine (Lillet Blanc) | 25
+Lemon juice | 25
+Absinthe | 1
+Water absorbed from the ice | 29
+Yield | 130
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, orange liqueur, Lillet Blanc, lemon juice and absinthe into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. One dash of absinthe is enough; by the spoon it covers the other four.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 130 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Bee's Knees · Gin, Honey, Lemon
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 125 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 50
+Lemon juice | 25
+Honey syrup 1:1 | 20
+Water absorbed from the ice | 30
+Lemon zest | 1
+Yield | 125
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, lemon juice and honey syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Honey goes in as syrup (honey and hot water 1 : 1, cooled): straight honey sets on the ice.
+5. Twist the lemon zest over the drink and drop it in.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 125 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Penicillin · Scotch, Honey, Ginger, Lemon · Peated Float
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 130 · drink
+tag Drinks / - / North American
+## SPEC
+Scotch whisky | 50
+Lemon juice | 20
+Honey syrup 1:1 | 15
+Ginger juice | 8
+Water absorbed from the ice | 30
+Islay whisky, peated | 7
+Yield | 130
+1. Chill a rocks glass; juice the lemons per shift.
+2. Measure the Scotch, lemon juice, honey syrup and ginger juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. Float the peated whisky over the back of a spoon: the smoke comes before the sip.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 130 g in a rocks glass over fresh ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Paper Plane · Bourbon, Amaro, Aperol, Lemon · Equal Parts
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 130 · drink
+tag Drinks / - / North American
+## SPEC
+Bourbon whiskey | 25
+Amaro | 25
+Aperol | 25
+Lemon juice | 25
+Water absorbed from the ice | 30
+Yield | 130
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the bourbon, amaro, Aperol and lemon juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Use a light amaro; a dark, minty one takes over the equal parts.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 130 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Naked and Famous · Mezcal, Yellow Chartreuse, Aperol, Lime · Equal Parts
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 130 · drink
+tag Drinks / - / North American
+## SPEC
+Mezcal | 25
+Yellow Chartreuse | 25
+Aperol | 25
+Key lime / lime juice | 25
+Water absorbed from the ice | 30
+Yield | 130
+1. Chill a coupe; juice the limes per shift.
+2. Measure the mezcal, yellow Chartreuse, Aperol and lime juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. No declared allergens; 18+ only.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 130 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Tommy's Margarita · Tequila, Lime, Agave · No Orange Liqueur
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 135 · drink
+tag Drinks / - / North American
+## SPEC
+Tequila blanco (100% agave) | 60
+Key lime / lime juice | 30
+Agave syrup | 15
+Water absorbed from the ice | 30
+Limes | 8
+Yield | 135
+1. Chill a rocks glass; juice the limes per shift.
+2. Measure the tequila, lime juice and agave syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. No salt rim unless the guest asks: the agave is the point here.
+5. Garnish with a lime wheel.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 135 g in a rocks glass over fresh ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Gimlet · Gin, Lime Cordial
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 120 · drink
+tag Drinks / -
+## SPEC
+Gin | 60
+Lime cordial | 20
+Key lime / lime juice | 10
+Water absorbed from the ice | 30
+Limes | 8
+Yield | 120
+1. Chill a coupe; juice the limes per shift.
+2. Measure the gin, lime cordial and lime juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. The fresh lime balances a sweet cordial; taste the cordial first and adjust once per batch.
+5. Garnish with a lime wheel.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Southside · Gin, Lemon, Mint
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 130 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 55
+Lemon juice | 25
+Sugar syrup 1:1 | 20
+Water absorbed from the ice | 30
+Mint leaves | 5
+Yield | 130
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, lemon juice and sugar syrup into a shaker with a jigger.
+3. Shake the mint with the drink; do not muddle it, or it turns bitter.
+4. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+5. Garnish with one mint leaf, clapped between the hands.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 130 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Gin Basil Smash · Gin, Lemon, Basil
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 135 · drink
+tag Drinks / - / Central & Northern Europe
+## SPEC
+Gin | 60
+Lemon juice | 25
+Sugar syrup 1:1 | 20
+Water absorbed from the ice | 30
+Basil leaves | 10
+Yield | 135
+1. Chill a rocks glass; juice the lemons per shift.
+2. Measure the gin, lemon juice and sugar syrup into a shaker with a jigger.
+3. Press the basil with the lemon and syrup before the gin and ice go in; double strain to hold back the bits.
+4. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+5. Garnish with a basil tip.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 135 g in a rocks glass over fresh ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== White Lady · Gin, Orange Liqueur, Lemon
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 120 · drink
+tag Drinks / -
+## SPEC
+Gin | 40
+Orange liqueur | 30
+Lemon juice | 20
+Water absorbed from the ice | 30
+Lemon zest | 1
+Yield | 120
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the gin, orange liqueur and lemon juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Twist the lemon zest over the drink and drop it in.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Hemingway Special · White Rum, Grapefruit, Maraschino, Lime
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 160 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Rum, white | 60
+Grapefruit juice, fresh | 40
+Maraschino liqueur | 15
+Key lime / lime juice | 15
+Water absorbed from the ice | 30
+Limes | 8
+Yield | 160
+1. Chill a coupe; juice the limes and grapefruit per shift.
+2. Measure the white rum, grapefruit juice, maraschino and lime juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Dry by design: offer 5 g sugar syrup if the guest finds it sharp.
+5. Garnish with a lime wheel.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 160 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== New York Sour · Bourbon, Lemon, Egg White · Red Wine Float
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 155 · drink
+tag Drinks / - / North American
+## SPEC
+Bourbon whiskey | 50
+Lemon juice | 25
+Sugar syrup 1:1 | 20
+Egg whites, pasteurised | 15
+Water absorbed from the ice | 30
+Red wine | 15
+Yield | 155
+1. Chill a rocks glass; juice the lemons per shift.
+2. Measure the bourbon, lemon juice, sugar syrup and egg white into a shaker with a jigger.
+3. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass over fresh ice.
+4. Pour the red wine slowly over the back of a spoon, just above the foam: it settles as a dark band.
+5. Allergens: eggs, sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 155 g in a rocks glass over fresh ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h. Pasteurised egg white, opened: 0–4 °C 48 h.
+
+=== Trinidad Sour · Angostura, Orgeat, Lemon, Rye
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 140 · drink
+tag Drinks / - / North American
+## SPEC
+Angostura bitters | 45
+Orgeat (house almond syrup) | 30
+Lemon juice | 20
+Rye whiskey | 15
+Water absorbed from the ice | 30
+Yield | 140
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the Angostura, orgeat, lemon juice and rye into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. The 45 g of bitters is right: here it is the base spirit, and the orgeat carries it.
+5. Allergens: nuts; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 140 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== French Martini · Vodka, Raspberry Liqueur, Pineapple
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 120 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 45
+Raspberry liqueur | 15
+Pineapple juice | 30
+Water absorbed from the ice | 30
+Lemon zest | 1
+Yield | 120
+1. Chill a coupe.
+2. Measure the vodka, raspberry liqueur and pineapple juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. The foam comes from the pineapple: shake to the full 12 s.
+5. Twist the lemon zest over the drink and drop it in.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 120 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Passion Fruit Martini · Vodka, Passion Fruit, Vanilla · Prosecco on the Side
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 200 · drink
+tag Drinks / -
+## SPEC
+Vodka | 45
+Passion fruit liqueur | 15
+Passion fruit purée | 35
+Vanilla syrup | 15
+Key lime / lime juice | 10
+Water absorbed from the ice | 30
+Prosecco | 50
+Yield | 200
+1. Chill a coupe; juice the limes per shift; keep the prosecco at 4–6 °C.
+2. Measure the vodka, passion fruit liqueur, passion fruit purée, vanilla syrup and lime juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Pour the prosecco into a small glass beside the drink, never into it.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 200 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Lemon Drop · Vodka, Orange Liqueur, Lemon · Sugar Rim
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 125 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 45
+Orange liqueur | 15
+Lemon juice | 20
+Sugar syrup 1:1 | 15
+Water absorbed from the ice | 30
+Sugar | 3
+Yield | 125
+1. Chill a coupe; juice the lemons per shift; rim half the glass with lemon and sugar.
+2. Measure the vodka, orange liqueur, lemon juice and sugar syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. No declared allergens; 18+ only.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 125 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== El Diablo · Tequila, Cassis, Lime, Ginger Beer
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 180 · drink
+tag Drinks / - / North American
+## SPEC
+Tequila blanco (100% agave) | 45
+Crème de cassis | 15
+Key lime / lime juice | 15
+Ginger beer (non-alcoholic) | 90
+Water absorbed from the ice | 15
+Limes | 8
+Yield | 180
+1. Chill a highball glass; juice the limes per shift.
+2. Fill the glass with cubed ice; measure in the tequila, crème de cassis and lime juice with a jigger.
+3. Top with the cold ginger beer; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 180 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Old Cuban · Aged Rum, Mint, Lime · Champagne
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 165 · drink
+tag Drinks / - / North American
+## SPEC
+Gold rum | 45
+Key lime / lime juice | 20
+Sugar syrup 1:1 | 20
+Angostura bitters | 1
+Champagne brut | 50
+Water absorbed from the ice | 29
+Mint leaves | 5
+Yield | 165
+1. Chill a coupe; juice the limes per shift; keep the champagne at 4–6 °C.
+2. Measure the gold rum, lime juice, sugar syrup and Angostura into a shaker with a jigger.
+3. The mint is shaken with the rum and held back by the fine strainer.
+4. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+5. Top with the cold champagne; lift once with a bar spoon to keep the bubbles.
+6. Allergens: sulphites; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 165 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Ramos Gin Fizz · Gin, Cream, Citrus, Orange Blossom, Egg White
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 230 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 45
+Lemon juice | 15
+Key lime / lime juice | 15
+Sugar syrup 1:1 | 30
+Cream 35% | 30
+Egg whites, pasteurised | 25
+Orange blossom water | 1
+Vanilla extract | 0.5
+Sparkling water | 40
+Water absorbed from the ice | 28.5
+Yield | 230
+1. Chill a highball glass; juice the lemons and limes per shift.
+2. Measure the gin, lemon juice, lime juice, sugar syrup, cream, egg white, orange blossom water and vanilla into a shaker with a jigger.
+3. Shake the full minute of work in two rounds; the foam must stand 1 cm above the rim when the soda goes in.
+4. Shake 15 s without ice for the foam, then 12 s hard with cubed ice; double strain into the glass.
+5. Top with the cold soda; lift once with a bar spoon to keep the bubbles.
+6. Allergens: eggs, milk; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 230 g in a tall glass without ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h. Pasteurised egg white, opened: 0–4 °C 48 h. Opened cream or milk 0–4 °C 48 h.
+
+=== Gin Fizz · Gin, Lemon, Soda
+at Classic Cocktails & Bar Spec / Sours & Shaken · N 1 · pg 185 · drink
+tag Drinks / - / North American
+## SPEC
+Gin | 45
+Lemon juice | 25
+Sugar syrup 1:1 | 15
+Sparkling water | 70
+Water absorbed from the ice | 30
+Lemon zest | 1
+Yield | 185
+1. Chill a highball glass; juice the lemons per shift.
+2. Measure the gin, lemon juice and sugar syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Top with the cold soda; lift once with a bar spoon to keep the bubbles.
+5. A fizz is shaken and served without ice; the Tom Collins is the same drink built long over ice.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 185 g in a tall glass without ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Grasshopper · Crème de Menthe, Crème de Cacao, Cream
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 120 · drink
+tag Drinks / - / North American
+## SPEC
+Crème de menthe, green | 30
+Crème de cacao, white | 30
+Cream 35% | 30
+Water absorbed from the ice | 30
+Dark chocolate 70% | 1
+Yield | 120
+1. Chill a coupe.
+2. Measure the crème de menthe, crème de cacao and cream into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Grate a little dark chocolate on top.
+5. Allergens: milk; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a chilled coupe.
+st Made to order. Opened cream or milk 0–4 °C 48 h.
+
+=== Brandy Alexander · Cognac, Crème de Cacao, Cream · Nutmeg
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 120 · drink
+tag Drinks / -
+## SPEC
+Cognac | 30
+Crème de cacao, white | 30
+Cream 35% | 30
+Water absorbed from the ice | 30
+Nutmeg | 0.2
+Yield | 120
+1. Chill a coupe.
+2. Measure the cognac, crème de cacao and cream into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Grate fresh nutmeg on top.
+5. Allergens: milk; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a chilled coupe.
+st Made to order. Opened cream or milk 0–4 °C 48 h.
+
+=== Vesper · Gin, Vodka, Lillet Blanc · Lemon
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 95 · drink
+tag Drinks / -
+## SPEC
+Gin | 45
+Vodka | 15
+Aromatised white wine (Lillet Blanc) | 8
+Water absorbed from the ice | 27
+Lemon zest | 1
+Yield | 95
+1. Chill a small martini glass.
+2. Measure the gin, vodka and Lillet Blanc into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
+4. Stirred it stays clear; shaken, as in the novel, it is colder and cloudy. Ask the guest.
+5. Twist the lemon zest over the drink and drop it in.
+6. Allergens: sulphites; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 95 g in a chilled martini glass.
+st Made to order.
+
+=== Rob Roy · Scotch, Sweet Vermouth, Angostura · Cherry
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 100 · drink
+tag Drinks / -
+## SPEC
+Scotch whisky | 50
+Sweet vermouth (rosso) | 25
+Angostura bitters | 2
+Water absorbed from the ice | 23
+Amarena cherries | 8
+Yield | 100
+1. Chill a small martini glass.
+2. Measure the Scotch, sweet vermouth and Angostura into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
+4. Garnish with a cherry on a pick.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 100 g in a chilled martini glass.
+st Made to order.
+
+=== Hanky Panky · Gin, Sweet Vermouth, Fernet · Orange
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 120 · drink
+tag Drinks / -
+## SPEC
+Gin | 45
+Sweet vermouth (rosso) | 45
+Fernet | 5
+Water absorbed from the ice | 25
+Orange zest | 2
+Yield | 120
+1. Chill a small martini glass.
+2. Measure the gin, sweet vermouth and fernet into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
+4. Twist the orange zest over the drink and drop it in.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a chilled martini glass.
+st Made to order.
+
+=== Rusty Nail · Scotch, Whisky and Honey Liqueur
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 95 · drink
+tag Drinks / -
+## SPEC
+Scotch whisky | 45
+Whisky and honey liqueur | 25
+Water absorbed from the ice | 25
+Lemon zest | 1
+Yield | 95
+1. Chill a rocks glass.
+2. Measure the Scotch and whisky and honey liqueur into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
+4. Twist the lemon zest over the drink and drop it in.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 95 g in a rocks glass over fresh ice.
+st Made to order.
+
+=== Godfather · Scotch, Amaretto
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 90 · drink
+tag Drinks / -
+## SPEC
+Scotch whisky | 45
+Amaretto liqueur | 20
+Water absorbed from the ice | 25
+Yield | 90
+1. Chill a rocks glass.
+2. Measure the Scotch and amaretto into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
+4. Amaretto is made from apricot kernels or almonds: read the label before you tell a guest it is nut-free.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 90 g in a rocks glass over fresh ice.
+st Made to order.
+
+=== Black Russian · Vodka, Coffee Liqueur
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 95 · drink
+tag Drinks / -
+## SPEC
+Vodka | 50
+Coffee liqueur | 20
+Water absorbed from the ice | 25
+Yield | 95
+1. Chill a rocks glass.
+2. Measure the vodka and coffee liqueur into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass over one large cube.
+4. No declared allergens; 18+ only.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 95 g in a rocks glass over fresh ice.
+st Made to order.
+
+=== Stinger · Cognac, White Crème de Menthe
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 95 · drink
+tag Drinks / - / North American
+## SPEC
+Cognac | 50
+Crème de menthe, white | 20
+Water absorbed from the ice | 25
+Mint leaves | 1
+Yield | 95
+1. Chill a small martini glass.
+2. Measure the cognac and white crème de menthe into a mixing glass with a jigger.
+3. Stir with cubed ice 30–40 s (≈ 25 % dilution); strain into the glass.
+4. Garnish with one small mint leaf.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 95 g in a chilled martini glass.
+st Made to order.
+
+=== Mint Julep · Bourbon, Mint, Sugar · Crushed Ice
+at Classic Cocktails & Bar Spec / Stirred & Spirit-Forward · N 1 · pg 100 · drink
+tag Drinks / - / North American
+## SPEC
+Bourbon whiskey | 60
+Sugar syrup 1:1 | 10
+Water absorbed from the ice | 30
+Mint leaves | 6
+Yield | 100
+1. Chill a julep cup or rocks glass; press the mint against the wall with the syrup, without tearing it.
+2. Fill the glass with crushed ice; measure in the bourbon and sugar syrup with a jigger.
+3. Stir until the cup frosts outside, about 30 s; mound more crushed ice on top.
+4. Garnish with a mint bunch beside a short straw, so the nose meets the mint first.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 100 g in a julep cup over crushed ice.
+st Made to order.
+
+=== Champagne Cocktail · Champagne, Cognac, Angostura, Sugar Cube
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 111 · drink
+tag Drinks / - / French
+## SPEC
+Cognac | 10
+Angostura bitters | 1
+Champagne brut | 100
+Sugar cubes | 4
+Yield | 111
+1. Chill a flute.
+2. Put the sugar cube in the flute and soak it with the Angostura; add the cognac.
+3. Pour the champagne at 4–6 °C down the tilted glass in two goes: the cube makes it foam.
+4. Allergens: sulphites; 18+ only.
+5. To serve: 111 g in a chilled flute.
+st Made to order.
+
+=== Dark and Stormy · Dark Rum, Ginger Beer, Lime
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Key lime / lime juice | 10
+Ginger beer (non-alcoholic) | 120
+Water absorbed from the ice | 15
+Dark rum | 50
+Limes | 8
+Yield | 195
+1. Chill a highball glass; juice the limes per shift.
+2. Fill the glass with cubed ice; measure in the lime juice and ginger beer with a jigger.
+3. Pour the rum last, over the back of a spoon, so it stays on top as the storm.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Gin and Tonic · Cubed Ice, Lime or Lemon
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 215 · drink
+tag Drinks / -
+## SPEC
+Gin | 50
+Tonic water | 150
+Water absorbed from the ice | 15
+Limes | 8
+Yield | 215
+1. Chill a large wine glass; keep the tonic at 4 °C: warm tonic melts the ice and goes flat.
+2. Fill the glass with cubed ice; measure in the gin with a jigger.
+3. Top with the cold tonic; lift once with a bar spoon to keep the bubbles.
+4. Garnish to match the gin: lime for a dry one, grapefruit or rosemary for a citrus one.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 215 g in a large wine glass over ice.
+st Made to order.
+
+=== Cuba Libre · White Rum, Cola, Lime
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Rum, white | 50
+Key lime / lime juice | 10
+Cola | 120
+Water absorbed from the ice | 15
+Limes | 8
+Yield | 195
+1. Chill a highball glass; juice the limes per shift.
+2. Fill the glass with cubed ice; measure in the white rum and lime juice with a jigger.
+3. Top with the cold cola; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Sea Breeze · Vodka, Cranberry, Grapefruit
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 40
+Cranberry juice | 110
+Grapefruit juice, fresh | 30
+Water absorbed from the ice | 15
+Limes | 8
+Yield | 195
+1. Chill a highball glass; juice the grapefruit per shift.
+2. Fill the glass with cubed ice; measure in the vodka, cranberry juice and grapefruit juice with a jigger.
+3. With pineapple in place of the grapefruit it is a Bay Breeze.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Screwdriver · Vodka, Fresh Orange
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 175 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 50
+Orange juice, fresh | 110
+Water absorbed from the ice | 15
+Orange | 10
+Yield | 175
+1. Chill a highball glass; juice the oranges per shift.
+2. Fill the glass with cubed ice; measure in the vodka and orange juice with a jigger.
+3. Garnish with half an orange slice.
+4. No declared allergens; 18+ only.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 175 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Harvey Wallbanger · Vodka, Orange, Galliano Float
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 165 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 45
+Orange juice, fresh | 90
+Water absorbed from the ice | 15
+Vanilla liqueur (Galliano) | 15
+Orange | 10
+Yield | 165
+1. Chill a highball glass; juice the oranges per shift.
+2. Fill the glass with cubed ice; measure in the vodka and orange juice with a jigger.
+3. Float the Galliano over the back of a spoon; do not stir.
+4. Garnish with half an orange slice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 165 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Tequila Sunrise · Tequila, Orange, Grenadine
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 175 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Tequila blanco (100% agave) | 45
+Orange juice, fresh | 100
+Water absorbed from the ice | 15
+Grenadine | 15
+Orange | 10
+Yield | 175
+1. Chill a highball glass; juice the oranges per shift.
+2. Fill the glass with cubed ice; measure in the tequila and orange juice with a jigger.
+3. Pour the grenadine down the inside of the glass: it sinks and rises as the sunrise. Do not stir.
+4. Garnish with half an orange slice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 175 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Garibaldi · Campari, Fluffy Orange Juice
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 180 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Campari | 45
+Orange juice, fresh | 120
+Water absorbed from the ice | 15
+Orange | 10
+Yield | 180
+1. Chill a highball glass; chill the oranges to 4 °C.
+2. Fill the glass with cubed ice; measure in the Campari and orange juice with a jigger.
+3. The juice must be fluffy: squeeze to order and whip 10 s with a stick blender or milk frother.
+4. Garnish with an orange wedge on the rim.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 180 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Hugo Spritz · Prosecco, Elderflower, Mint, Soda
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 180 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Elderflower cordial | 25
+Prosecco | 100
+Sparkling water | 40
+Water absorbed from the ice | 15
+Mint leaves | 3
+Limes | 8
+Yield | 180
+1. Chill a large wine glass; keep the prosecco and soda at 4–6 °C.
+2. Fill the glass with cubed ice; measure in the elderflower cordial with a jigger.
+3. Top with the cold prosecco and soda; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a clapped mint sprig and a lime wheel.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 180 g in a large wine glass over ice.
+st Made to order.
+
+=== Limoncello Spritz · Limoncello, Prosecco, Soda
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 180 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Limoncello | 45
+Prosecco | 90
+Sparkling water | 30
+Water absorbed from the ice | 15
+Lemon | 10
+Yield | 180
+1. Chill a large wine glass; keep the limoncello in the freezer, the prosecco at 4–6 °C.
+2. Fill the glass with cubed ice; measure in the limoncello with a jigger.
+3. Top with the cold prosecco and soda; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lemon slice.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 180 g in a large wine glass over ice.
+st Made to order.
+
+=== White Port and Tonic · Porto Tónico · Orange, Mint
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+White port | 60
+Tonic water | 120
+Water absorbed from the ice | 15
+Orange | 10
+Mint leaves | 2
+Yield | 195
+1. Chill a large wine glass; keep the port and the tonic at 4–6 °C.
+2. Fill the glass with cubed ice; measure in the white port with a jigger.
+3. Top with the cold tonic; lift once with a bar spoon to keep the bubbles.
+4. Garnish with an orange slice and a mint sprig.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a large wine glass over ice.
+st Made to order.
+
+=== Rebujito · Dry Sherry, Lemon-Lime Soda, Mint · Seville Fair
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 225 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Dry sherry | 70
+Lemon-lime soda | 140
+Water absorbed from the ice | 15
+Mint leaves | 3
+Yield | 225
+1. Chill a large wine glass; keep the sherry at 4–6 °C.
+2. Fill the glass with cubed ice; measure in the dry sherry with a jigger.
+3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a mint sprig.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 225 g in a large wine glass over ice.
+st Made to order.
+
+=== Tinto de Verano · Red Wine, Lemon Soda
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 255 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Red wine | 120
+Lemon-lime soda | 120
+Water absorbed from the ice | 15
+Lemon | 10
+Yield | 255
+1. Chill a highball glass; chill the wine to 8 °C.
+2. Fill the glass with cubed ice; measure in the red wine with a jigger.
+3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
+4. Young, unoaked red only: oak turns bitter with the soda.
+5. Garnish with a lemon slice.
+6. Allergens: sulphites; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 255 g in a highball glass over ice.
+st Made to order.
+
+=== Sherry Cobbler · Dry Sherry, Orange, Sugar · Crushed Ice
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 135 · drink
+tag Drinks / - / North American
+## SPEC
+Dry sherry | 90
+Sugar syrup 1:1 | 15
+Water absorbed from the ice | 30
+Orange | 20
+Raspberries | 8
+Yield | 135
+1. Chill a highball glass; press one orange slice with the syrup in the glass.
+2. Fill the glass with crushed ice; measure in the dry sherry and sugar syrup with a jigger.
+3. Churn with a bar spoon 10 s; top up with crushed ice.
+4. Garnish with an orange slice and two raspberries; serve with a straw.
+5. Allergens: sulphites; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 135 g in a highball glass over ice.
+st Made to order.
+
+=== Michelada · Lager, Lime, Worcestershire, Chilli · Salt Rim
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 350 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Key lime / lime juice | 30
+Worcestershire sauce | 4
+Tabasco | 2
+Lager beer, chilled | 300
+Water absorbed from the ice | 14
+Chilli-lime salt | 3
+Yield | 350
+1. Chill a pint glass; juice the limes per shift; rim half the glass with lime and chilli salt.
+2. Fill the glass with cubed ice; measure in the lime juice, Worcestershire sauce and Tabasco with a jigger.
+3. Top with the cold lager; lift once with a bar spoon to keep the bubbles.
+4. Worcestershire contains fish (anchovy), often barley malt vinegar or soy: check the label.
+5. Allergens: gluten, fish; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 350 g in a chilled pint glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Ranch Water · Tequila, Lime, Sparkling Mineral Water
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 220 · drink
+tag Drinks / - / North American
+## SPEC
+Tequila blanco (100% agave) | 50
+Key lime / lime juice | 25
+Sparkling water | 130
+Water absorbed from the ice | 15
+Limes | 8
+Yield | 220
+1. Chill a highball glass; juice the limes per shift.
+2. Fill the glass with cubed ice; measure in the tequila and lime juice with a jigger.
+3. Top with the cold soda; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 220 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Chilcano de Pisco · Pisco, Ginger Ale, Lime
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Pisco | 50
+Key lime / lime juice | 10
+Angostura bitters | 1
+Ginger ale | 120
+Water absorbed from the ice | 14
+Limes | 8
+Yield | 195
+1. Chill a highball glass; juice the limes per shift.
+2. Fill the glass with cubed ice; measure in the pisco, lime juice and Angostura with a jigger.
+3. Top with the cold ginger ale; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lime wheel.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Long Island Iced Tea · Five Spirits, Lemon, Cola
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 180 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 15
+Gin | 15
+Rum, white | 15
+Tequila blanco (100% agave) | 15
+Orange liqueur | 15
+Lemon juice | 25
+Sugar syrup 1:1 | 15
+Cola | 50
+Water absorbed from the ice | 15
+Lemon | 10
+Yield | 180
+1. Chill a highball glass; juice the lemons per shift.
+2. Fill the glass with cubed ice; measure in the vodka, gin, white rum, tequila, orange liqueur, lemon juice and sugar syrup with a jigger.
+3. Top with the cold cola; lift once with a bar spoon to keep the bubbles.
+4. Five pours make a strong drink: measure each one and serve one per guest per order.
+5. Garnish with a lemon slice.
+6. No declared allergens; 18+ only.
+7. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+8. To serve: 180 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Sex on the Beach · Vodka, Peach, Orange, Cranberry
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 175 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 40
+Peach liqueur | 20
+Orange juice, fresh | 50
+Cranberry juice | 50
+Water absorbed from the ice | 15
+Orange | 10
+Yield | 175
+1. Chill a highball glass; juice the oranges per shift.
+2. Fill the glass with cubed ice; measure in the vodka, peach liqueur, orange juice and cranberry juice with a jigger.
+3. The cranberry goes in last, for the two-colour look.
+4. Garnish with half an orange slice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 175 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Blue Lagoon · Vodka, Blue Curaçao, Lemon-Lime Soda
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 195 · drink
+tag Drinks / - / French
+## SPEC
+Vodka | 40
+Blue curaçao | 20
+Lemon juice | 10
+Lemon-lime soda | 110
+Water absorbed from the ice | 15
+Lemon | 10
+Yield | 195
+1. Chill a highball glass; juice the lemons per shift.
+2. Fill the glass with cubed ice; measure in the vodka, blue curaçao and lemon juice with a jigger.
+3. Top with the cold lemon-lime soda; lift once with a bar spoon to keep the bubbles.
+4. Garnish with a lemon slice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 195 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Kir and Kir Royale · Crème de Cassis, Dry White Wine or Champagne
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 120 · drink
+tag Drinks / - / French
+## SPEC
+Crème de cassis | 10
+Champagne brut | 110
+Yield | 120
+1. Chill a flute.
+2. Pour the cassis first, then the champagne at 6–8 °C down the tilted glass: it mixes without a spoon.
+3. For a Kir use the same weight of dry white wine, 8 °C, in a small wine glass.
+4. Allergens: sulphites; 18+ only.
+5. To serve: 120 g in a chilled flute.
+st Made to order.
+
+=== Black Velvet · Stout, Champagne · Half and Half
+at Classic Cocktails & Bar Spec / Highballs, Spritz & Sparkling · N 1 · pg 150 · drink
+tag Drinks / - / Central & Northern Europe
+## SPEC
+Stout | 75
+Champagne brut | 75
+Yield | 150
+1. Chill a flute.
+2. Pour the stout at 6 °C to half the glass and let the foam settle.
+3. Add the champagne at 4–6 °C over the back of a spoon: two layers.
+4. Allergens: gluten, sulphites; 18+ only.
+5. To serve: 150 g in a chilled flute.
+st Made to order.
+
+=== Singapore Sling · Gin, Cherry, Bénédictine, Pineapple, Lime
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 225 · drink
+tag Drinks / - / East & Southeast Asia
+## SPEC
+Gin | 30
+Cherry brandy | 15
+Orange liqueur | 8
+Herbal liqueur (Bénédictine) | 8
+Pineapple juice | 110
+Key lime / lime juice | 15
+Grenadine | 8
+Angostura bitters | 1
+Water absorbed from the ice | 30
+Amarena cherries | 8
+Yield | 225
+1. Chill a hurricane or highball glass; juice the limes per shift.
+2. Measure the gin, cherry brandy, orange liqueur, Bénédictine, pineapple juice, lime juice, grenadine and Angostura into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. Garnish with a cherry on a pick.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 225 g in a hurricane glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Hurricane · Two Rums, Passion Fruit, Lemon
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 170 · drink
+tag Drinks / - / North American
+## SPEC
+Dark rum | 30
+Rum, white | 30
+Passion fruit syrup | 30
+Lemon juice | 25
+Orange juice, fresh | 20
+Grenadine | 5
+Water absorbed from the ice | 30
+Orange | 10
+Yield | 170
+1. Chill a hurricane or highball glass; juice the lemons and oranges per shift.
+2. Measure the dark rum, white rum, passion fruit syrup, lemon juice, orange juice and grenadine into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. Garnish with half an orange slice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 170 g in a hurricane glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Batida de Coco · Cachaça, Coconut, Condensed Milk
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 160 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Cachaça | 50
+Coconut milk | 50
+Condensed milk, sweetened | 25
+Key lime / lime juice | 5
+Water absorbed from the ice | 30
+Yield | 160
+1. Chill a rocks glass; juice the limes per shift.
+2. Measure the cachaça, coconut milk, condensed milk and lime juice into a shaker with a jigger.
+3. Shake the coconut milk tin first: the fat sits on top.
+4. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+5. Allergens: milk; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 160 g in a rocks glass over fresh ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h. Opened cream or milk 0–4 °C 48 h.
+
+=== Caipiroska · Vodka, Muddled Lime, Sugar · Crushed Ice
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 150 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Vodka | 60
+Limes | 50
+Sugar | 10
+Water absorbed from the ice | 30
+Yield | 150
+1. Chill a rocks glass; muddle the lime, cut into 8 wedges without the white core, with the sugar in the glass, 6–8 presses.
+2. Fill the glass with crushed ice; measure in the vodka with a jigger.
+3. Press only until the juice runs: the white pith makes the drink bitter.
+4. No declared allergens; 18+ only.
+5. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+6. To serve: 150 g in a rocks glass over fresh ice.
+st Made to order.
+
+=== Pisco Punch · Pisco, Pineapple, Lemon
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 155 · drink
+tag Drinks / - / North American
+## SPEC
+Pisco | 55
+Pineapple juice | 30
+Lemon juice | 20
+Sugar syrup 1:1 | 20
+Water absorbed from the ice | 30
+Pineapple | 10
+Yield | 155
+1. Chill a coupe; juice the lemons per shift.
+2. Measure the pisco, pineapple juice, lemon juice and sugar syrup into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass.
+4. Garnish with a small pineapple wedge.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 155 g in a chilled coupe.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Blue Hawaiian · White Rum, Blue Curaçao, Coconut, Pineapple
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 200 · drink
+tag Drinks / - / North American
+## SPEC
+Rum, white | 40
+Blue curaçao | 20
+Coconut cream (cream of coconut, sweetened) | 30
+Pineapple juice | 80
+Water absorbed from the ice | 30
+Pineapple | 10
+Yield | 200
+1. Chill a hurricane or highball glass.
+2. Measure the white rum, blue curaçao, cream of coconut and pineapple juice into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. Garnish with a small pineapple wedge.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 200 g in a hurricane glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Mudslide · Vodka, Coffee Liqueur, Irish Cream, Cream
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 150 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 30
+Coffee liqueur | 30
+Irish cream liqueur | 30
+Cream 35% | 30
+Water absorbed from the ice | 30
+Dark chocolate 70% | 1
+Yield | 150
+1. Chill a rocks glass.
+2. Measure the vodka, coffee liqueur, Irish cream and cream into a shaker with a jigger.
+3. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+4. Grate a little dark chocolate on top.
+5. Allergens: milk; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 150 g in a rocks glass over fresh ice.
+st Made to order. Opened cream or milk 0–4 °C 48 h.
+
+=== B-52 · Coffee Liqueur, Irish Cream, Orange Liqueur · Three Layers
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 60 · drink
+tag Drinks / - / North American
+## SPEC
+Coffee liqueur | 20
+Irish cream liqueur | 20
+Orange liqueur | 20
+Yield | 60
+1. Chill a shot glass.
+2. Pour the coffee liqueur first; lay the Irish cream on it over the back of a spoon, then the orange liqueur: heaviest at the bottom.
+3. Serve it unlit: a burning shot is a burn and fire risk.
+4. Allergens: milk; 18+ only.
+5. To serve: 60 g in a shot glass.
+st Made to order.
+
+=== Carajillo · Espresso, Herbal Liqueur, Ice
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 120 · drink
+tag Drinks / - / Latin America & Caribbean
+## SPEC
+Espresso coffee | 45
+Herbal liqueur (Bénédictine) | 45
+Water absorbed from the ice | 30
+Yield | 120
+1. Chill a rocks glass.
+2. Measure the espresso and Bénédictine into a shaker with a jigger.
+3. Pull the espresso to order and shake it hot: that makes the foam. Mexico uses a vanilla-citrus herbal liqueur; in Spain the coffee takes brandy.
+4. Shake hard with cubed ice 10–12 s (to ≈ −3 °C); double strain into the glass over fresh ice.
+5. No declared allergens; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 120 g in a rocks glass over fresh ice.
+st Made to order.
+
+=== Bloody Caesar · Vodka, Tomato and Clam Juice, Worcestershire · Celery Salt Rim
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 225 · drink
+tag Drinks / - / North American
+## SPEC
+Vodka | 45
+Tomato and clam juice | 150
+Key lime / lime juice | 10
+Worcestershire sauce | 4
+Tabasco | 1
+Water absorbed from the ice | 15
+Celery salt | 2
+Celery stalk | 20
+Yield | 225
+1. Chill a highball glass; rim half the glass with lime and celery salt.
+2. Fill the glass with cubed ice; measure in the vodka, tomato and clam juice, lime juice, Worcestershire sauce and Tabasco with a jigger.
+3. Worcestershire contains fish (anchovy), often barley malt vinegar or soy: check the label.
+4. Garnish with a celery stalk.
+5. Allergens: fish, celery, molluscs; 18+ only.
+6. Use potable-water ice only; scoop it with a clean ice scoop, never with the glass.
+7. To serve: 225 g in a highball glass over ice.
+st Made to order. Fresh citrus juice 0–4 °C 24 h.
+
+=== Sgroppino · Lemon Sorbet, Prosecco, Vodka
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 1 · pg 155 · drink
+tag Drinks / - / Mediterranean
+## SPEC
+Lemon sorbet | 80
+Prosecco | 60
+Vodka | 15
+Mint leaves | 1
+Yield | 155
+1. Chill a flute; chill a steel bowl to −18 °C.
+2. Whisk the sorbet with the vodka in the cold bowl until smooth; fold in the prosecco at 4 °C in three parts.
+3. Pour at once: after 5 min it splits.
+4. Garnish with a small mint leaf.
+5. Allergens: sulphites; 18+ only.
+6. To serve: 155 g in a chilled flute.
+st Made to order.
+
+=== Glögg · Swedish Mulled Wine · Raisins and Almonds
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 10 · pg 160 · cups
+tag Drinks / - / Central & Northern Europe
+## GLÖGG
+Red wine | 1300
+White port | 200
+Sugar | 120
+Cinnamon stick | 8
+Cardamom pods | 4
+Cloves | 2
+Orange zest | 15
+Ginger, fresh | 10
+Yield | 1460
+1. Crush the cardamom; put the spices, orange zest, sliced ginger and sugar into the wine; cover and leave at 0–4 °C 12 h.
+2. Heat slowly to 75 °C; do not boil: the alcohol leaves and the spices turn bitter.
+3. Add the port; strain; hold covered at 65–70 °C, max 2 h.
+## SERVICE
+Raisins | 80
+Almonds, blanched | 60
+1. Raisins: check the label for sulphites; if added, tell the guest.
+2. Allergens: nuts (almonds), sulphites; 18+ only.
+3. To serve: 8 g raisins and 6 g almonds in a warm cup, 146 g glögg over them, a small spoon at the side; above 63 °C.
+st Strained glögg, chilled: 0–4 °C 72 h; reheat once to 75 °C.
+
+=== Feuerzangenbowle · German Mulled Wine with a Burning Sugarloaf
+at Classic Cocktails & Bar Spec / Tiki, Brunch & After-Dinner · N 10 · pg 190 · cups
+tag Drinks / - / Central & Northern Europe
+## SPICED WINE
+Red wine | 1500
+Orange juice, fresh | 200
+Orange zest | 10
+Lemon zest | 5
+Cinnamon stick | 8
+Cloves | 2
+Star anise | 3
+Yield | 1660
+1. Put the wine, orange juice, zests and spices into a wide steel pot; heat slowly to 75 °C; do not boil.
+2. Infuse covered 20 min at 65–70 °C; strain into the serving pot.
+## SUGARLOAF
+Sugarloaf | 250
+Overproof rum | 150
+Yield | 240
+1. Clear 2 m around the pot; keep a lid and a fire blanket in reach; no paper, no curtains, no sprinkler head above.
+2. Lay the sugarloaf on the metal tongs across the pot; soak it with half the rum from a steel ladle; light it with a long lighter.
+3. Add the rest of the rum by the ladle, 20 g at a time, never from the bottle: the flame runs back into it.
+4. Let the sugar melt and drip into the wine; put the lid on any flame that is left; stir.
+5. Allergens: sulphites; 18+ only.
+6. To serve: 190 g in a warm heatproof cup; above 63 °C.
+st Made to order. Spiced wine without the sugar: 0–4 °C 48 h; reheat once to 75 °C.
