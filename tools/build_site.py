@@ -1335,6 +1335,9 @@ def main():
     def what(b, lang, dn):
         """What the dish is, in a few words: "Bourdeto" alone says nothing to a cook who is not from Corfu."""
         return dsub(b, lang, dn) or next((e(x.strip()) + ", " for x in split_name(name_of(b, lang))[1].split(" · ") if len(x) > 3 and not x[0].isdigit() and x.strip().lower() not in ("vegan", "vegetarian", "vegano", "vegetariano")), "")
+    def en_more(fi, lst, lang):  # most collections have a few cards in Spanish: the page ends there unless it says where the others are
+        n_ = len(by_folder.get(fi, []))
+        return f'<p class="note">En inglés esta colección tiene {es_n(n_)} fichas: <a href="{cpath(fi, "en")}" hreflang="en" lang="en">{e(folders[fi][0])}</a>.</p>' if lang == "es" and n_ > len(lst) * 1.5 else ""
     def start_with(lst, lang, fi):
         """Six dishes of a long collection that most people know, each with its own drawing; the full list below is by section and alphabet."""
         out, pics, seen = [], [], set()
@@ -1359,6 +1362,7 @@ def main():
             k = next((x for x in best if x and x not in used), best[1] if len(best) > 1 else best[0]); used.add(k)
             out[g] = f'<img src="/img/dish/{k}.webp" alt="" width="56" height="56" loading="lazy" decoding="async">'
         return out
+    SUB_ES, NO_SUB = json.load(open(os.path.join(ROOT, "tools/site-data/subs-es.json"), encoding="utf-8")), set()  # the sections of a collection in Spanish
     cards, cards_es, CARD_F = [], [], {}
     for fi, (fname, fslug) in enumerate(folders):
         for lang in ("en", "es"):
@@ -1369,16 +1373,20 @@ def main():
             dn = dupnames(lst, lang)
             li = lambda b, sub=True: f'<li data-q="{e((name_of(b, lang) + ' ' + ' '.join(x[0] for c in details[b[0]].get('c', []) for x in c[2] if x[0] != 'Yield')).lower())}"><a href="{url_of(b[0], lang)}">{e(short(name_of(b, lang)))}<small>{what(b, lang, dn)}{e(fname_of(b[2], lang)) + ", " if b[2] != fi else e(sec_en(b[3])) + ", " if sub and b[3] and lang == "en" else ""}{str(b[8]) + "\u00a0kcal" if b[8] else e(nlab(b, lang))}{DIETM[lang][b[11]] if b[11] in (1, 2) else ""}</small></a></li>'
             groups = {}
-            for b in lst: groups.setdefault(re.sub(r"^(.+?) \(\1\)$", r"\1", also_group(fname, fi, b)) if lang == "en" else "", []).append(b)
+            for b in lst: groups.setdefault(re.sub(r"^(.+?) \(\1\)$", r"\1", also_group(fname, fi, b)), []).append(b)
+            if lang == "es":
+                if len(lst) > 24: NO_SUB.update(g for g in groups if g and g != ALSO_OTHER and g not in SUB_ES)
+                if any(g and g != ALSO_OTHER and g not in SUB_ES for g in groups): groups = {"": lst}  # a section without a Spanish name: the list stays plain
             if len(groups) > 1 and len(lst) > 24:  # a long collection: by section, with a jump row and a filter
-                order = sorted(groups, key=lambda g: (g == ALSO_OTHER, g == "", g.lower()))
-                gid = lambda g: "s-" + (slug(g) or "more")
+                tr_ = (lambda g: SUB_ES.get(g, "")) if lang == "es" else (lambda g: g)
+                order = sorted(groups, key=lambda g: (g == ALSO_OTHER, g == "", tr_(g).lower()))
+                gid = lambda g: "s-" + (slug(tr_(g)) or "more")
                 sp = sec_pics(groups, lang, fi)
                 other = dict(en="More", es="Más")[lang]
-                gn = lambda g: re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
-                items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="Filter">'
-                         + '<nav class="wbar np" aria-label="On this page">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
-                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{sp[g]}{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
+                gn = lambda g: tr_(g) if lang == "es" else re.sub(r"\s*\(.*\)\s*$", "", g) or g  # "Bread & Breakfast (Boulangerie …)" -> "Bread & Breakfast"
+                items = (f'<input id="cf" class="cf" type="search" placeholder="{dict(en="Filter by dish or product", es="Filtrar por plato o producto")[lang]}" aria-label="{dict(en="Filter", es="Filtrar")[lang]}">'
+                         + f'<nav class="wbar np" aria-label="{dict(en="On this page", es="En esta página")[lang]}">' + "".join(f'<a href="#{gid(g)}">{e(gn(g) or other)} <small>{len(groups[g])}</small></a>' for g in order) + "</nav>"
+                         + "".join(f'<section class="grp" id="{gid(g)}"><h2>{sp[g]}{e(gn(g) or other)}{f" <small>{e(sec_nat(g))}</small>" if lang == "en" and sec_nat(g) else ""}</h2><ul class="list grid">{"".join(li(b, False) for b in groups[g])}</ul></section>' for g in order))
             else:
                 items = f'<ul class="list grid">{"".join(li(b) for b in lst)}</ul>'
             c_h1, c_lead = e(fn), R["c_lead"].format(n=len(lst))
@@ -1386,13 +1394,14 @@ def main():
             has_es = fslug in ESF and any(b[0] in ES for b in by_folder.get(fi, []))
             if lang == "es": NOINDEX.add(cpath(fi, lang))  # 21.12: a Spanish collection is a bare list (~90 words), out of the index until it has its own text
             page(cpath(fi, lang), R["c_title"].format(f=fn, n=len(lst)), R["c_desc"].format(f=fn, n=len(lst)),
-                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{start_with(lst, lang, fi) if len(lst) > 24 else ""}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
+                 f'<p class="crumb"><a href="{"/es/recetas/" if lang == "es" else "/recipes/"}">{R["tc"]}</a></p><h1>{c_h1}</h1><p class="lead">{c_lead}</p>{lib_link(fname, lang)}{en_more(fi, lst, lang)}{start_with(lst, lang, fi) if len(lst) > 24 else ""}{items}<div class="cta"><h2>{dict(en="Cook these in the free app", es="Cocina estas fichas en la app gratis").get(lang)}</h2><p>{dict(en="Scale any card to your guests, make the order list, cook with timers. No ads, works offline.", es="Escala cualquier ficha a tus comensales, haz la lista de pedido y cocina con temporizadores. Sin anuncios, sin conexión.").get(lang)}</p>{get_app_buttons(lang=lang, coll=fslug)}</div><script src="/s.js" defer></script>',
                  None, lang, {"en": cpath(fi, "en"), "es": cpath(fi, "es")} if has_es else None)
             urls.append(cpath(fi, lang))
             ds = [CARD_DATE[b[0]] for b in lst if b[0] in CARD_DATE]
             if ds: LASTMOD[cpath(fi, lang)] = max(ds)
             card = f'<a class="card coll" href="{cpath(fi, lang)}"><img class="ico" src="/img/dish/{icons.get(fname, "pot")}.webp" alt="" loading="lazy" width="56" height="56"><span><b>{e(fn)}</b><small>{len(lst)} {dict(en="cards", es="fichas")[lang]}</small></span></a>'
             (cards if lang == "en" else cards_es).append(card); CARD_F[card] = fname
+    if NO_SUB: print("es: sections without a Spanish name (tools/site-data/subs-es.json):", sorted(NO_SUB))
     n_rec = len(recipe_url)
     def grouped(cl, lang):
         # 102 collections A–Z gave no place to start: the most used first, then by kind
