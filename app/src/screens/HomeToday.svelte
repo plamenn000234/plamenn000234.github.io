@@ -14,6 +14,7 @@
   import { minText } from "../core/cardinfo";
   import { cooked as cookedWeeks, eat, home, nextStart, thisWeek, south, toBuy, wk, weekDishes, loadWeek, table } from "../core/weekState.svelte";
   import { plusDays, seasonFew, yearWeeks } from "../core/year";
+  import { localDay } from "../core/util";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, iso, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -56,7 +57,7 @@
   // a dish with a home version opens as the home version, with its own drawing
   const rec = $derived(recent.v.map((id) => byId.get(id)).filter((r) => !!r).slice(0, 4).map((r) => ({ r, h: home.d?.r[r.id] })));
   // dinner for today without a plan: other dishes every day, without the ones this kitchen did not like
-  const quick = $derived(home.d ? tonight(home.d, eat.v, Math.floor((Date.now() - now.getTimezoneOffset() * 6e4) / 864e5), 6, skipped(diary.v)) : []);
+  const quick = $derived(home.d ? tonight(home.d, eat.v, localDay(now), 6, skipped(diary.v)) : []);
   const good = $derived(home.d ? liked(diary.v).filter((id) => home.d!.r[id]).slice(0, 8) : []);
   // cooked in the last days and not answered yet: one question, one tap
   const how = $derived.by(() => { const id = askDish(diary.v, iso(now)); return id ? { id, n: home.d?.r[id]?.n || home.bySlug(id)?.dish.n || (byId.get(id) ? ([rt(byId.get(id)!), rt(byId.get(id)!)] as [string, string]) : undefined) } : null; });
@@ -64,7 +65,7 @@
   const day2 = !!first && first < iso(now);
   const ask = $derived(!how && !cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
   // the set of this week and two from the weeks after it, so in December there is no "Hot days, no oven". The third fills the row on a wide screen.
-  const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), Math.floor(Date.now() / 864e5)));
+  const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), localDay(now)));
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>

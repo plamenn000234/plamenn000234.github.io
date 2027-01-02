@@ -210,3 +210,7 @@ export const b64u = (s: string) => btoa(String.fromCharCode(...new TextEncoder()
 export const unb64u = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 /** This app's own address without the hash, for links that open a screen of it. */
 export const appBase = () => location.href.replace(/[#?].*$/, "");
+/** The number of the day where the cook is: what changes once a day must not change in the middle of an American evening. */
+export const localDay = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+/** "2027-03-28": the day `n` days from today, by the calendar (the day the clocks change has 23 or 25 hours). */
+export function dayKeyIn(n = 0) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }

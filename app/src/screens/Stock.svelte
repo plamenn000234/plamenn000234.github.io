@@ -8,7 +8,7 @@
   import { S, WHY, KIND_LABEL, receive, take, count, setMin, drop, undo, low, items, unitOf, canon, priceFor, wasteOf, stockPdf, receiveAll, useAll } from "../core/stock.svelte";
   import { ord, compute, money } from "../core/kitchen.svelte";
   import { D } from "../core/catalog";
-  import { makePdf, fmtD } from "../core/files";
+  import { makePdf, fmtD, fmtHM } from "../core/files";
   import { fmtQ } from "../core/util";
   import { fold } from "../core/util";
   import { toast } from "../core/ui.svelte";
@@ -17,7 +17,7 @@
   let tab = $state(router.route.q.get("t") === "waste" ? 1 : 0);
   const v = $derived(S.v);
   const num = (s: unknown) => { const n = parseFloat(String(s ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
-  const hm = (t: number) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const hm = fmtHM;
   const when = (t: number) => (new Date(t).toDateString() === new Date().toDateString() ? "Today " : fmtD(t) + " ") + hm(t);
   const names = [...new Set(D.products.map((p) => pn(p[0])))].sort((a, b) => a.localeCompare(b));
 

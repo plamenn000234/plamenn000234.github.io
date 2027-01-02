@@ -1,6 +1,7 @@
 // Learning games, all on the device: XP and brigade ranks, badges, the weekly challenge, 60-second blitz,
 // a streak freeze, the daily goal and team challenges by link. Stored in bb-learn under `game` (new field; 2.x ignores it).
 import { tf } from "./i18n.svelte";
+import { dayKeyIn } from "./util";
 import { LP, dayKey, DAY, shuf, streakNow, passed, addMiss, SITE } from "./learnProgress.svelte";
 import { LD, allQs, type Module } from "./learn";
 import { read, KEYS } from "./store.svelte";
@@ -48,13 +49,13 @@ export function weekEnds(t = Date.now()) { const d = new Date(t); d.setHours(0, 
 /* ---------- streak with one freeze a week: a single missed day does not break it ---------- */
 export function streakSafe() {
   const s = LP.v.streak; const n = streakNow(); if (n) return n;
-  const g = G(), twoAgo = dayKey(Date.now() - 2 * DAY);
+  const g = G(), twoAgo = dayKeyIn(-2);
   return s.last === twoAgo && g.freeze !== isoWeek() ? s.n : 0;
 }
 export const freezeLeft = () => G().freeze !== isoWeek();
 /** Called by answerDaily before it updates the streak: uses the freeze when yesterday was missed. */
 export function beforeDaily() {
-  const s = LP.v.streak, g = G(), today = dayKey(), y = dayKey(Date.now() - DAY), twoAgo = dayKey(Date.now() - 2 * DAY);
+  const s = LP.v.streak, g = G(), today = dayKey(), y = dayKeyIn(-1), twoAgo = dayKeyIn(-2);
   if (s.last === twoAgo && g.freeze !== isoWeek()) { g.freeze = isoWeek(); s.last = y; } // bridge the missed day
   g.cards++; act();
   void today;
