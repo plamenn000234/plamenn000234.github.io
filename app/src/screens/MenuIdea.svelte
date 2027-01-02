@@ -135,7 +135,7 @@
 </div>
 <style>
   .head { margin: 14px 0 16px; display: grid; gap: 6px; max-width: 640px; }
-  .fmts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; margin-bottom: 16px; }
+  .fmts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
   .fm { display: grid; gap: 4px; align-content: start; text-align: left; padding: 12px 14px; border: 0; border-radius: var(--r); background: var(--raised); box-shadow: var(--sh-1); color: var(--ink); min-height: 96px; transition: transform .15s var(--ease); }
   .fm:active { transform: scale(.98); }
   .fm b { font: 600 16px/1.15 var(--f-head); font-stretch: var(--head-w); } .fm small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
@@ -161,7 +161,7 @@
   .chip[aria-pressed="true"] { background: var(--pri); color: var(--pri-ink); }
   .go { position: sticky; bottom: calc(var(--tabh) + var(--sab)); z-index: 2; max-width: 640px; margin: 0 -20px; padding: 10px 20px 12px; background: var(--bg); box-shadow: 0 -1px 0 var(--line); }
   .go :global(.btn) { width: 100%; min-height: 52px; font-size: 16px; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
-  @media (min-width: 700px) { .go { margin: 0; padding: 12px 0; } } @media (min-width: 981px) { .go { bottom: 0; } }
+  @media (min-width: 700px) { .fmts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .go { margin: 0; padding: 12px 0; } } @media (min-width: 981px) { .go { bottom: 0; } }
   .tb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
   .grps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
   .grp { padding: 6px 8px 6px 16px; }
