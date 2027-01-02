@@ -40,7 +40,7 @@
 
 === salmonfarfalle | 505b529e | salmonfarfalle | Salmon pasta with cream and dill | Pasta con salmón, nata y eneldo | st48
 320 | 320 g | 5 | Dried farfalle | Lacitos secos (farfalle) | durum spaghetti, dried
-400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+400 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 15 | 1 tbsp | 2 | Butter | Mantequilla
 80 | 2 | 3 | Shallots | Chalotas | shallots
 60 | 60 ml | 6 | White wine | Vino blanco
@@ -531,7 +531,7 @@
 @ Cover and reheat gently until the chicken is steaming hot in the middle. | Tapa y recalienta a fuego suave hasta que el pollo humee en el centro.
 
 === misosalmon | 07edf745 | misosalmon | Miso salmon with soba and edamame | Salmón al miso con soba y edamame | st48
-500 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet
+500 | | 1 | Salmon fillet, skinless | Filete de salmón sin piel | salmon fillet, farmed
 36 | 2 tbsp | 5 | White miso paste | Miso blanco | miso +1
 14 | 2 tsp p | 5 | Honey | Miel
 220 | 220 g | 5 | Dried soba noodles | Fideos soba secos | soba noodles
