@@ -869,6 +869,26 @@ await test("a link that tidies its address leaves the next screen's address alon
   assert(!wrong.length, wrong.join("; "));
 });
 
+await test("two tabs: what one saves the other shows, and neither wipes the other's change", async () => {
+  const p = await page(); await p.goto(BASE + "#h-goulash"); await ready(p);
+  const q = await p.context().newPage(); await q.goto(BASE + "#h-lasagne"); await ready(q);
+  const star = (x) => x.getByRole("button", { name: /favourite/i }).first().click();
+  await star(p); await star(q);
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-favs") || "[]").length === 2, null, { timeout: 4000 });
+  await p.click("button:has-text('Add to my week')"); await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 1);
+  await q.click("button:has-text('Add to my week')"); await q.waitForFunction(() => JSON.parse(localStorage.getItem("bb-week")).items.length === 2, null, { timeout: 4000 });
+  await p.evaluate(() => { location.hash = "#week"; }); await p.waitForSelector("main :text('Beef goulash')"); await p.waitForSelector("main a[href^='#h-lasagne']", { timeout: 4000 });
+});
+await test("a full phone: the warning stays until there is room, then the change is saved", async () => {
+  const p = await page(); await p.goto(BASE + "#h-goulash"); await ready(p);
+  await p.evaluate(() => { const set = Storage.prototype.setItem; window.__full = true; Storage.prototype.setItem = function (k, v) { if (window.__full && k.startsWith("bb-")) throw new DOMException("full", "QuotaExceededError"); return set.call(this, k, v); }; });
+  await p.getByRole("button", { name: /favourite/i }).first().click(); await p.click("button:has-text('Add to my week')");
+  await p.waitForSelector("[role=alert]:has-text('Not saved')"); await p.waitForTimeout(3500); assert(await p.isVisible("[role=alert]:has-text('Not saved')"), "the warning went away");
+  await p.evaluate(() => { window.__full = false; });
+  await p.evaluate(() => { location.hash = "#settings-look"; }); await p.click("main button:has-text('Dark')");
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem("bb-favs") || "[]").length === 1 && JSON.parse(localStorage.getItem("bb-week")).items.length === 1, null, { timeout: 4000 });
+  assert(!await p.isVisible("[role=alert]:has-text('Not saved')"), "the warning is still there");
+});
 await test("keys and screen readers: the focus goes with the screen, the step and the question, and the tab has the name of the screen", async () => {
   const p = await page(); await p.goto(BASE + "#learn"); await ready(p); const on = () => p.evaluate(() => { const e = document.activeElement; return e.tagName + " " + e.textContent.replace(/\s+/g, " ").trim().slice(0, 40); });
   await p.waitForFunction(() => document.title === "Learn · Toquebook"); assert(/^BODY/.test(await on()), "the first screen takes the focus: " + await on());

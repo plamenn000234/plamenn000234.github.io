@@ -128,6 +128,7 @@ function mineToR(u: Mine): Recipe {
   o.hay = fold(u.name + " My recipes " + (u.semi ? "semi-finished prep " : "") + u.ing.map((x) => x[0]).join(" ")); o.tl = fold(t);
   return o;
 }
+try { addEventListener("storage", (e) => { if (e.key === KEYS.mine && D.products.length) mineSync(); }); } catch { /* tests without a window */ }
 export function mineSync() {
   forget(); fixCache.clear();
   const all = read<Mine[]>(KEYS.mine, []);

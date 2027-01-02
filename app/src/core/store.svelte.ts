@@ -18,14 +18,19 @@ export function read<T>(k: Key, d: T): T {
   } catch { return d; }
 }
 export function write(k: Key, v: unknown) {
-  try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); return true; }
-  catch { saveFailed(k); return false; }
+  try { localStorage.setItem(k, JSON.stringify(v)); touchKey(k); }
+  catch { unsaved.add(k); tell("cs-save-failed"); return false; }
+  if (unsaved.size) { unsaved.delete(k); again(); }
+  return true;
 }
-/** The phone refused to save (storage full or blocked): the app shows a warning instead of losing the change silently. */
-let lastFail = 0;
-function saveFailed(k: string) {
-  if (Date.now() - lastFail < 60000) return; lastFail = Date.now();
-  try { dispatchEvent(new CustomEvent("cs-save-failed", { detail: k })); } catch {}
+/** The phone refused to save (storage full or blocked): the app shows a warning that stays until everything is saved. */
+const unsaved = new Set<string>();
+const tell = (name: string) => { try { dispatchEvent(new CustomEvent(name)); } catch {} };
+/** There is room again: what is still only on the screen is saved now. */
+function again() {
+  const ks = [...unsaved]; unsaved.clear();
+  for (const k of ks) live.get(k)?.put();
+  if (!unsaved.size) tell("cs-save-ok");
 }
 
 /* ---------- change times per key, for sync between devices (kept outside bb-*, 2.x never sees them) ---------- */
@@ -48,18 +53,24 @@ export function mergeIn(o: any) {
   saveMt(lm); return n;
 }
 
+/** The app open twice (two tabs, or a tab and the installed app): what the other one saved is taken over here at once. Before, each
+    wrote its own copy of the whole list and the last one to save wiped what the other had added. */
+const live = new Map<string, { take(): void; put(): void }>();
+try { addEventListener("storage", (e) => { if (e.key) live.get(e.key)?.take(); }); } catch { /* tests without a window */ }
+
 /** A saved value that the UI can read reactively. Changes, also nested ones, are written back on their own. */
 export class Persisted<T> {
   v = $state() as T;
   private last = "";
   constructor(public k: Key, d: T) {
+    const first = JSON.stringify(d); live.set(k, { take: () => this.reload(JSON.parse(first ?? "null")), put: () => { write(k, JSON.parse(JSON.stringify(this.v))); } });
     this.v = read(k, d);
     this.last = JSON.stringify(this.v);
     $effect.root(() => { $effect(() => { const s = JSON.stringify(this.v); if (s !== this.last) { this.last = s; write(this.k, JSON.parse(s)); } }); });
   }
   set(v: T) { this.v = v; this.save(); }
   save() { this.last = JSON.stringify(this.v); write(this.k, JSON.parse(this.last)); }
-  reload(d: T) { this.v = read(this.k, d); this.last = JSON.stringify(this.v); }
+  reload(d: T) { const v = read(this.k, d); this.last = JSON.stringify(v); this.v = v; }
 }
 
 /* ---------- schema versions and migrations ---------- */
