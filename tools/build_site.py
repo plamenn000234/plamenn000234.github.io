@@ -9,6 +9,7 @@ Cloudflare Pages: build command `python3 tools/build_site.py`, output directory 
 The app itself lives at APP (app.toquebook.app); the site only links to it.
 """
 import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, unicodedata
+from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from concurrent.futures import ThreadPoolExecutor
 import site_extra as X
@@ -1045,6 +1046,16 @@ def main():
             if f == "ing.json": ING = dd
             elif f == "collections.json": ESF = dd
             else: ES.update({k: v for k, v in dd.items() if k in recipe_url})
+    # a Spanish name reads "Dish · what it is · Salsa fresca": the parts are shown joined by commas, so the third one starts in lower case
+    # unless the cards write the word with a capital inside a sentence (Navidad, Yucatán)
+    tx_ = json.dumps(list(ES.values()), ensure_ascii=False)
+    lo_, up_ = Counter(re.findall(r"(?<!\w)[a-zà-ÿ][\w'-]*", tx_)), Counter(w.lower() for w in re.findall(r"(?<=[a-zà-ÿ,] )[A-ZÀ-Ý][\w'-]*", tx_))
+    for tx in ES.values():
+        ps_ = tx["n"].split(" · ")
+        for i, p_ in enumerate(ps_[2:], 2):
+            w_ = re.match(r"[\w'-]*", p_).group(0).lower()
+            if lo_[w_] > up_[w_]: ps_[i] = p_[:1].lower() + p_[1:]
+        tx["N"], tx["n"] = tx["n"], " · ".join(ps_)  # N = as written, for the page title
     es_url = {rid: f"/es/r/{slug(short(tx['n']))}-{rid}/" for rid, tx in ES.items()}
 
     def nlab(b, lang):  # "10 portions"; a one-batch card shows its yield ("≈ 150 g", "1 drink") instead of "1 portions"
@@ -1121,7 +1132,7 @@ def main():
         tg = a[12] if len(a) > 12 else [-1, -1, -1]
         d = details[rid]
         t, s_ = split_name(tx["n"] if tx else name)
-        parts = [t] + ([s_] if s_ else [])
+        parts = [t] + ([split_name(tx["N"])[1] if tx else s_] if s_ else [])
         fname = fname_of(fi, lang)
         N = N or 1
         course = COURSES[tg[0]] if tg and 0 <= tg[0] < len(COURSES) else ""
