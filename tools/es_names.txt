@@ -221,7 +221,7 @@ Katsuobushi | Katsuobushi
 Candlenuts | Nueces de la India (kemiri)
 Coconut, grated, fresh | Coco fresco rallado
 Pork & beef mince | Carne picada de cerdo y ternera
-Quark | Quark
+Quark | Queso quark
 Asafoetida (hing), compounded | Asafétida (hing) compuesta
 Skyr | Skyr
 Stock cube | Pastilla de caldo
@@ -1305,7 +1305,7 @@ Telemea (sheep cheese) | Telemea (queso de oveja)
 Chicken hearts | Corazones de pollo
 Sulguni | Sulguni
 Pike-perch fillets | Filetes de lucioperca
-Edam | Edam
+Edam | Queso edam
 Redcurrants | Grosellas rojas
 Gurnard fillets | Filetes de rubio
 Pork, minced | Cerdo picado
@@ -1858,7 +1858,6 @@ Celery, finely diced | Apio en dados finos
 Beef mince, coarse | Carne picada de ternera, gruesa
 Chashu pork, braised | Chashu de cerdo braseado
 Beef rump cap (Tafelspitz) | Tapilla de ternera (Tafelspitz)
-Quark | Queso quark
 Chicken breast, poached | Pechuga de pollo pochada
 Tripe, cooked (above) | Callos cocidos (ver arriba)
 Tripe cooking liquor (above) | Caldo de cocción de los callos (ver arriba)
@@ -1902,7 +1901,6 @@ Sirene (brine cheese) | Sirene (queso en salmuera)
 Coleslaw | Ensalada de col
 Aioli | Alioli
 Radicchio di Treviso | Radicchio de Treviso
-Edam | Queso edam
 Gouda | Queso gouda
 Beef, boiled | Ternera cocida
 Cocktail onions | Cebollitas en vinagre
@@ -1944,3 +1942,54 @@ Passion fruit syrup | Jarabe de maracuyá
 Lime cordial | Cordial de lima
 Lemon sorbet | Sorbete de limón
 Sugarloaf | Pan de azúcar
+American cheese, sliced | Queso americano en lonchas
+Ancho chilli, ground | Chile ancho molido
+Butter, for lamination | Mantequilla para laminar
+Calf's feet, split | Manos de ternera partidas
+Cannelloni sheets, dried | Placas de canelones secas
+Gazpacho flatbread (torta cenceña) | Torta cenceña para gazpacho
+Gramigna or small curled egg pasta, dried | Gramigna o pasta rizada pequeña al huevo, seca
+Guindilla peppers, pickled | Guindillas encurtidas
+Italian bread, sliced | Pan italiano en rebanadas
+Marinara sauce | Salsa marinara
+Meat ravioli, fresh | Raviolis de carne frescos
+Pecorino toscano | Pecorino toscano
+Pickled red cabbage | Lombarda encurtida
+Potato tots, frozen | Croquetitas de patata congeladas
+Raspberry jelly, set (gelatine) | Gelatina de frambuesa cuajada
+Salami, soft (salam d'la duja) | Salami blando (salam d'la duja)
+Semolina and wheat flour for frying | Harina de trigo y sémola para freír
+Sponge cake, plain | Bizcocho sencillo
+Water (from the vegetables) | Agua de cocer las verduras
+Fresh white beans, podded (pochas) | Pochas desgranadas
+Corn chips | Fritos de maíz
+Corn oil | Aceite de maíz
+Seedless grapes | Uvas sin pepitas
+Peanuts, roasted and ground | Cacahuetes tostados y molidos
+Butifarra sausage | Butifarra
+Artichoke hearts, fresh or frozen | Corazones de alcachofa, frescos o congelados
+Aïoli | Alioli
+Breadcrumbs, dry | Pan rallado seco
+Breadcrumbs, fresh | Miga de pan fresca
+Burger buns | Panes de hamburguesa
+Cheddar cheese | Queso cheddar
+Chilli-lime salt | Sal con chile y lima
+Coarse cornmeal (corn grits) | Harina de maíz gruesa (polenta)
+Fine oatmeal | Harina de avena fina
+Ginger juice | Zumo de jengibre
+Glacé cherries | Cerezas confitadas
+Gold rum | Ron dorado
+Green peppers, long Italian | Pimientos verdes italianos
+Herbal liqueur (Bénédictine) | Licor de hierbas (Bénédictine)
+Lager beer, chilled | Cerveza lager fría
+Lemon-lime soda | Refresco de lima-limón
+Mozzarella, low-moisture block (for frying) | Mozzarella seca en bloque
+Orgeat (house almond syrup) | Orgeat (jarabe de almendra de la casa)
+Overproof rum | Ron de alta graduación
+Peach liqueur | Licor de melocotón
+Pineapple, peeled | Piña pelada
+Puffed rice cereal | Cereal de arroz inflado
+Ricotta, sheep's milk | Ricotta de oveja
+Squid rings | Anillas de calamar
+Strong wheat flour | Harina de fuerza
+Wheat flour tipo 00 | Harina de trigo tipo 00
