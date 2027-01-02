@@ -245,3 +245,5 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 @media (min-width: 740px) { .rowx { flex-wrap: wrap; overflow: visible; } }
 /* a time or a weight that must not break in the middle: "1 h 30 min" */
 .nobr { white-space: nowrap; }
+/* a heading that gets the focus with a new screen (core/arrive.ts) is not a control */
+:is(h1, h2, [role="dialog"])[tabindex="-1"] { outline: none; }

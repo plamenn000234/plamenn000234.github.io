@@ -4,6 +4,7 @@
   import { t as tx, tf } from "../core/i18n.svelte";
   import { withF } from "../core/region";
   import type { Q } from "../core/learn";
+  import { holdFocus } from "../core/arrive";
   import Button from "./Button.svelte";
   import Seg from "./Seg.svelte";
   let { qs, order, a, sub, onpick, onfinish }: { qs: Q[]; order: (i: number) => number[]; a: Record<number, number>; sub: boolean; onpick: (i: number, j: number) => void; onfinish: () => void } = $props();
@@ -12,7 +13,7 @@
   const n = $derived(qs.length), na = $derived(Object.keys(a).length), cur = $derived(qs[at]);
   const wrong = $derived(qs.map((_, i) => i).filter((i) => a[i] !== qs[i].x[2]));
   const list = $derived(show === 0 && wrong.length ? wrong : qs.map((_, i) => i));
-  function go(i: number) { at = Math.max(0, Math.min(n - 1, i)); const t = (box?.getBoundingClientRect().top ?? 0) - 150; if (t < 0) scrollBy({ top: t, behavior: "instant" }); }
+  function go(i: number) { holdFocus("main .one h2"); at = Math.max(0, Math.min(n - 1, i)); const t = (box?.getBoundingClientRect().top ?? 0) - 150; if (t < 0) scrollBy({ top: t, behavior: "instant" }); }
 </script>
 {#if !sub}
   <nav class="nums" bind:this={box} aria-label={tx("Questions")}>{#each qs as q, i (q.k)}<button class:an={a[i] != null} aria-current={i === at ? "true" : undefined} aria-label="{tx('Question')} {i + 1}{a[i] != null ? ', ' + tx('answered') : ''}" onclick={() => go(i)}>{i + 1}</button>{/each}</nav>

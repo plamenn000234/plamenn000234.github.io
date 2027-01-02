@@ -4,6 +4,7 @@
   import type { Snippet } from "svelte";
   import { t as tx } from "../core/i18n.svelte";
   import { withF } from "../core/region";
+  import { holdFocus } from "../core/arrive";
   import Icon from "./Icon.svelte";
   import Button from "./Button.svelte";
   let { at, marks, q, opts, order, right, picked, onpick, onnext, note = "", why = "", less }: {
@@ -17,7 +18,7 @@
   <h2>{withF(q)}</h2>{#if note}<p class="from">{note}</p>{/if}
   <div class="opts">{#each order as j (j)}<button class:right={picked != null && j === right} class:wrong={picked === j && j !== right} disabled={picked != null} onclick={() => onpick(j)}><span>{withF(opts[j])}</span>{#if picked != null && j === right}<Icon name="check" size={20} />{:else if picked === j}<Icon name="close" size={20} />{/if}</button>{/each}</div>
   {#if picked != null}<div class="nx"><p>{#if picked === right}<b>{tx("Right.")}</b>{:else}<b>{tx("Not this one.")}</b>{/if}{#if why}{" "}{withF(why)}{/if}{#if picked !== right}{" "}{@render less?.()}{/if}</p>
-    <Button kind="pri" onclick={onnext}>{tx(at + 1 < marks.length ? "Next question" : "See the result")}</Button></div>{/if}
+    <Button kind="pri" onclick={() => { onnext(); holdFocus("main .one h2, main h1"); }}>{tx(at + 1 < marks.length ? "Next question" : "See the result")}</Button></div>{/if}
 </section>{/key}
 <style>
   .one { max-width: 760px; padding: 18px 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; animation: in .22s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateX(14px); } } @media (prefers-reduced-motion: reduce) { .one { animation: none; } }

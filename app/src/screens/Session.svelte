@@ -17,6 +17,7 @@
   import { BASE, SET_DAYS, clock, fill, ingText, loc, session, sizeNote, type HomeDish } from "../core/home";
   import { fitSet, pickIds } from "../core/eat";
   import { partsOf, type Part } from "../core/stepPart";
+  import { holdFocus } from "../core/arrive";
   import { router } from "../core/router.svelte";
   import { voice, type Said } from "../core/voice.svelte";
   import { cookedNow } from "../core/diary.svelte";
@@ -42,7 +43,7 @@
   // half a day later it is another cooking session; one dish that was finished starts again when it is opened again
   const opened = st.v;
   const i = $derived(st.v.k === key && Date.now() - st.v.t < 432e5 && !(one && st.v === opened && st.v.i >= S.jobs.length) ? Math.min(st.v.i, S.jobs.length) : one ? 0 : -1);
-  const set = (n: number) => { st.set({ k: key, i: n, t: Date.now() }); scrollTo({ top: 0 }); };
+  const set = (n: number) => { st.set({ k: key, i: n, t: Date.now() }); scrollTo({ top: 0 }); holdFocus("main h1"); };
   const cur = $derived(i >= 0 && i < S.jobs.length ? S.jobs[i] : null);
   const step = (j: { dish: number; step: number }) => list[j.dish].h.s[j.step];
   const txt = (j: { dish: number; step: number }) => { const s = step(j); return fill(loc([s[5], s[6]], lang.v), list[j.dish].p / BASE, lang.v); };

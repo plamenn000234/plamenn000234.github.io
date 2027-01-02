@@ -77,6 +77,7 @@ export function parse(h: string): Route {
 
 import { flushSync } from "svelte";
 import { hero } from "./hero";
+import { arrived } from "./arrive";
 
 // How deep a screen sits: a tab (0), a page inside it (1), a lesson, test or cook mode (2).
 // Going deeper slides the new screen in from the right, going back from the left, like a native app (deep analysis 10.12 item 21).
@@ -112,10 +113,10 @@ class Router {
       const h = location.hash, qi = h.indexOf("?"), base = qi >= 0 ? h.slice(0, qi) : h;
       if (REDIRECT[base]) history.replaceState(null, "", REDIRECT[base] + (qi >= 0 ? h.slice(qi) : ""));
       const next = location.hash, same = next === this.#want; if (anim && same) return; this.#want = next;
-      const y = this.#arrive(next); if (same) return;
-      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); };
+      const at = this.#at, left = this.#trail[at]?.h, y = this.#arrive(next), from = this.#at < at ? left : undefined, hello = () => arrived({ first: !anim, home: parse(next).view === "today", from }); if (same) { hello(); return; }
+      const d: any = document, show = () => { flushSync(() => (this.hash = next)); this.#scroll(y); hello(); };
       if (anim && d.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const a = depth(parse(this.hash)), b = depth(parse(next)); document.documentElement.dataset.vt = b > a ? "fwd" : b < a ? "back" : ""; const old = band(), pic = hero(this.hash, next); const t = d.startViewTransition(() => { show(); const now = band(); d.documentElement.style.setProperty("--vt-h", (old && now ? Math.min(old, now) : old || now) + "px"); return pic.land(); }); t.ready?.catch(() => {}); t.finished?.then(pic.done, pic.done); t.updateCallbackDone?.catch(() => {}); }
-      else if (anim) show(); else this.hash = next;
+      else if (anim) show(); else { this.hash = next; hello(); }
     };
     fix(false);
     addEventListener("hashchange", () => fix(true));

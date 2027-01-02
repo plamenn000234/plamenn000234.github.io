@@ -95,7 +95,8 @@
     <div class="bar"><i style="width:{((i + 1) / steps.length) * 100}%"></i></div>
     <section class="step" bind:this={box} onpointerdown={down} onpointerup={up} role="presentation">
       <div class="sh"><p class="n">{tx("Step")} {i + 1} {tx("of")} {steps.length}{steps[i].comp ? " · " + partOf(steps[i].comp, p !== r.N) : ""}</p>{#if voice.on && voice.can}<button class="rd" onclick={read}><Icon name="voice" size={16} />{tx("Read again")}</button>{/if}</div>
-      {#key i}<p class="tx" class:short={steps[i].s.length < 110}><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>
+      <div aria-live="polite">{#key i}<p class="tx" class:short={steps[i].s.length < 110}><Timed text={steps[i].s} ctx={r ? rt(r) : ""} /></p>{/key}</div>
+      {#key i}
         {@const pcs = piecesIn(d, steps[i].c, steps[i].k, r?.N || 1, p)}{#if steps[i].use.length || pcs.length}<ul class="use" aria-label={tx("Quantities for this step")}>{#each steps[i].use as u (u.key)}{@render amount(u)}{/each}{#each pcs as [q, w] (w)}<li class="pc"><span>{w}</span><b class="num">{q}</b></li>{/each}</ul>{/if}
         {#if steps[i].rest.length}<p class="rl">{tx("Also in the recipe")}</p><ul class="use">{#each steps[i].rest as u (u.key)}{@render amount(u)}{/each}</ul>{/if}{/key}
       {#if who.home && !isEs(d)}{@const words = plainWords([steps[i].s])}{#if words.length}<div class="next"><Plain {words} /></div>{/if}{/if}

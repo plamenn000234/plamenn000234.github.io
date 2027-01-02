@@ -869,6 +869,17 @@ await test("a link that tidies its address leaves the next screen's address alon
   assert(!wrong.length, wrong.join("; "));
 });
 
+await test("keys and screen readers: the focus goes with the screen, the step and the question, and the tab has the name of the screen", async () => {
+  const p = await page(); await p.goto(BASE + "#learn"); await ready(p); const on = () => p.evaluate(() => { const e = document.activeElement; return e.tagName + " " + e.textContent.replace(/\s+/g, " ").trim().slice(0, 40); });
+  await p.waitForFunction(() => document.title === "Learn · Toquebook"); assert(/^BODY/.test(await on()), "the first screen takes the focus: " + await on());
+  const row = p.locator("main a[href='#m-m3']").first(); await row.focus(); await row.press("Enter");
+  await p.waitForFunction(() => document.title === "Food Safety & Allergens · Toquebook" && document.activeElement.tagName === "H1");
+  await p.goBack(); await p.waitForFunction(() => document.activeElement.getAttribute("href") === "#m-m3");
+  await p.goto(BASE + "#quiz-m3"); await p.waitForSelector(".one .opts button"); const q1 = await p.locator(".one h2").innerText();
+  await p.locator(".one .opts button").first().press("Enter"); await p.locator(".one .nx button").press("Enter"); await p.waitForFunction((q) => document.activeElement.tagName === "H2" && document.activeElement.textContent !== q, q1);
+  await p.goto(BASE + "#today"); await p.waitForFunction(() => document.title === "Toquebook"); assert(p.errors.length === 0, p.errors.join("; "));
+});
+
 await test("at home: a search in everyday words, in English and in Spanish", async () => {
   const p = await page(); await p.goto(BASE + "#today"); await ready(p); await p.evaluate(() => localStorage.setItem("bb-role", '"home"')); await p.reload(); await ready(p);
   await p.goto(BASE + "#recipes?q=air%20fryer%20chicken"); await p.waitForSelector(".hh:has-text('chicken')"); await p.waitForSelector("text=No recipe has all of these words"); assert(await p.locator(".list .row").count() > 10, "air fryer chicken");
