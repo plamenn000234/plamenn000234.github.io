@@ -99,6 +99,7 @@ CARD_DATE = {}  # card id -> date of the last commit that changed its r/*.json (
 # 21.12 site cleanup (December core update): pages kept out of Google's index. They stay on the site for people and the app,
 # get <meta name="robots" content="noindex,follow"> and are left out of the sitemaps.
 NOINDEX = set()
+RICH = set()  # the pictures for search results that a page names; the others are not uploaded (20,000 files is the limit of the host)
 # parts of a whole: the courses of a tasting menu, one bonbon of a box, one lunch box of a range. Nobody searches for them alone.
 PART = re.compile(r"^((Menu I{1,3}|Plant-Based Menu) · \d|Moulded Bonbon · |Lunch Box · )")
 
@@ -752,6 +753,7 @@ def page(path, title, desc, body, ld=None, lang="en", alts=None, og=None):
     body = P.mark_arrow_links(body).replace('src="/fuego/fuego.webp"', FUEGO_SRCSET)
     if "/r/" not in path: body = P.stack_tables(P.units_page(body, not re.search(r"meal-prep|52-", path)))  # a tech card does it for its steps and storage
     html_ = ONE_RE.sub(lambda m: "1 " + ONE[m.group(1)], img_v(head + body + foot))
+    RICH.update(re.findall(r"/img/rich/([\w-]+\.jpg)", html_))
     with open(fn, "w", encoding="utf-8") as f: f.write(html_)
 
 
@@ -1280,7 +1282,10 @@ def main():
             og = f"{OG_HOST}/og/{rid}.jpg"  # the link poster (with text) stays for WhatsApp, Telegram, Facebook
         # 15.12: Google's recipe results crop the picture to 1:1, 4:3 or 16:9; the poster's text came out cut in half there.
         # Three clean drawings of the dish, 1200 px wide (tools/rich_images.py), one per collection picture.
-        ld["image"] = [f"{BASE}/img/rich/{pic}-{k}.jpg" for k in ("1x1", "4x3", "16x9")]
+        # 02.01.2027: all three only on the cards people find; the other cards in the index carry one, the cards out of the index the drawing of the page.
+        rich = [] if rid in NI_ND else [f"/img/rich/{pic}-{k}.jpg" for k in (("1x1", "4x3", "16x9") if rid in POP else ("4x3",))]
+        here = lambda u: os.path.exists(OUT + u)
+        ld["image"] = [BASE + u for u in rich if here(u)] or [BASE + next(u for u in (f"/img/big/{pic}.webp", f"/img/dish/{pic}.webp") if here(u))]  # a few drawings have no crops for search results
         page(url_of(rid, lang), title, desc, body, ld, lang, alts, og)
         urls.append(url_of(rid, lang))
         if rid in CARD_DATE: LASTMOD[url_of(rid, lang)] = CARD_DATE[rid]
@@ -1297,7 +1302,7 @@ def main():
     print(f"noindex: {len(NI)} tech cards (menu courses, bonbons, lunch boxes, second copies of a dish)")
     ND = {i for i in NO_DEMAND if i in recipe_url and i not in POP} - NI
     print(f"noindex: {len(ND)} tech cards Google never showed (site-data/noindex-no-demand.json)")
-    NI |= ND
+    NI |= ND; NI_ND = NI
     NOINDEX.update(url_of(i, "en") for i in NI); NOINDEX.update(url_of(i, "es") for i in NI if i in ES)
     sample = int(os.environ.get("SITE_SAMPLE", 1))  # work on the design: SITE_SAMPLE=200 writes only every 200th card
     for k_, a in enumerate(rows):
@@ -1674,6 +1679,8 @@ def main():
         fn = os.path.join(OUT, f); out = open(fn, encoding="utf-8").read().replace(f"{BASE}/{f}", f"{BASE}/{f[:-5]}")  # Pages serves /privacy, .html redirects there
         open(fn, "w", encoding="utf-8").write(out)
     page("/404.html", "Page not found | Toquebook", "This page does not exist.", '<section class="nf"><span class="fgo" data-mood="1" role="img" aria-label="Fuego, unimpressed"><img src="/fuego/fuego.webp" alt="" width="180" height="180"></span><h1>86\'d. Not on the menu.</h1><p class="lead">The page you opened does not exist. Try the <a href="/recipes/">tech cards</a>, the <a href="/tools/">calculators</a> or the <a href="/">home page</a>.</p><div class="nfs so" hidden></div><p><button class="btn" type="button" data-search="">Search the site</button></p></section><script src="/fuego/f.js" defer></script>')
+    for f in os.listdir(os.path.join(OUT, "img/rich")):
+        if f not in RICH: os.remove(os.path.join(OUT, "img/rich", f))
     n_files = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"site/: {len(urls)} pages, {n_rec} tech cards, {len(cards)} collections, {n_files} files")
     if n_files > 19000: sys.exit("too many files for Cloudflare Pages (20,000)")
