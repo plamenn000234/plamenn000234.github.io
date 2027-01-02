@@ -27,3 +27,19 @@ describe("the recipe of the day", () => {
     expect(l.some((r) => /Sauce$|^Béchamel/.test(r.t) || /Mulled/.test(r.t))).toBe(false);
   });
 });
+
+describe("a search that would end with nothing", () => {
+  const find = (q: string, home = false) => search({ q, coll: -1, diet: 0, free: new Set(), low: false, sort: "rel", home });
+  it("reads the number of guests and leaves it out of the words", () => {
+    expect(find("beef 100 pax")).toMatchObject({ n: 100, q: null }); expect(find("beef 100 pax").list).toEqual(find("beef").list);
+    expect(find("risotto for 40 guests").n).toBe(40); expect(find("ternera para 25 personas").n).toBe(25); expect(find("paella for 12").n).toBe(12); expect(find("chicken 65").n).toBe(0); // the name of a dish
+  });
+  it("drops the word nobody has, then the word that fits least, and says what it searched", () => {
+    const a = find("somthing with egs"); expect(a.q).toBe("egg"); expect(a.list.length).toBeGreaterThan(5);
+    const b = find("grandma xyzzy lasagne"); expect(b.q).toMatch(/lasagne/); expect(b.list[0].t).toMatch(/lasagn/i);
+    expect(find("qqqqq wwwww")).toMatchObject({ list: [], q: null });
+  });
+  it("a short slip is put right, a short real word is left alone", () => {
+    expect(top("egs")).toEqual(top("eggs")); expect(top("dal").join("|")).toMatch(/dal/i); expect(top("bbq").join("|")).toMatch(/bbq|barbecue/i);
+  });
+});

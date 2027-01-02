@@ -1,9 +1,9 @@
 // Onboarding a new cook: the chef packs tests, recipes and a first-week checklist into one link.
 // The cook opens it: the tests become tasks from the chef (bb-learn), the rest lives in bb-onboard.
 import { Persisted, KEYS } from "./store.svelte";
-import { LP, passed, dayKey, DAY } from "./learnProgress.svelte";
+import { LP, passed } from "./learnProgress.svelte";
 import { byId } from "./catalog";
-import { b64u, unb64u, appBase } from "./util";
+import { b64u, unb64u, appBase, dayKeyIn } from "./util";
 
 export interface Pack { id: string; by: string; st: string; due: string; mods: string[]; recs: string[]; check: string[]; ticks: number[]; known: string[]; at: number }
 export const OB = new Persisted<{ packs: Pack[] }>(KEYS.onboard, { packs: [] });
@@ -13,7 +13,7 @@ export const CHECK = ["Meet the team and the head chef", "Find the fire exits, f
   "Read the allergen matrix of the menu", "Learn the cleaning schedule of your section", "Work one full service next to an experienced cook"];
 
 export function packLink(p: Omit<Pack, "id" | "ticks" | "known" | "at">, days: number) {
-  const due = days ? dayKey(Date.now() + days * DAY) : "";
+  const due = days ? dayKeyIn(days) : "";
   const o = { i: Date.now().toString(36), b: p.by.slice(0, 60), s: p.st.slice(0, 60), d: due, m: p.mods, r: p.recs.filter((id) => byId.has(id) && !byId.get(id)!.mine), c: p.check.map((x) => x.slice(0, 120)).slice(0, 20) };
   return appBase() + "#welcome?d=" + b64u(JSON.stringify(o));
 }

@@ -29,7 +29,7 @@
       {#each qs as x, i}
         <li><p>{withF(x[0])}</p><div class="opts">
           {#each shuf(x[1].length, l.id + i) as j}<button disabled={a[i] != null} class:right={a[i] != null && j === x[2]} class:wrong={a[i] === j && j !== x[2]} onclick={() => pick(i, j)}>{withF(x[1][j])}</button>{/each}
-        </div></li>
+        </div>{#if a[i] != null && x[3]}<p class="why" role="status">{withF(x[3])}</p>{/if}</li>
       {/each}
     </ol>
     {#if n === qs.length}
@@ -43,6 +43,7 @@
   ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: c; }
   li { counter-increment: c; }
   li p { font-weight: 600; font-size: 15px; margin-bottom: 8px; } li p::before { content: counter(c) ". "; color: var(--muted); }
+  li .why { margin: 10px 0 0; font-weight: 400; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); } li .why::before { content: none; }
   .opts { display: grid; gap: 8px; }
   .opts button { text-align: left; padding: 11px 14px; border: 0; border-radius: var(--r-s); background: var(--sunk); color: var(--ink); font-size: 14.5px; line-height: 1.4; min-height: 44px; }
   .opts button.right { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }

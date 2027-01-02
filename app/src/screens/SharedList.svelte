@@ -14,7 +14,7 @@
   let asked = $state(false);
   // your own list, opened from your own link
   const self = () => wk.v.sh?.id === id;
-  $effect(() => { if (untrack(self)) { router.swap("#week?v=2"); return; } if (!id) return; let stop: (() => void) | undefined, on = true; openList(id).then(() => { asked = true; if (on && guest.v?.id === id) stop = watchList("guest"); }); return () => { on = false; stop?.(); }; });
+  $effect(() => { if (untrack(self)) { router.swap("#week?v=2"); return; } if (!id) { asked = true; return; } let stop: (() => void) | undefined, on = true; openList(id).then(() => { asked = true; if (on && guest.v?.id === id) stop = watchList("guest"); }); return () => { on = false; stop?.(); }; });
   const secs = $derived(SECS.map((_, i): Buy[] => (g?.l || []).filter((x) => x[1] === i).map(([k, , n, a]) => ({ k, n, a }))));
   const own = $derived((g?.own || []).map((n): Buy => ({ k: "o:" + n, n, a: "" }))), got = $derived(new Set(g?.done || []));
   function tick(k: string) { haptic(8); guestEdit((x) => { x.done = x.done.includes(k) ? x.done.filter((y) => y !== k) : [...x.done, k]; }); }

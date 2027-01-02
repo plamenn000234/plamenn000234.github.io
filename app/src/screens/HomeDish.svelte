@@ -7,13 +7,15 @@
   import Timed from "../ui/Timed.svelte";
   import Allergen from "../ui/Allergen.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { ROOT, byId } from "../core/catalog";
+  import BigDish from "../ui/BigDish.svelte";
+  import { byId } from "../core/catalog";
   import { minText } from "../core/cardinfo";
   import { withUS } from "../core/region";
   import { fits, serveFits } from "../core/eat";
   import { haptic, shareText, toast } from "../core/ui.svelte";
   import { notIn } from "../core/weekText";
-  import { eat, home, inWeek, setHome, toggleExtra, toggleWeek, wk } from "../core/weekState.svelte";
+  import { weekTap } from "../core/weekTap";
+  import { eat, home, inWeek, wk } from "../core/weekState.svelte";
   import { BASE, fill, homeTime, ingText, loc, sizeNote } from "../core/home";
   import { router } from "../core/router.svelte";
   import { favs, seen, toggleFav } from "../core/kitchen.svelte";
@@ -36,7 +38,7 @@
   const side = $derived(!!hit && !hit.id);
   /** What of this dish the table does not eat: "pork, milk". */
   const no = $derived(h ? notIn(h, eat.v) : "");
-  function week() { if (!hit) return; if (h?.c) { toggleExtra(hit.id); toast.show(tx(inWeek(hit.id) ? "Added to my week" : "Removed from my week")); return; } const a = toggleWeek(hit.id); if (a) setHome(hit.id, true); toast.show(tx(a ? "Added to my week" : "Removed from my week")); }
+  function week() { if (hit) weekTap(hit.id); }
   const main = $derived(h ? h.i.map((x, i) => ({ x, i })) : []);
   // the photo the cook took of it stands in the header instead of the drawing
   const key = $derived(hit ? hit.id || id : "");
@@ -46,13 +48,13 @@
   const back = (e: Event) => { if (history.length > 1) { e.preventDefault(); history.back(); } };
 </script>
 <div class="page">
-  {#if home.d && !h}<Empty art="search" title={tx("This dish is not on the menu")}><a href="#sets">{tx("Ready sets")}</a></Empty>
+  {#if home.d && !h}<Empty page art="search" title={tx("This dish is not on the menu")}><a href="#sets">{tx("Ready sets")}</a></Empty>
   {:else if h && T}
-  <div class="mast hm"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a><button class="fav sh" aria-label={tx("Share the recipe")} onclick={() => shareText(loc(h.n, lang.v), shareDish(h, p, lang.v))}><Icon name="share" size={20} /></button>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}
-    <h1 class:long={loc(h.n, lang.v).length > 22}>{loc(h.n, lang.v)}</h1>
-    <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]}&nbsp;kcal, {h.nu[0]}&nbsp;g {tx("protein per portion")}.</p>
-    <span class="pic" class:ph={!!photo}><img src={photo || `${ROOT}img/dish/${h.art}.webp`} alt="" width="150" height="150" /></span></div>
-  <div class="bar"><div class="pp"><span>{tx("Portions")}</span><Stepper min={1} max={60} bind:value={p} /></div><div class="do"><Button icon="flame" kind="pri" href="#session-h:{id}?p={p}">{tx("Cook")}</Button>{#if !side}<Button icon={on ? "check" : "plus"} onclick={week}>{tx(on ? "In my week" : "Add to my week")}</Button>{/if}</div></div>
+  <div class="mast hm"><div class="tl"><a class="bk" href="#sets" onclick={back}><Icon name="back" size={16} />{tx("Back")}</a><button class="fav" aria-label={tx("Share the recipe")} onclick={() => shareText(loc(h.n, lang.v), shareDish(h, p, lang.v, side))}><Icon name="share" size={20} /></button>{#if card}<button class="fav" aria-pressed={favs.v.includes(card.id)} aria-label={tx("Favourite")} onclick={() => { haptic(8); toast.show(tx(toggleFav(card.id) ? "Added to favourites" : "Removed from favourites")); }}><Icon name="star" size={22} /></button>{/if}</div>
+    <span class="pic" data-hero class:ph={!!photo}>{#if photo}<img src={photo} alt="" />{:else}<BigDish art={h.art} />{/if}</span></div>
+  <section class="ticket hang hd"><div class="nm"><h1 class:long={loc(h.n, lang.v).length > 22}>{loc(h.n, lang.v)}</h1>
+    <p class="note">{minText(T.total)}, {tx("hands-on")} {minText(T.active)}. {h.nu[3]}&nbsp;kcal, {h.nu[0]}&nbsp;g {tx("protein per portion")}.</p></div>
+    <div class="bar"><div class="pp"><span>{tx("Portions")}</span><Stepper min={1} max={60} bind:value={p} /></div><div class="do"><Button icon="flame" kind="pri" href="#session-h:{id}?p={p}">{tx("Cook")}</Button>{#if !side}<Button icon={on ? "check" : "plus"} onclick={week}>{tx(on ? "In my week" : "Add to my week")}</Button>{/if}</div></div></section>
   {#if no}<p class="warn" role="note">{tx("You said you do not eat")}: {no}.</p>{/if}
   <div class="body">
     <section><h2>{tx("Ingredients")}</h2>
@@ -79,13 +81,16 @@
 {#if lacks}<SubSheet rows={subs} onclose={() => (lacks = false)} />{/if}
 <style>
   .sz { margin-top: 12px; }
-  .hm { grid-template-columns: minmax(0, 1fr) auto; } .hm > * { grid-column: 1 / -1; } .hm h1 { grid-column: 1; max-width: 12ch; } .hm h1.long { font-size: clamp(32px, 6vw, 48px); max-width: 16ch; } .hm .note { grid-column: 1; }
-  .pic { grid-row: 2 / span 2; grid-column: 2 !important; align-self: end; margin: 0 -10px -6px 0; } .pic img { display: block; width: 116px; height: 116px; object-fit: contain; filter: var(--dish-f); }
-  @media (max-width: 360px) { .pic img { width: 92px; height: 92px; } }
-  .fav { position: absolute; top: 12px; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
-  .sh { right: 56px; } .pic.ph { margin: 0; } .pic.ph img { object-fit: cover; border-radius: var(--r); width: 108px; height: 108px; }
+  /* the dish stands on the steel rail of the pass, its ticket hangs under it */
+  .hm { margin-bottom: 30px; padding-bottom: 5px; } .tl { display: flex; align-items: center; gap: 8px; } .tl .bk { margin: 0 auto 0 -4px; }
+  .pic { position: relative; z-index: 1; justify-self: center; display: grid; grid-template-rows: 100%; align-items: end; justify-items: center; width: 100%; height: clamp(160px, 26vh, 230px); margin: -6px 0 -12px; }
+  .pic.ph img { display: block; height: 100%; width: auto; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r) var(--r) 0 0; }
+  .hd { padding: 34px 18px 16px; margin-bottom: 26px; display: grid; gap: 16px; } .nm { display: grid; gap: 8px; } .hd h1 { font-size: 42px; max-width: 18ch; } .hd h1.long { font-size: 34px; max-width: 24ch; }
+  .fav { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: var(--r-c); background: var(--fr-2); color: var(--fr-ink); } .fav[aria-pressed="true"] :global(svg) { fill: currentColor; }
+  @media (min-width: 740px) { .pic { height: clamp(220px, 34vh, 320px); } .hd { padding: 44px 28px 24px; gap: 22px; } .hd h1 { font-size: 54px; } .hd h1.long { font-size: 44px; } }
+  @media (min-width: 981px) { .hd { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; } }
   .mis { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
-  .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; } .do { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; justify-content: flex-end; } @media (max-width: 560px) { .bar { display: grid; justify-content: stretch; } .do > :global(*) { flex: 1 1 auto; } } .pp { display: grid; justify-items: start; gap: 5px; font-size: 13px; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; } .do { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; justify-content: flex-end; } @media (max-width: 560px) { .bar { display: grid; justify-content: stretch; } .do > :global(*) { flex: 1 1 auto; } } .pp { display: grid; justify-items: start; gap: 5px; font-size: 13px; color: var(--muted); } @media (max-width: 739px) { .pp { display: flex; align-items: center; justify-content: space-between; font-size: 15px; } }
   .body { display: grid; gap: 32px; } @media (min-width: 740px) { .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; } } @media (min-width: 981px) { .body { gap: 48px; } }
   @media (max-width: 699px) { :global(html.bigtext) dl.nu { grid-template-columns: repeat(2, auto); justify-content: start; gap: 8px 40px; } }
   .nu { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px 12px; max-width: 420px; margin: 4px 0 14px; } .nu dd { margin: 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .nu dt { font-size: 14px; color: var(--muted); }

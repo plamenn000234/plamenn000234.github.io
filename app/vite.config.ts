@@ -3,6 +3,21 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { readdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { DISH } from "./src/core/constants";
+import { splitEs } from "./src/core/setsLang";
+
+/** virtual:sets-en and virtual:sets-es: the two halves of sets.json (see src/core/setsLang.ts). */
+export function setsByLang(): Plugin {
+  const file = new URL("./src/core/sets.json", import.meta.url).pathname;
+  return {
+    name: "sets-by-lang",
+    resolveId: (id) => (/^virtual:sets-(en|es)$/.test(id) ? "\0" + id : undefined),
+    load(id) {
+      const m = /^\0virtual:sets-(en|es)$/.exec(id); if (!m) return;
+      this.addWatchFile(file); const t = splitEs(JSON.parse(readFileSync(file, "utf8")));
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(t[m[1] as "en" | "es"]))})`; // parsed by JSON.parse: quicker than a literal of this size
+    },
+  };
+}
 
 /** Writes sw.js for /v3/ with the list of built files, so 3.0 works offline. The version changes when any file name changes. */
 function offline(): Plugin {
@@ -11,12 +26,12 @@ function offline(): Plugin {
     apply: "build",
     generateBundle(_, bundle) {
       const skip = /obs-|^assets\/(rive-|fuego-[A-Za-z0-9_-]+\.riv|ui-[A-Za-z0-9_-]+\.riv)/; // rive-*, *.riv: the animations (3.5 MB) are saved on first use, not at install (weak phones and "animations off" never need them) // obs-*: Sentry/PostHog, fetched (and then kept) only when switched on // parts of the PDF library our PDFs never use
-      const es = /^assets\/(es|esNames)-/; // the Spanish words: saved with the first start only on a phone that speaks Spanish or has used them
+      const es = /^assets\/(es|esNames|esSets)-/; // the Spanish words: saved with the first start only on a phone that speaks Spanish or has used them
       const spanish = Object.keys(bundle).filter((f) => es.test(f)).sort();
       const own = ["./", ...Object.keys(bundle).filter((f) => !skip.test(f) && !es.test(f) && !f.endsWith(".map")).sort()];
       const img = (d: string) => readdirSync(new URL("../" + d, import.meta.url)).filter((f) => /\.(webp|png)$/.test(f)).sort().map((f) => "../" + d + "/" + f);
       const home = img("img/dish").filter((f) => !DISH.includes(f.slice(12, -5))); // the drawing of one home dish (3 MB in all): saved when it is first shown
-      const shared = ["../index.json", "../learn.json", ...readdirSync(new URL("../lessons", import.meta.url)).filter((f) => f.endsWith(".json")).sort().map((f) => "../lessons/" + f), "../icon-192.png", ...img("img/dish").filter((f) => !home.includes(f)), ...img("img/tool"), ...img("img/empty"), "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/archivo-cond-latin-wght.woff2", "fonts/ibm-plex-sans-latin-wdth.woff2", "fonts/ibm-plex-sans-latin-ext-wdth.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
+      const shared = ["../index.json", "../learn.json", ...readdirSync(new URL("../lessons", import.meta.url)).filter((f) => f.endsWith(".json")).sort().map((f) => "../lessons/" + f), "../icon-192.png", ...img("img/dish").filter((f) => !home.includes(f)), ...img("img/tool"), "../img/empty/offline.webp", "../img/empty/search.webp", "bg/today-dark.webp", "bg/today-light.webp", "bg/learn-dark.webp", "fonts/jetbrains-mono-700.woff2", "fonts/archivo-cond-latin-wght.woff2", "fonts/ibm-plex-sans-latin-wdth.woff2", "fonts/ibm-plex-sans-latin-ext-wdth.woff2", "fonts/inter-vietnamese-wght-normal.woff2", "fonts/Inter-Regular-pdf.ttf", "fonts/Inter-Bold-pdf.ttf", ...readdirSync(new URL("public/learn", import.meta.url)).filter((f) => f.endsWith(".webp")).sort().map((f) => "learn/" + f)];
       const list = [...own, ...shared];
       const h = createHash("sha1").update([...list, ...spanish, ...home].join("|"));
       for (const f of [...shared, ...home]) if (/\.(webp|png)$/.test(f)) h.update(readFileSync(new URL(f.startsWith("../") ? f : "public/" + f, import.meta.url))); // a new picture under the same name refreshes the cache too
@@ -118,7 +133,7 @@ function buildId() {
 export default defineConfig({
   base: "/v3/",
   define: { __BUILD__: JSON.stringify(buildId()), __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
-  plugins: [svelte(), offline(), {
+  plugins: [svelte(), setsByLang(), offline(), {
     name: "sentry-release", apply: "build",
     generateBundle() { if (process.env.SOURCEMAP) this.emitFile({ type: "asset", fileName: "sentry-release.json", source: JSON.stringify({ release: "toquebook-app@" + JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version, dist: buildId() }) }); },
   }],
@@ -129,6 +144,6 @@ export default defineConfig({
     // SOURCEMAP=1 (Deploy workflow only): hidden maps for Sentry, built to a temporary folder; the files are byte-for-byte those in v3/
     sourcemap: process.env.SOURCEMAP ? "hidden" : false,
     // Sentry and PostHog in their own files (obs-*): loaded after start only when the cook allows them, never precached
-    rollupOptions: { output: { chunkFileNames: (c) => (c.name === "sentry" ? "assets/obs-sentry-[hash].js" : c.name.startsWith("module.slim") ? "assets/obs-posthog-[hash].js" : "assets/[name]-[hash].js") } },
+    rollupOptions: { output: { chunkFileNames: (c) => (c.name.includes("sets-es") ? "assets/esSets-[hash].js" : c.name.includes("sets-en") ? "assets/sets-[hash].js" : c.name === "sentry" ? "assets/obs-sentry-[hash].js" : c.name.startsWith("module.slim") ? "assets/obs-posthog-[hash].js" : "assets/[name]-[hash].js") } },
   },
 });

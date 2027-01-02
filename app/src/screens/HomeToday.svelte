@@ -14,6 +14,7 @@
   import { minText } from "../core/cardinfo";
   import { cooked as cookedWeeks, eat, home, nextStart, thisWeek, south, toBuy, wk, weekDishes, loadWeek, table } from "../core/weekState.svelte";
   import { plusDays, seasonFew, yearWeeks } from "../core/year";
+  import { localDay } from "../core/util";
   import { byMeal, mealWord, sideOf, taskHref, taskText } from "../core/weekText";
   import { dayOf, dayTitle, isOver, iso, mealsOf, offset, plainName, weekTasks, type WeekDish } from "../core/week";
   import { homeTime, loc } from "../core/home";
@@ -56,7 +57,7 @@
   // a dish with a home version opens as the home version, with its own drawing
   const rec = $derived(recent.v.map((id) => byId.get(id)).filter((r) => !!r).slice(0, 4).map((r) => ({ r, h: home.d?.r[r.id] })));
   // dinner for today without a plan: other dishes every day, without the ones this kitchen did not like
-  const quick = $derived(home.d ? tonight(home.d, eat.v, Math.floor((Date.now() - now.getTimezoneOffset() * 6e4) / 864e5), 6, skipped(diary.v)) : []);
+  const quick = $derived(home.d ? tonight(home.d, eat.v, localDay(now), 6, skipped(diary.v)) : []);
   const good = $derived(home.d ? liked(diary.v).filter((id) => home.d!.r[id]).slice(0, 8) : []);
   // cooked in the last days and not answered yet: one question, one tap
   const how = $derived.by(() => { const id = askDish(diary.v, iso(now)); return id ? { id, n: home.d?.r[id]?.n || home.bySlug(id)?.dish.n || (byId.get(id) ? ([rt(byId.get(id)!), rt(byId.get(id)!)] as [string, string]) : undefined) } : null; });
@@ -64,7 +65,7 @@
   const day2 = !!first && first < iso(now);
   const ask = $derived(!how && !cloud.a.asked && !cloud.a.stats && !tour.on && recent.v.length > 0);
   // the set of this week and two from the weeks after it, so in December there is no "Hot days, no oven". The third fills the row on a wide screen.
-  const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), Math.floor(Date.now() / 864e5)));
+  const few = $derived(seasonFew(weeks.slice(0, 8).map((x) => x.s), localDay(now)));
 </script>
 <div class="page">
   <div class="mast"><p class="dt">{date}</p><h1>{weekday}</h1>
@@ -75,7 +76,7 @@
       {#if sessionN > 1 && !cooked}<div class="big"><b>{tx("Today you cook")}</b><p>{tasks.filter((t) => t.kind === "cook").map((t) => plainName(t.r)[0]).join(", ")}</p><Button kind="pri" icon="flame" href="#session">{tx("Cook minute by minute")}</Button>{#if left}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}</div>
       {:else if cooked}<div class="big"><b>{tx("The week is cooked")}</b><p>{tx("Pack it, write the day on every box, and you are free until dinner.")}</p><Button href="#week">{tx("Boxes and labels")}</Button></div>
       {:else if tasks.every((t) => t.kind === "warm" || t.kind === "thaw")}<div class="big"><b>{tx(dayTitle(tasks, got, late))}</b></div>{/if}
-      <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}{@const sd = t.kind === "warm" ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{mw ? cap(mw) + ". " : ""}{taskText(t)}</small></a>{#if sd}<a class="sd" href="#h-{sd.k}?p={t.n}">+ {loc(sd.n, lang.v)}<small>{minText(homeTime(sd).total)}</small></a>{/if}</div></li>{/if}{/each}</ul>
+      <ul>{#each tasks as t (t.k)}{#if !(sessionN > 1 && t.kind === "cook" && t.r.home)}{@const sd = t.kind === "warm" ? sideOf(home.d, w, t.r.id) : null}{@const mw = t.kind === "warm" ? mealWord(w, t) : ""}<li class:got={got.has(t.k)}><button class="ck" aria-pressed={got.has(t.k)} aria-label="{tx('Done')}: {plainName(t.r)[0]}" onclick={() => tick(t.k)}><i>{#if got.has(t.k)}<Icon name="check" size={16} />{/if}</i></button><div><a href={taskHref(t)}><b>{plainName(t.r)[0]}</b><small>{mw ? cap(mw) + ". " : ""}{taskText(t)}</small></a>{#if sd}<a class="sd" href="#h-{sd.k}?p={t.n}">+ {loc(sd.n, lang.v)}<small>{minText(homeTime(sd).total)}</small></a>{/if}</div><Dish kind={dishPic(t.r)} art={t.r.home?.art || ""} size={76} /></li>{/if}{/each}</ul>
       {#if left && !cooked && sessionN < 2 && tasks.some((t) => t.kind === "cook" && !got.has(t.k))}<a class="al" href="#week?v=2">{tx("Shopping list")}: {left} {tx("left to buy")}</a>{/if}
     {:else if live && off < 0 && left}<div class="big"><b>{tx("Buy the food")}</b><p>{tx("You cook on")} {cookDay}. {left} {tx("left to buy")}.</p><Button kind="pri" href="#week?v=2">{tx("Shopping list")}</Button></div>
     {:else if live && off < 0}<div class="big"><b>{tx("Everything is bought")}</b><p>{tx("You cook on")} {cookDay}. {#if plan}{tx("See what goes on the stove first.")}{/if}</p><Button kind="pri" href={plan ? "#session" : "#week"}>{tx(plan ? "See the cooking plan" : "Open my week")}</Button></div>
@@ -93,7 +94,7 @@
 
   {#snippet row(ids: string[], d: NonNullable<typeof home.d>)}<div class="sw">{#each ids as id (id)}{@const h = d.r[id]}<a href="#h-{h.k}"><img src="{ROOT}img/dish/{h.art}.webp" alt="" width="112" height="112" loading="lazy" decoding="async" /><b>{loc(h.n, lang.v)}</b><small>{minText(homeTime(h).total)}</small></a>{/each}</div>{/snippet}
   {#if home.d && quick.length}<section class="sec"><div class="sec-h"><h2>{tx("Dinner in 45 minutes")}</h2><a href="#dinners">{tx("All dishes")}</a></div>{@render row(quick, home.d)}</section>{/if}
-  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2><a href="#diary">{tx("Cooking diary")}</a></div>{@render row(good, home.d)}</section>{:else if diary.v.length}<a class="lib" href="#diary"><Icon name="flame" size={22} /><span><b>{tx("Cooking diary")}</b><small>{tx("What you cooked, when, and whether to cook it again")}</small></span><Icon name="fwd" size={16} /></a>{/if}
+  {#if home.d && good.length > 1}<section class="sec"><div class="sec-h"><h2>{tx("Worth cooking again")}</h2><a href="#diary">{tx("Cooking diary")}</a></div>{@render row(good, home.d)}</section>{:else if diary.v.length}<section class="sec"><a class="ln" href="#diary"><Icon name="flame" size={20} /><span><b>{tx("Cooking diary")}</b><small>{tx("What you cooked, when, and whether to cook it again")}</small></span><Icon name="fwd" size={16} /></a></section>{/if}
 
   {#if home.d && few.length}{@const d = home.d}<section class="sec"><div class="sec-h"><h2>{tx("Ready sets")}</h2><a href="#sets">{tx("All sets")}</a></div><div class="gr">{#each few as s (s.id)}<SetCard {s} {d} />{/each}</div></section>{/if}
 
@@ -119,7 +120,7 @@
   /* the first card a new cook sees: what the week looks like on the plate */
   .ph3 { display: flex; gap: 6px; min-height: 92px; margin: -10px 0 2px -6px; } .ph3 img { width: 92px; height: 92px; object-fit: contain; filter: var(--dish-f); }
   @media (min-width: 700px) { .hi { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; } .hi > * { grid-column: 1; } .hi .ph3 { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; } .ph3 img { width: 104px; height: 104px; } }
-  ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li > div { flex: 1; min-width: 0; padding: 12px 0; } li a { display: grid; gap: 2px; color: inherit; } li .sd { display: inline-block; padding: 9px 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; } li .sd small { display: inline; margin-left: 8px; white-space: nowrap; font-weight: 400; } .al { min-height: 40px; display: inline-flex; align-items: center; color: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 6px; box-shadow: inset 0 -1px 0 var(--line); } li > :global(.dish) { align-self: center; } .got :global(.dish) { opacity: .45; } li > div { flex: 1; min-width: 0; padding: 12px 0; } li a { display: grid; gap: 2px; color: inherit; } li .sd { display: inline-block; padding: 9px 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; } li .sd small { display: inline; margin-left: 8px; white-space: nowrap; font-weight: 400; } .al { min-height: 40px; display: inline-flex; align-items: center; color: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } li b { font: 600 18px/1.25 var(--f-display); } li small { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   .ck { flex: none; width: 44px; min-height: 48px; margin-left: -8px; border: 0; background: none; display: grid; place-items: center; align-content: start; padding-top: 11px; } .ck i { width: 26px; height: 26px; border-radius: 4px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink); color: #fff; } .got .ck i { background: var(--ok); box-shadow: none; } .got b { color: var(--muted); text-decoration: line-through; }
   .nx { display: grid; gap: 8px; } .nx a { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 15.5px; min-height: 36px; } .nx small { margin-left: auto; color: var(--muted); font-size: 13px; }
   .nw { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; font-size: 14.5px; color: var(--ink-2); } .nw p { flex: 1 1 240px; } .nw b { color: var(--ink); }

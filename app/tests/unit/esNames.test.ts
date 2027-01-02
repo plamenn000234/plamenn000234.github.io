@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { D, R, findProducts, leadOf, libName, load, namesOf, prodIndex } from "../../src/core/catalog";
 import { orderText, ord, tally } from "../../src/core/kitchen.svelte";
 import { S, canon, receive } from "../../src/core/stock.svelte";
-import { namesReady, pn, setLang } from "../../src/core/i18n.svelte";
+import { namesReady, pn, setLang, titlesReady } from "../../src/core/i18n.svelte";
 import { SAME } from "../../src/core/sameProduct";
 
 beforeAll(async () => {
@@ -32,6 +32,12 @@ describe("names in Spanish", () => {
     const r = R.find((x) => x.lines.some(([i]) => D.products[i][0] === "Butter"))!;
     ord.v.lines = [{ id: r.id, pax: 20, mode: "plated", gpg: null, pre: null, k: 1 }];
     expect(orderText()).toContain("Mantequilla — "); setLang("en"); expect(orderText()).toContain("Butter — "); setLang("es");
+  });
+  it("writes the dishes of the order in Spanish too", async () => {
+    await titlesReady(); const r = R.find((x) => x.name === "Chocolate Fondant · Molten Dark Chocolate Cake")!;
+    ord.v.lines = [{ id: r.id, pax: 20, mode: "plated", gpg: null, pre: null, k: 1 }];
+    expect(orderText()).toContain("- Coulant de chocolate · "); expect(orderText()).not.toContain("Fondant");
+    setLang("en"); expect(orderText()).toContain("- Chocolate Fondant · Molten Dark"); setLang("es");
   });
 });
 describe("one product under two different names", () => {

@@ -15,6 +15,8 @@
   import { LD } from "../core/learn";
   import { LP, lessonRecipes, takeTask } from "../core/learnProgress.svelte";
   import { ART } from "../core/learnArt";
+  import { lessonArt } from "../core/cardArt";
+  import Dish from "../ui/Dish.svelte";
   import { STEPS } from "../core/learnSteps";
   import { TOOLS } from "../tools/registry.svelte";
   import { toast } from "../core/ui.svelte";
@@ -26,6 +28,8 @@
   import { withF as rf, region, rules, REGIONS } from "../core/region";
   // lessons where the legal limits differ by region: the reader's rules are shown on top (EU text is the base)
   const RULED = new Set(["five-rules", "food-poisoning", "haccp-plan", "storage", "core-temps", "blast-chiller", "hold-regen", "soup-service", "rice", "starch-portions", "cleaning", "fish-receiving", "fish-parasites", "sous-vide", "cold-kitchen", "banquet-plan", "event-logistics"]);
+  // the table of board colours shows the colours
+  const BOARD: Record<string, string> = { Red: "#c8322b", Yellow: "#f0c02f", Blue: "#2f6db3", Green: "#3d8b46", Brown: "#7a4b2a", White: "#fff", Purple: "#7a4a9c" };
   let { id }: { id: string } = $props();
   // key lessons have two layers: Short (the lesson as it is) and In depth; the choice is kept for the next lesson
   let deep = $state(localStorage.getItem("cs-ldepth") === "1" ? 1 : 0);
@@ -46,11 +50,11 @@
 <LearnLoad lesson={id}>
   {@const e = LD.byL.get(id)}
   <div class="page">
-    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
+    {#if !e}<a class="back" href="#learn"><Icon name="back" size={16} />{tx("Learn")}</a><Empty page art="search" title={tx("This lesson is not on the menu")}><a href="#learn">{tx("Back to Learn")}</a></Empty>
     {:else}
       {@const m = e.m}{@const l = e.l}{@const nx = m.L[e.li + 1]}{@const pv = m.L[e.li - 1]}{@const dn = !!LP.v.done[l.id]}{@const lr = lessonRecipes(l)}{@const tool = l.tool ? TOOLS.find((t) => t.id === l.tool) : null}
       <a class="back" href="#m-{m.id}"><Icon name="back" size={16} />{m.t}</a>
-      <LearnHead ic={m.id} crumb="{tx("Module")} {m.n} · {tx("Lesson")} {e.li + 1} {tx("of")} {m.L.length}" title={l.t} />
+      <LearnHead art={lessonArt(l.id)} crumb="{tx("Module")} {m.n} · {tx("Lesson")} {e.li + 1} {tx("of")} {m.L.length}" title={l.t} />
       <article class="lb">
         <Assign k={"l:" + l.id} mode="banner" />
         <div class="key"><Icon name="today" size={22} /><p>{rf(l.k)}</p></div>
@@ -72,7 +76,7 @@
         {#if STEPS[l.id]}<div class="art">{@html STEPS[l.id]()}</div>{/if}
         {#if l.p?.length}<h2>{tx("Key points")}</h2><ul class="pts">{#each l.p as p}<li><Timed text={p} label={l.t} /></li>{/each}</ul>{/if}
         {#each l.tb || [] as tb}
-          <!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="tw" role="region" aria-label={tb.c || l.t} tabindex="0"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c}<td>{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="tw" role="region" aria-label={tb.c || l.t} tabindex="0"><table><caption>{tb.c}</caption>{#if tb.h?.some(Boolean)}<thead><tr>{#each tb.h as h}<th>{h}</th>{/each}</tr></thead>{/if}<tbody>{#each tb.r as r}<tr>{#each r as c, i}<td>{#if !i && tb.h?.[0] === "Colour" && BOARD[c]}<i class="bc" style:background={BOARD[c]}></i>{/if}{rf(c)}</td>{/each}</tr>{/each}</tbody></table></div>
         {/each}
         {#if l.x?.length}<div class="mist"><h3>{tx("Common mistakes")}</h3><ul>{#each l.x as x}<li>{rf(x)}</li>{/each}</ul></div>{/if}
         {#key l.id}<LessonCheck {l} />{#if l.pr}<StationPractice {l} />{/if}{/key}
@@ -91,6 +95,7 @@
           {#if lr.n > lr.top.length}<p class="note" style="margin-top:8px">{lr.n} {tx("recipes match “")}{lr.q}{tx("”. Search for it in Recipes.")}</p>{/if}
         {/if}
       </article>
+      {#if nx}<a class="nx card press" href="#l-{nx.id}"><Dish kind="" art={lessonArt(nx.id)} size={56} /><span><small>{tx("Next lesson")}</small><b>{nx.t}</b></span><Icon name="fwd" size={16} /></a>{/if}
       <div class="foot">
         {#if pv}<Button href="#l-{pv.id}" icon="back">{tx("Previous")}</Button>{:else}<span></span>{/if}
         <Button kind={dn ? "line" : "pri"} icon={dn ? "check" : undefined} pressed={dn} onclick={() => mark(l.id)}>{tx(dn ? "Done" : "Mark as done")}</Button>
@@ -102,7 +107,7 @@
 <style>
   .lb { display: grid; gap: 14px; margin-top: 18px; max-width: 820px; }
   .lb h2 { font-size: 19px; margin-top: 10px; }
-  .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1), inset 3px 0 0 var(--accent); }
+  .key { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--sh-1); }
   .key :global(svg) { color: var(--accent); flex: none; margin-top: 2px; } .key p { font-size: 16px; line-height: 1.5; font-weight: 500; }
   .lay { display: flex; }
   .prn { display: grid; gap: 8px; padding: 14px 16px; border-radius: var(--r); background: var(--sunk); } .prn > span { font-size: 13px; font-weight: 600; color: var(--ink-2); } .prn .acts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -112,6 +117,7 @@
   .ex { padding: 14px 18px; border-radius: var(--r); background: var(--sunk); } .ex b { font-size: 13px; color: var(--muted); } .ex p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
   .cp { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; } .cp li { display: flex; gap: 8px; align-items: flex-start; } .cp :global(svg) { color: var(--ok); flex: none; margin-top: 3px; }
   .pts { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.55; }
+  .bc { display: inline-block; width: 22px; height: 15px; margin-right: 10px; border-radius: 3px; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .22); }
   .tw { overflow-x: auto; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--sh-1); }
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   caption { text-align: left; padding: 12px 14px 4px; font-weight: 600; font-size: 14px; }
@@ -124,6 +130,7 @@
   .tool { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--ink); width: 100%; max-width: 420px; }
   .ti { width: 44px; height: 44px; border-radius: var(--r); background: var(--sunk); display: grid; place-items: center; flex: none; }
   .tool span:nth-child(2) { flex: 1; display: grid; } .tool b { font-weight: 600; } .tool small { font-size: 12.5px; color: var(--muted); }
+  .nx { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; margin-top: 24px; max-width: 820px; color: var(--ink); } .nx span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; } .nx b { font: 600 15.5px/1.25 var(--f-display); } .nx small { font-size: 12.5px; color: var(--muted); }
   .foot { display: flex; justify-content: space-between; gap: 8px; margin: 24px 0 8px; flex-wrap: wrap; }
   /* lesson diagrams from learnArt.ts */
   /* the diagrams are drawn for light paper, so they keep the light sheet in the dark themes too */

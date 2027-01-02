@@ -5,14 +5,16 @@
   import Button from "../ui/Button.svelte";
   import Seg from "../ui/Seg.svelte";
   import Empty from "../ui/Empty.svelte";
-  import { D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, byId, detail, type Mine } from "../core/catalog";
+  import { D, MINE_SLUG, OTHER_SEC, mineList, mineSave, mineRemove, mineDraft, mineSync, byId, detail, type Mine } from "../core/catalog";
   import { setNote, noteOf } from "../core/notes.svelte";
-  import { photoDel } from "../core/photos";
-  import { foldersOf, putIn } from "../core/folders.svelte";
+  import { photoDel, photoGet, photoPut } from "../core/photos";
+  import { folders, foldersOf, putIn } from "../core/folders.svelte";
   import { ALG } from "../core/constants";
   import { fold } from "../core/util";
   import { favs, recent, ord } from "../core/kitchen.svelte";
   import { toast } from "../core/ui.svelte";
+  import { undoable } from "../core/undo";
+  import { KEYS } from "../core/store.svelte";
   import { router } from "../core/router.svelte";
   let { id = "", semi = false }: { id?: string; semi?: boolean } = $props();
   // svelte-ignore state_referenced_locally
@@ -41,7 +43,6 @@
   const semis = mineList().filter((v) => v.semi && v.id !== id);
   const prods = [...new Set(D.products.filter((p) => p[5] !== "My product").map((p) => pn(p[0])))];
   const back = u ? "#r-" + u.id : src ? "#r-" + src.id : "#c-" + MINE_SLUG;
-  let armDel = $state(false);
 
   function save() {
     const name = x.name.trim(); if (!name) { toast.show(tx("Add a dish name")); (document.getElementById("ed-name") as HTMLInputElement)?.focus(); return; }
@@ -57,18 +58,20 @@
   }
   function del() {
     if (!u) return;
-    if (!armDel) { armDel = true; setTimeout(() => (armDel = false), 3000); return; }
-    mineRemove(u.id);
-    photoDel("dish:" + u.id).catch(() => {}); favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id)); for (const f of foldersOf(u.id)) putIn(f.id, u.id);
-    ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
-    toast.show(tx("Recipe deleted"), "eightysix"); router.go("#c-" + MINE_SLUG);
+    const id = u.id, ph = "dish:" + id, img = photoGet(ph);
+    undoable("Recipe deleted", [KEYS.mine, favs, folders, ord], () => {
+    mineRemove(u.id); favs.set(favs.v.filter((i) => i !== u.id)); recent.set(recent.v.filter((i) => i !== u.id)); for (const f of foldersOf(u.id)) putIn(f.id, u.id);
+      ord.v.lines = ord.v.lines.filter((l) => l.id !== u.id); ord.save();
+    }, { cue: "eightysix", back: () => { mineSync(); img.then((x) => x && photoPut(ph, x)).catch(() => {}); } });
+    img.then(() => photoDel(ph)).catch(() => {});
+    router.go("#c-" + MINE_SLUG);
   }
   function toggleAlg(n: number) { x.algs = x.algs.includes(n) ? x.algs.filter((a) => a !== n) : [...x.algs, n]; }
 </script>
 <div class="page">
   <a class="back" href={back}><Icon name="back" size={16} />{u ? u.name : src ? src.t : tx("My recipes")}</a>
   {#if missing}
-    <Empty title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
+    <Empty art="search" title={tx("Recipe not found")}>{tx("It may have been deleted on this device.")}<div class="ea"><Button href="#c-{MINE_SLUG}">{tx("My recipes")}</Button></div></Empty>
   {:else}
     <div class="sub-h"><div><h1>{tx(u ? "Edit recipe" : fromName ? "Make it mine" : x.semi ? "New semi-finished" : "New recipe")}</h1></div></div>
     {#if !u && !fromName}<p class="note imp">{tx("Is the recipe on a web page or in Excel?")} <a href="#import">{tx("Import it")}</a></p>{/if}
@@ -113,7 +116,7 @@
     <div class="acts end">
       <Button kind="pri" icon="check" onclick={save}>{tx("Save recipe")}</Button>
       <Button href={back}>{tx("Cancel")}</Button>
-      {#if u}<button class="delb" class:arm={armDel} onclick={del}><Icon name="trash" size={17} />{tx(armDel ? "Tap again to delete" : "Delete")}</button>{/if}
+      {#if u}<button class="delb" onclick={del}><Icon name="trash" size={17} />{tx("Delete")}</button>{/if}
     </div>
   {/if}
 </div>
@@ -133,6 +136,5 @@
   .chip.on { background: var(--ink); color: var(--bg); box-shadow: none; } .chip.on i { color: inherit; opacity: .7; }
   .end { margin: 18px 0 8px; align-items: center; }
   .delb { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--warn); font-size: 14px; font-weight: 500; }
-  .delb.arm { background: var(--warn); color: #fff; }
   .imp { margin: -4px 0 12px; } .imp a { text-decoration: underline; text-underline-offset: 2px; }
 </style>

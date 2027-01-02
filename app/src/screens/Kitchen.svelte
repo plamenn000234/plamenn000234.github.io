@@ -18,6 +18,8 @@
   import { byId, D, dishPic } from "../core/catalog";
   import { ALG } from "../core/constants";
   import { fmtQ, fmtQU, wholeP } from "../core/util";
+  import { KEYS } from "../core/store.svelte";
+  import { undoable } from "../core/undo";
   import { toast, copyText, shareText } from "../core/ui.svelte";
   import { router } from "../core/router.svelte";
   import { H, dueToday } from "../core/haccp.svelte";
@@ -38,36 +40,32 @@
   function upd() { ord.save(); replan(); }
   // a long order shows its dishes as short rows; the pencil opens guests, grams and popularity of one dish
   let opened = $state<string[]>([]);
-  function remove(id: string) { o.lines = o.lines.filter((l) => l.id !== id); upd(); }
-  let by = $state(0), showMx = $state(false), arm = $state("");
+  function remove(id: string) { undoable("Removed from the order", [ord], () => { o.lines = o.lines.filter((l) => l.id !== id); upd(); }, { back: replan }); }
+  let by = $state(0), showMx = $state(false);
   const groups = $derived.by(() => { void JSON.stringify(sup.v); return by ? supGroups(c) : []; });
   const dishes = $derived.by(() => { void JSON.stringify(o.lines); return orderDishes(); });
   const bal = $derived.by(() => { void JSON.stringify(o); return menuBalance(o.lines.map((l) => ({ r: byId.get(l.id)!, portions: portions(l) / (1 + (Number(o.reserve) || 0) / 100) })).filter((x) => x.r), Number(o.pax) || 0); });
   const AK = Object.keys(ALG).map(Number);
   const base = () => fileBase(o.name || "order") + (o.date ? "_" + o.date : "");
   function del(id: string, menu: boolean) {
-    const k = (menu ? "m:" : "o:") + id;
-    if (arm !== k) { arm = k; setTimeout(() => { if (arm === k) arm = ""; }, 3000); return; }
-    arm = ""; deleteSaved(id, menu); rev++; toast.show(menu ? "Menu deleted" : "Order deleted", "eightysix");
+    undoable(menu ? "Menu deleted" : "Order deleted", [menu ? KEYS.menus : KEYS.saved, ord], () => deleteSaved(id, menu), { cue: "eightysix", back: () => rev++ }); rev++;
   }
   const STEPS = [["ev", "Event"], ["dishes", "Dishes"], ["shop", "Shopping"], ["", "Prep plan"], ["files", "Files"]];
   function goStep(id: string) { if (!id) return router.go("#prep"); document.getElementById("k-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
   let was = "";
   function dated() { if (again(was, o.date, today())) clearTicks(); if (o.date > "2000") was = o.date; upd(); }
-  function newOrder() { ord.set(blankOrder()); toast.show(tx("New order")); }
+  function newOrder() { undoable("New order", [ord], () => ord.set(blankOrder()), { back: replan }); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("Kitchen")}</h1></div>
   {#if H.v.on}<a class="card hz press" href="#haccp"><Icon name="thermo" size={22} /><span><b>{tx("Food safety logs")}</b><small>{nDue ? tf(nDue > 1 ? "{0} units not checked today" : "1 unit not checked today", nDue) : tx("Temperatures checked today")}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#if S.v.on}<a class="card hz press" href="#stock"><Icon name="stock" size={22} /><span><b>{tx("Stock and write-offs")}</b><small>{nLow ? tf(nLow > 1 ? "{0} products running low" : "1 product running low", nLow) : tf("{0} products on hand", Object.keys(S.v.have).length)}</small></span><Icon name="fwd" size={16} /></a>{/if}
   {#each cloud.signed ? cloud.a.kitchens : [] as kk (kk.id)}<a class="card hz press" href="#team-{kk.id}"><Icon name="tool-prep" size={22} /><span><b>{tx("Kitchen mode ·")} {kk.name}</b><small>{tx("Prep board, house cards and team")}</small></span><Icon name="fwd" size={16} /></a>{/each}
-  <a class="card hz press wkc" href="#week"><Icon name="week" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
-  <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
   <div class="tabs2"><a href="#kitchen" aria-current={tab === 0 ? "page" : undefined}>{tx("Current order")}</a><a href="#kitchen-saved" aria-current={tab === 1 ? "page" : undefined}>{tx("Saved orders and menus")}</a></div>
 
   {#if tab === 0}
     {#if !o.lines.length}
-      <Empty art="orders" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button icon="shuffle" href="#menu-idea">{tx("Suggest a menu")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
+      <Empty art="ticket" title={tx("The order is empty")}>{tx("Add dishes and guests: Toquebook makes the shopping list, the prep plan and the files to print.")}<div class="ead"><AddDish /></div><div class="ea"><Button kind="pri" icon="tab-recipes" onclick={pickDishes}>{tx("Pick dishes")}</Button><Button icon="shuffle" href="#menu-idea">{tx("Suggest a menu")}</Button><Button href="#kitchen-saved">{tx("Saved menus")}</Button></div></Empty>
     {:else}
       <nav class="steps" aria-label={tx("Event steps")}>{#each STEPS as [id, name], i}<button onclick={() => goStep(id)}><i>{i + 1}</i>{tx(name)}</button>{/each}</nav>
       <div class="kcols"><div class="kl">
@@ -101,7 +99,7 @@
       </div>
       <section class="sec ticket paper" id="k-shop">
         <div class="th"><div><p class="eyebrow">{tx("Order list")}</p><h2>{tx(o.name || "Order")}</h2><p class="note">{fmtDay(o.date) || tx("no date")} · {o.pax} {tx("guests · reserve")} {o.reserve}% · {c.count} {tx(c.count === 1 ? "product" : "products")}</p></div>
-          <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText("Order list", orderText(c))}>{tx("Share")}</Button></div></div>
+          <div class="ta"><Button small icon="copy" onclick={() => copyText(orderText(c), "Order list copied")}>{tx("Copy")}</Button><Button small icon="share" onclick={() => shareText(tx("Order list"), orderText(c))}>{tx("Share")}</Button></div></div>
         {#if c.count}<div class="segw"><Seg options={["By section", "By supplier"]} value={by} onchange={(i) => (by = i)} /></div>{/if}
         {#if by === 0}
           {#each c.secs as s, i}{#if s.length}
@@ -124,16 +122,20 @@
       </div>
 
       <a class="card hz press plan" href="#prep"><Icon name="tool-prep" size={22} /><span><b>{tx("Prep plan by day")}</b><small>{tx("Two days before, the day before, service day: what to start when")}</small></span><Icon name="fwd" size={16} /></a>
-      <div class="acts" id="k-files">
+      <div class="acts">
         <Button kind="pri" icon="check" onclick={() => { const r = saveOrder(); if (r) { rev++; toast.show("Heard. Order saved on this device", "heard"); } }}>{tx(o.sid ? "Update saved order" : "Save order")}</Button>
-        <Button icon="pdf" disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{tx("PDF")}</Button>
-        <Button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{tx("CSV")}</Button>
-        <Button icon="tool-allergen" pressed={showMx} onclick={() => (showMx = !showMx)}>{tx("Allergen matrix")}</Button>
-        <Button icon="pdf" href="#book-order">{tx("Card book")}</Button>
-        <Button icon="cook" onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{tx("Service cards")}</Button>
         <Button icon="book" onclick={() => { const m = saveMenu(); if (m) { rev++; toast.show(tf(m.updated ? "Menu updated: {0}" : "Menu saved: {0}", m.name)); } }}>{tx("Save as menu")}</Button>
         <Button icon="plus" onclick={newOrder}>{tx("New order")}</Button>
       </div>
+      {#snippet file(ic: string, t: string, d: string)}<Icon name={ic} size={20} /><span><b>{tx(t)}</b><small>{tx(d)}</small></span><Icon name="fwd" size={16} />{/snippet}
+      <section class="sec" id="k-files"><div class="sec-h"><h2>{tx("Files to print and send")}</h2></div>
+        <div class="card fl">
+          <button disabled={!c.count} onclick={() => makePdf("Order_List_" + base() + ".pdf", orderPdf)}>{@render file("pdf", "Order list, PDF", "By shop section, to print or send")}</button>
+          <button disabled={!c.count} onclick={() => saveFile("Order_List_" + base() + ".csv", orderCsv())}>{@render file("copy", "Order list, CSV", "Opens in Excel and Google Sheets")}</button>
+          <button onclick={() => makePdf("Service_Cards_" + fileBase(o.name || "menu") + ".pdf", () => svcPdf(dishes))}>{@render file("cook", "Service cards", "For the waiters: what is in each dish, two on a page")}</button>
+          <a href="#book-order">{@render file("book", "Card book", "The tech cards of the order in one PDF")}</a>
+          <button aria-expanded={showMx} onclick={() => (showMx = !showMx)}>{@render file("tool-allergen", "Allergen matrix", "14 allergens in every dish, and a QR for the guests")}</button>
+        </div>
       {#if showMx}
         <section class="card pad mx">
           <div class="th"><div><p class="eyebrow">{tx("The 14 allergens, EU 1169/2011")}</p><h2>{tx("Allergen matrix")}</h2></div><Button small icon="pdf" onclick={() => makePdf("Allergen_Matrix_" + base() + ".pdf", mxPdf)}>{tx("PDF")}</Button></div>
@@ -149,27 +151,34 @@
           </div>{/if}
         </section>
       {/if}
-      <p class="note">{tx("Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers:")} <a href="#suppliers">{sup.v.list.length ? tf("{0} saved", sup.v.list.length) : tx("add yours")}</a>.</p>
+      </section>
+      <p class="note" style:margin-top="14px">{tx("Gross (as-bought) quantities from the recipe net weights with standard trim losses. Deduct your stock on hand. Deep-frying oil is not included. Suppliers:")} <a href="#suppliers">{sup.v.list.length ? tf("{0} saved", sup.v.list.length) : tx("add yours")}</a>.</p>
     {/if}
   {:else}
     <section class="sec"><div class="sec-h"><h2>{tx("Saved orders")}</h2><small class="muted">{saved.length}</small></div>
-      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{fmtDay(s.date || "") || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" class:arm={arm === "o:" + s.id} aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}>{#if arm === "o:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
+      {#if saved.length}<div class="sl">{#each saved as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id); router.go("#kitchen"); toast.show(tf("Opened: {0}", s.name)); }}><b>{s.name}</b><small>{fmtDay(s.date || "") || tx("no date")} · {s.pax} {tx("guests ·")} {s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")}</small></button><button class="dl" aria-label={tf("Delete {0}", s.name)} onclick={() => del(s.id, false)}><Icon name="trash" size={17} /></button></div>{/each}</div>
       {:else}<p class="note">{tx("Save an order to keep it here.")}</p>{/if}</section>
     <section class="sec"><div class="sec-h"><h2>{tx("Menus")}</h2><small class="muted">{menus.length}</small></div>
-      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" class:arm={arm === "m:" + s.id} aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}>{#if arm === "m:" + s.id}{tx("Delete?")}{:else}<Icon name="trash" size={17} />{/if}</button></div>{/each}</div>
-      {:else}<Empty art="menu" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
+      {#if menus.length}<div class="sl">{#each menus as s (s.id)}<div class="card sv"><button class="op" onclick={() => { openSaved(s.id, true); router.go("#kitchen"); toast.show(tf("New order from menu: {0}", s.name)); }}><b>{s.name}</b><small>{s.lines.length} {tx(s.lines.length === 1 ? "dish" : "dishes")} · {s.pax} {tx("guests · reserve")} {s.reserve}%</small></button><button class="dl" aria-label={tf("Delete menu {0}", s.name)} onclick={() => del(s.id, true)}><Icon name="trash" size={17} /></button></div>{/each}</div>
+      {:else}<Empty art="prep" title={tx("No menus yet")}>{tx("A menu is a set of dishes you use again and again. Build an order and tap “Save as menu”. Next time start a new order from it in one tap.")}</Empty>{/if}</section>
   {/if}
+  <section class="sec lks">
+    <a class="card hz press stl" class:keep={cloud.a.team || H.v.on} href="#station"><Icon name="timer" size={22} /><span><b>{tx("Station screen")}</b><small>{tx("For a tablet on the wall: today's tasks, big timers, cooling checks")}</small></span><Icon name="fwd" size={16} /></a>
+    <a class="card hz press wkc" href="#week"><Icon name="week" size={22} /><span><b>{tx("My week")}</b><small>{tx("At home: cook once, eat for days. Any recipe fits.")}</small></span><Icon name="fwd" size={16} /></a>
+  </section>
 </div>
 <style>
   /* the wall-tablet screen: on tablets, or on a phone when the team or the food safety logs are on */
   @media (max-width: 759px) { .stl:not(.keep) { display: none; } }
   @media (min-width: 980px) { .kcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } .kcols > .ticket { margin-top: 0; } }
     .hz { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; color: var(--ink); max-width: 760px; }
+  .lks { display: grid; gap: 12px; } .lks .hz { margin: 0; } @media (min-width: 980px) { .lks { grid-template-columns: 1fr 1fr; } }
   .hz span { flex: 1; display: grid; } .hz b { font: 600 15.5px var(--f-display); } .hz small { font-size: 12.5px; color: var(--muted); }
   .tabs2 { display: flex; gap: 2px; padding: 3px; border-radius: var(--r); background: var(--sunk); margin-bottom: 18px; width: max-content; max-width: 100%; }
   .tabs2 a { display: grid; align-items: center; min-height: 38px; padding: 6px 14px; border-radius: var(--r-c); color: var(--muted); font-size: 13.5px; font-weight: 500; line-height: 1.25; }
   .tabs2 a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06); }
   .bal { margin-top: 12px; }
+  .fl { max-width: 760px; padding: 2px 16px; } .fl > * { width: 100%; min-height: 62px; display: flex; align-items: center; gap: 14px; padding: 10px 0; border: 0; background: none; color: var(--ink); text-align: left; } .fl > * + * { box-shadow: inset 0 1px 0 var(--hair); } .fl span { flex: 1; min-width: 0; display: grid; } .fl b { font: 600 15.5px var(--f-display); } .fl small { font-size: 13px; line-height: 1.35; color: var(--muted); } .fl button:disabled { opacity: .5; } .fl [aria-expanded="true"] > :global(svg:last-child) { transform: rotate(90deg); }
   .sec-h .sug { margin: 0 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: var(--r-c); background: var(--sunk); color: var(--ink); font-size: 13px; font-weight: 500; }
   .bal ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
   .bal li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: var(--muted); }
@@ -183,7 +192,7 @@
   .plan { margin: 16px 0 0; }
   .ead { max-width: 480px; margin: 14px auto 0; text-align: left; }
   .ea { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-  .ev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+  .ev { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: start; }
   .tf { display: grid; gap: 5px; min-width: 0; }
   .tf span { font-size: 12px; color: var(--muted); }
   .tf input, .tf select { width: 100%; min-width: 0; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 14px; font-size: 16px; outline: none; }
@@ -211,7 +220,6 @@
   .sv { display: flex; align-items: center; }
   .sv .op { flex: 1; min-width: 0; display: grid; gap: 4px; text-align: left; padding: 16px 18px; border: 0; background: transparent; color: var(--ink); }
   .dl { flex: none; margin-right: 10px; min-width: 40px; height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
-  .dl.arm { background: var(--warn); color: #fff; }
   .segw { margin: 12px 0 4px; }
   .sg { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; } .sg h3 { margin: 0; }
   .sga { display: flex; gap: 6px; }

@@ -1,15 +1,19 @@
 <script lang="ts">
-  import { t as tx, tp, nf, tf, dloc } from "../core/i18n.svelte";
+  import { t as tx, tp, nf, tf, dloc, lang } from "../core/i18n.svelte";
   // Learn: progress, tasks from a chef, card of the day, mistakes to repeat, and the module path.
   import Icon from "../ui/Icon.svelte";
   // Modules are lines of a training record with their number plate, no photos (deep analysis 10.12 item 11).
   import Button from "../ui/Button.svelte";
+  import Dish from "../ui/Dish.svelte";
+  import { lessonArt, moduleArt } from "../core/cardArt";
   import LearnLoad from "../ui/LearnLoad.svelte";
   import Classes from "../ui/Classes.svelte";
   import { sendBack } from "../ui/Assign.svelte";
   import { LD } from "../core/learn";
+  import { withF } from "../core/region";
   import { LP, modDone, passed, dailyPick, streakNow, answerDaily, missDue, shuf, dayKey, taskTitle, taskDone, taskHref, dueTxt, certPdf, examRes, EXAM_N, EXAM_MIN, skillList, passportPdf } from "../core/learnProgress.svelte";
   import { makePdf, fileBase } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast } from "../core/ui.svelte";
   import { OB, progress } from "../core/onboard.svelte";
   import { xp, rank, RANKS, goalToday, GOAL, streakSafe, freezeLeft, G, isoWeek, weekEnds, badgesGot, BADGES, gamesOn } from "../core/game.svelte";
@@ -24,7 +28,7 @@
     if (!v.name) { toast.show(tx("Add your name first")); return; }
     makePdf("Skills_passport_" + fileBase(v.name) + ".pdf", () => passportPdf());
   }
-  function rmTask(k: string) { delete v.tasks[k]; LP.save(); toast.show(tx("Removed")); }
+  function rmTask(k: string) { undoable("Removed", [LP], () => { delete v.tasks[k]; LP.save(); }); }
 </script>
 <div class="page">
   <div class="mast"><h1>{tx("Learn")}</h1></div>
@@ -41,7 +45,7 @@
     {@const gm = gamesOn()}
     <section class="ticket prog">
       <p class="serial"><span>{tx("Training record")}</span><span>{nPass}/{LD.mods.length} {tx("tests")}</span></p>
-      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2></div></div>
+      {#if !gm}<div class="rk"><div><p class="eyebrow">{tx("Your progress")}</p><h2>{done} {tx("of")} {all} {tx("lessons")}</h2>{#if lang.v === "es"}<p class="en">{tx("The lessons are in English; the glossary is in Spanish too.")}</p>{/if}</div>{#if next}<Dish kind="" art={lessonArt(next.id)} size={72} />{/if}</div>
       <!-- the modules as one bar of segments, each filled by its lessons done (replaces the stock photo, frontend-design 09.12) -->
       <div class="mbar" aria-hidden="true" style="--n:{LD.mods.length}">{#each LD.mods as m (m.id)}<i class:on={passed(m.id)} style="--f:{m.L.length ? modDone(m) / m.L.length : 0}"></i>{/each}</div>
       {:else}<div class="rk"><div><p class="eyebrow">{tx("Your rank")}</p><h2>{rk.name}</h2></div>
@@ -79,9 +83,9 @@
             {#each ms as m (m.id)}{@const k = modDone(m)}{@const q = v.quiz[m.id]}
               <li class:here={cur === m} class:full={!!q?.pass}>
                 <a class="mh press" href="#m-{m.id}">
-                  <span class="n">{String(m.n).padStart(2, "0")}</span>
-                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small>{k} {tx("of")} {m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
-                    <span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span></span>
+                  <span class="mic"><Dish kind="" art={moduleArt(m.id)} size={52} />{#if q?.pass}<span class="ck"><Icon name="check" size={13} /></span>{/if}</span>
+                  <span class="t">{#if cur === m}<em>{tx("You are here")}</em>{/if}<b>{m.t}</b><small><span class="num">{String(m.n).padStart(2, "0")}</span>{" · "}{#if k}{k} {tx("of")} {/if}{m.L.length} {tx("lessons")}{q?.pass ? ` · ${tx("test")} ${q.best}%` : ""}</small>
+                    {#if k}<span class="pb"><i style="width:{(k / m.L.length) * 100}%"></i></span>{/if}</span>
                   <Icon name="fwd" size={16} />
                 </a>
               </li>
@@ -103,7 +107,7 @@
       <a class="fact" href="#l-{fl.id}"><span>{fl.k}</span><small>{fl.t} {tx("· Module")} {fm.n}</small></a>
       <p class="dq">{qx[0]}</p>
       <div class="opts">{#each shuf(qx[1].length, today + dp.q.k) as j}<button disabled={!!d} class:right={!!d && j === qx[2]} class:wrong={!!d && j === d.a && j !== qx[2]} onclick={() => answerDaily(j)}>{qx[1][j]}</button>{/each}</div>
-      {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>
+      {#if d}<p class="dres" class:good={d.a === qx[2]}>{tx(d.a === qx[2] ? "Correct. See you tomorrow." : "Not this time. It is added to Repeat mistakes.")}</p>{#if qx[3]}<p class="note">{withF(qx[3])}</p>{/if}
       {:else}<p class="note">{tx(gm ? "Answer every day to keep your streak." : "A new card every day.")}</p>{/if}
     </section>
 
@@ -152,8 +156,9 @@
   .xp { font-size: 13.5px; color: var(--hero-muted); } .xp b { font: 700 28px var(--f-num); color: var(--hero-ink); letter-spacing: -.02em; } .xp .fire { color: #FF9A5C; font-weight: 600; }
   .ladder { display: flex; justify-content: space-between; font-size: 12px; color: #D3D8DE; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); margin-top: -6px; } .ladder .on { color: #FF9A5C; font-weight: 700; }
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .gm { display: grid; gap: 10px; padding: 14px; color: var(--ink); }
-  .gi { width: 56px; height: 56px; border-radius: var(--r); background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
+  .en { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .gm { display: grid; align-content: start; gap: 10px; padding: 14px; color: var(--ink); }
+  .gi { width: max-content; min-width: 56px; padding: 0 9px; height: 56px; border-radius: var(--r); background: #1C2026; color: #fff; display: grid; place-items: center; align-content: center; }
   .gi b { font: 700 20px/1 var(--f-num); color: #FF9A5C; } .gm .gi small { font-size: 12px; color: #C3C9D1; margin-top: 2px; }
   .gm > span:last-child { display: grid; gap: 2px; } .gm b { font: 600 15px var(--f-display); } .gm small { font-size: 12.5px; color: var(--muted); }
   .bdg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-top: 10px; color: var(--ink); }
@@ -206,9 +211,8 @@
   .mods { list-style: none; margin: 0; padding: 0; display: grid; box-shadow: inset 0 1.5px 0 var(--ink); }
   .mods li { position: relative; box-shadow: inset 0 -1px 0 var(--line); }
   .mh { display: flex; align-items: center; gap: 14px; padding: 13px 2px; color: var(--ink); }
-  .n { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line); font: 700 14px var(--f-num); color: var(--muted); }
-  .here .n { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
-  .full .n { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .mic { position: relative; flex: none; width: 52px; height: 52px; }
+  .ck { position: absolute; right: -3px; bottom: -1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--bg); display: grid; place-items: center; } .mh .ck :global(svg) { color: #fff; }
   .t { flex: 1; min-width: 0; display: grid; gap: 2px; } .t b { font-weight: 600; font-size: 15.5px; } .t small { font-size: 12.5px; color: var(--muted); }
   .t em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
   .pb { height: 4px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin-top: 6px; } .pb i { display: block; height: 100%; background: var(--ok); }

@@ -9,6 +9,7 @@
   import { H, KINDS, kindLimit, deg, lim, typed, tUnit, tempOk, coolState, recvOk, addTemp, startCool, checkCool, addRecv, removeRec, dueToday, unitOf, haccpPdf, COOL1, COOL2 } from "../core/haccp.svelte";
   import { sup } from "../core/kitchen.svelte";
   import { makePdf, fmtD } from "../core/files";
+  import { undoable } from "../core/undo";
   import { toast, timers } from "../core/ui.svelte";
   import Thermo from "../ui/Thermo.svelte";
   import { region, rules } from "../core/region";
@@ -33,7 +34,7 @@
   }
   let nu = $state(""), nk = $state(0), editUnits = $state(false);
   function addUnit() { const n = nu.trim(); if (!n) return; H.v.units.push({ id: "u" + Date.now().toString(36), name: n, kind: KINDS[nk][0] }); H.save(); nu = ""; }
-  function delUnit(id: string) { H.v.units = H.v.units.filter((u) => u.id !== id); H.save(); }
+  function delUnit(id: string) { undoable("Removed", [H], () => { H.v.units = H.v.units.filter((u) => u.id !== id); H.save(); }); }
   const recentT = $derived(v.temps.slice(0, 12));
   // the thermometer's target range for each kind of unit, and for deliveries
   const RANGE = { fridge: [-1, 5], freezer: [-30, -18], hot: [rules().hot, 110] } as Record<string, [number, number]>;
@@ -42,13 +43,13 @@
   let cf = $state(""), ct = $state(tUnit() === "°F" ? "158" : "70"), cIn = $state<Record<string, string>>({});
   function start() {
     const f = cf.trim(), t = num(ct); if (!f || t == null) { toast.show(tx("Type the food and its temperature")); return; }
-    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, "Cooling check", f); replan();
+    startCool(f, t); cf = ""; timers.add(COOL1.h * 3600, tx("Cooling check"), f); replan();
   }
   function check(id: string, food: string, first: boolean) {
     const t = num(cIn[id]); if (t == null) { toast.show(tx("Type the core temperature")); return; }
     checkCool(id, t); cIn[id] = ""; replan();
     const c = H.v.cool.find((x) => x.id === id)!;
-    if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), "Cooling final check", food); toast.show(tx("Stage 1 OK. Final check timer started")); }
+    if (first && t <= COOL1.t) { timers.add(Math.max(60, Math.round((c.at + COOL2.h * 36e5 - Date.now()) / 1000)), tx("Cooling final check"), food); toast.show(tx("Stage 1 OK. Final check timer started")); }
     else toast.show(coolState(c) === "ok" ? "Cooling done in time" : tf("Outside the limit: reheat to {0} or throw away, and note it", region() === "us" ? "165 °F" : "75 °C"), coolState(c) === "ok" ? "nod" : "angry");
   }
   const active = $derived.by(() => { void now; return v.cool.filter((c) => !c.done); });
@@ -72,14 +73,13 @@
   const d0 = new Date(); let mi = $state(0);
   const months = [0, 1, 2].map((k) => new Date(d0.getFullYear(), d0.getMonth() - k, 1));
   function pdf() { const m = months[mi]; makePdf("Food_Safety_Log_" + m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0") + ".pdf", () => haccpPdf(m.getFullYear(), m.getMonth())); }
-  let arm = $state("");
-  function del(list: "temps" | "cool" | "recv", id: string) { if (arm !== id) { arm = id; setTimeout(() => { if (arm === id) arm = ""; }, 3000); return; } arm = ""; removeRec(list, id); }
+  function del(list: "temps" | "cool" | "recv", id: string) { undoable("Removed", [H], () => removeRec(list, id)); }
 </script>
 <div class="page">
   <a class="back" href="#kitchen"><Icon name="back" size={16} />{tx("Kitchen")}</a>
   <div class="head"><div><p class="eyebrow">{tx("Food safety")}</p><h1>{tx("Logs")}</h1></div></div>
   {#if !v.on}
-    <Empty title={tx("Food safety logs are off")}>{tx("Fridge temperatures, cooling and deliveries, with a PDF for the inspection. You can turn them off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { H.v.on = true; H.save(); }}>{tx("Turn on")}</Button></div></Empty>
+    <Empty art="fridge" title={tx("Food safety logs are off")}>{tx("Fridge temperatures, cooling and deliveries, with a PDF for the inspection. You can turn them off again in Settings.")}<div class="ea"><Button kind="pri" onclick={() => { H.v.on = true; H.save(); }}>{tx("Turn on")}</Button></div></Empty>
   {:else}
   <div class="top">
     <label class="tf by"><span>{tx("Checked by")}</span><input bind:value={H.v.by} placeholder={tx("Your name or initials")} maxlength="40" onchange={() => H.save()} /></label>
@@ -102,7 +102,7 @@
       <button class="lnk" onclick={() => (editUnits = !editUnits)}>{tx(editUnits ? "Done" : "Add or remove units")}</button>
       {#if editUnits}<div class="add"><input bind:value={nu} placeholder={tx("e.g. Pastry fridge")} aria-label={tx("New unit name")} /><Seg options={KINDS.map((k) => k[1])} bind:value={nk} /><Button small icon="plus" onclick={addUnit}>{tx("Add")}</Button></div>{/if}
     </section>
-    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{deg(x.t)}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if recentT.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each recentT as x (x.id)}{@const u = unitOf(x.u)}<li class:bad={!!u && !tempOk(u.kind, x.t)}><span>{u ? tx(u.name) : tx("Removed unit")}<small>{when(x.at)}{x.by ? " · " + x.by : ""}</small></span><b class="num">{deg(x.t)}</b><button class="x" aria-label={tx("Delete reading")} onclick={() => del("temps", x.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
 
   {:else if tab === 1}
     <section class="card pad form">
@@ -118,7 +118,7 @@
         <div class="in"><input type="number" inputmode="decimal" step="0.1" bind:value={cIn[c.id]} placeholder={tUnit()} aria-label={tf("Core temperature of {0}", c.food)} /><Button small kind="pri" onclick={() => check(c.id, c.food, c.t1 == null)}>{c.t1 == null ? (COOL1.h === 1.5 ? tx("90 min check") : tf("{0} h check", COOL1.h)) : tx("Final check")}</Button></div>
       </section>
     {/each}
-    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {[c.t0, c.t1, c.t2].filter((x) => x != null).map((x) => deg(x!)).join(" → ")}{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : tx("Failed")}</b><button class="x" class:arm={arm === c.id} aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}>{#if arm === c.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if doneCool.length}<h2 class="h2">{tx("Finished")}</h2><ul class="log card">{#each doneCool as c (c.id)}{@const st = coolState(c)}<li class:bad={st !== "ok"}><span>{c.food}<small>{when(c.at)} · {[c.t0, c.t1, c.t2].filter((x) => x != null).map((x) => deg(x!)).join(" → ")}{c.by ? " · " + c.by : ""}</small></span><b>{st === "ok" ? "OK" : tx("Failed")}</b><button class="x" aria-label={tx("Delete record")} onclick={() => del("cool", c.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
 
   {:else}
     <section class="card pad form">
@@ -136,7 +136,7 @@
       {#if rWarn}<p class="warn">{tx("Too warm: reject it or tell the supplier.")}</p>{/if}
       <div><Button kind="pri" icon="check" onclick={saveR}>{tx("Save delivery")}</Button></div>
     </section>
-    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? deg(x.t) + " · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" class:arm={arm === x.id} aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}>{#if arm === x.id}{tx("Delete?")}{:else}<Icon name="close" size={14} />{/if}</button></li>{/each}</ul>{/if}
+    {#if v.recv.length}<h2 class="h2">{tx("Recent")}</h2><ul class="log card">{#each v.recv.slice(0, 15) as x (x.id)}<li class:bad={!x.ok}><span>{x.prod}<small>{when(x.at)}{x.sup ? " · " + x.sup : ""}{x.useBy ? " · " + tx("use by") + " " + fmtD(new Date(x.useBy + "T12:00").getTime()) : ""}{x.by ? " · " + x.by : ""}</small></span><b>{x.t != null ? deg(x.t) + " · " : ""}{tx(x.ok ? "Accepted" : "Rejected")}</b><button class="x" aria-label={tx("Delete record")} onclick={() => del("recv", x.id)}><Icon name="close" size={14} /></button></li>{/each}</ul>{/if}
   {/if}
   <p class="note foot">{tx("Saved on this device only. Make the PDF each month and keep it with your HACCP file. These limits are common defaults: follow your own plan and local rules.")}</p>
   {/if}
@@ -161,7 +161,6 @@
   .in input { width: 92px; border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 9px 12px; font: 600 18px var(--f-display); text-align: right; outline: none; }
   .in input:focus { box-shadow: inset 0 0 0 2px var(--ink); background: var(--raised); }
   .x { width: 32px; height: 32px; border: 0; border-radius: var(--r-c); background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 12px; flex: none; }
-  .x.arm { width: auto; padding: 0 10px; background: var(--warn); color: #fff; }
   .lnk { justify-self: start; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; padding: 2px 0; }
   .add { display: grid; gap: 10px; }
   .add input { border: 0; border-radius: var(--r-s); background: var(--sunk); padding: 11px 12px; font-size: 16px; }

@@ -11,7 +11,7 @@
 </script>
 <a class="tile" class:compact href="#tool-{t.id}">
   <span class="ic"><ToolIcon id={t.id} icon={t.icon} size={compact ? 24 : 28} /></span>
-  <span class="tx"><b>{usWords(tx(toolName(t)))}</b>{#if compact}<small class="num">{last || tx(t.desc)}</small>{:else}<small>{tx(t.desc)}</small>{#if last}<small class="last num">{tx("Last:")} {last}</small>{/if}{/if}</span>
+  <span class="tx"><b>{usWords(tx(toolName(t)))}</b>{#if compact}<small class="num" class:got={!!last}>{last || tx(t.desc)}</small>{:else}<small>{tx(t.desc)}</small>{#if last}<small class="last num">{tx("Last:")} {last}</small>{/if}{/if}</span>
 </a>
 <style>
   .tile { display: grid; align-content: space-between; gap: 18px; padding: 16px; min-height: 148px; background: var(--surface); border-radius: var(--r); box-shadow: var(--sh-1); color: var(--ink);
@@ -30,4 +30,6 @@
   .compact .tx { min-width: 0; }
   .compact b { font-size: 14.5px; }
   .compact small { margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  /* two in a row on a phone: a cut-off half of a sentence says nothing, the last result does */
+  @media (max-width: 480px) { .compact small:not(.got) { display: none; } .compact { min-height: 68px; } }
 </style>

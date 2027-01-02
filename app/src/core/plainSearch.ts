@@ -36,7 +36,7 @@ export function esToEn(q: string): string {
 /** Words about the evening, the pot or the wallet: no card has them. */
 const DINNER = "batch ?cook(?:ing)?|dinners?|lunch(?:es)?|almuerzos?|suppers?|weeknight|tonight|meal ?prep|meals?|cenas?|comidas?";
 const POTS = "air ?fryer|slow ?cooker|crock ?pot|instant ?pot|pressure cooker|sheet ?pan|traybake|one ?pot|one ?pan|dutch oven|freidora( de aire)?|olla (lenta|rapida|express|a presion)";
-const STYLE = new RegExp(`(^| )(${DINNER}|${POTS}|oven|skillet|stovetop|microwave|easy|easiest|quick|quickest|fast|simple|healthy|cheap|budget|best|perfect|homemade|leftovers?|recipes?|lunch(es)?|ideas?|how to (make|cook)|for (two|one|kids|a crowd|the week|beginners)|kids|family|\\d+ minutes?|with|and|the|a|of|in|for|al horno|a la plancha|horno|sarten|microondas|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|economic[oa]s?|caser[oa]s?|sobras|recetas?|almuerzos?|para (dos|uno|ninos|la semana)|esta noche|de|del|con|la|el|los|las|y|en)(?= |$)`, "g");
+const STYLE = new RegExp(`(^| )(${DINNER}|${POTS}|oven|skillet|stovetop|microwave|easy|easiest|quick|quickest|fast|simple|healthy|cheap|budget|best|perfect|homemade|leftovers?|recipes?|something|anything|lunch(es)?|ideas?|how to (make|cook)|for (two|one|kids|a crowd|the week|beginners)|kids|family|\\d+ ?min(ute|uto)?s?|with|and|the|a|of|in|for|al horno|a la plancha|horno|sarten|microondas|facil(es)?|rapid[oa]s?|san[oa]s?|saludables?|barat[oa]s?|economic[oa]s?|caser[oa]s?|sobras|recetas?|algo|almuerzos?|para (dos|uno|ninos|la semana)|esta noche|de|del|con|la|el|los|las|y|en)(?= |$)`, "g");
 /** What is left of a query without those words: "air fryer chicken" is "chicken", "easy dinner" is "" (any dinner). Null when there is nothing to leave out. */
 export function relax(q: string): string | null {
   const a = fold(q).replace(/[^\p{L}\p{N}%]+/gu, " ").trim(), b = a.replace(STYLE, "$1").replace(/ +/g, " ").trim();
@@ -46,3 +46,18 @@ export function relax(q: string): string | null {
 export const wantsIdeas = (q: string) => relax(q) === "" && new RegExp(`(^| )(${DINNER})(?= |$)`).test(fold(q).replace(/[^\p{L}\p{N}]+/gu, " ").trim());
 /** "sheet pan chicken" matches a ramen with a pan in its name, so a query with the pot in it is searched without the pot from the start. */
 export const potWords = (q: string) => new RegExp(`(^| )(${POTS})(?= |$)`).test(fold(q).replace(/[^\p{L}\p{N}]+/gu, " ").trim());
+
+const PAX = "pax|ppl|pers|people|persons?|guests?|covers|portions?|servings?|personas?|comensales|invitados|raciones|cubiertos";
+const PAX_RE = [new RegExp(`(^| )(?:for |para )?(\\d{1,4}) ?(?:${PAX})(?= |$)`, "i"), /(^| )(?:for|para) (\d{1,4})$/i];
+/** "beef stew for 80 guests": the words without the number, and 80 (0 when no number of guests is named). */
+export function guests(q: string): { q: string; n: number } {
+  for (const re of PAX_RE) { const m = re.exec(q), n = m ? Number(m[2]) : 0; if (m && n >= 1 && n <= 5000) return { q: q.replace(re, "$1").replace(/\s+/g, " ").trim(), n }; }
+  return { q, n: 0 };
+}
+/** The time a search asks for: "20 minute dinner" is 20, "quick pasta" and "cena rápida" up to 35, 0 = it says nothing about time. */
+export function maxMin(q: string): number {
+  const t = fold(q), m = /(?:^| )(\d{1,3}) ?-?min(?:ute|uto)?s?(?= |$)/.exec(t); if (m) return Number(m[1]);
+  return /(^| )(quick|quickest|quickly|fast|rapid[oa]s?)(?= |$)/.test(t) ? 35 : 0;
+}
+/** What the list says when it could not keep every word: a search for minutes, or words no card has. */
+export const looseNote = (q: string) => (maxMin(q) ? "The tech cards give no total time. This is what we have for" : "No recipe has all of these words. This is what we have for");

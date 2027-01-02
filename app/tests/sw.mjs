@@ -4,6 +4,7 @@
 import { createRequire } from "module";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { join, extname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = new URL("../../", import.meta.url).pathname, PORT = 8771;
@@ -53,13 +54,14 @@ const saved = async (locale, before) => {
   await c.addInitScript(() => { localStorage.setItem("bb-tour3", "1"); localStorage.setItem("bb-fuego", JSON.stringify({ on: false })); localStorage.setItem("cs-api", "http://localhost:1"); });
   const q = await c.newPage(); if (before) { await q.goto(URL0 + "ok.json"); await q.evaluate(before); }
   await q.goto(URL0); await q.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
-  const n = await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (k !== "cs3-old") n += (await (await caches.open(k)).keys()).filter((r) => /\/assets\/(es|esNames)-/.test(r.url)).length; return n; });
+  const n = await q.evaluate(async () => { let n = 0; for (const k of await caches.keys()) if (k !== "cs3-old") n += (await (await caches.open(k)).keys()).filter((r) => /\/assets\/(es|esNames|esSets)-/.test(r.url)).length; return n; });
   await c.close(); return n;
 };
 await test("an English phone does not download the Spanish words", async () => { const n = await saved("en-GB"); assert(n === 0, n + " saved"); });
-await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 2, n + " saved"); });
-await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 2, n + " saved"); });
-// The drawings of the home dishes (3 MB) are saved when they are seen, not at the first start; an update keeps the seen ones
+await test("a Spanish phone has them offline", async () => { const n = await saved("es-MX"); assert(n === 3, n + " saved"); });
+await test("an update keeps Spanish offline for a cook who switched to it", async () => { const n = await saved("en-GB", async () => { await (await caches.open("cs3-old")).put("/v3/assets/es-old.js", new Response("x")); }); assert(n === 3, n + " saved"); });
+// The shared drawings are the DISH list of the app; the rest (3 MB) are saved when they are seen, not at the first start; an update keeps the seen ones
+const DISH = JSON.parse(readFileSync(new URL("../src/core/constants.ts", import.meta.url), "utf8").match(/export const DISH=(\[[^\]]*\])/)[1]);
 const pics = async (before) => {
   const c = await b.newContext(); await c.route(/fonts\.(googleapis|gstatic)\.com|accounts\.google\.com|toquebook\.app/, (r) => r.abort());
   const q = await c.newPage(); if (before) { await q.goto(URL0 + "ok.json"); await q.evaluate(before); }
@@ -67,7 +69,7 @@ const pics = async (before) => {
   const n = await q.evaluate(async () => { const n = []; for (const k of await caches.keys()) if (k !== "cs3-old") n.push(...(await (await caches.open(k)).keys()).map((r) => (r.url.match(/img\/dish\/([\w-]+)\.webp/) || [])[1]).filter(Boolean)); return n; });
   await c.close(); return n;
 };
-await test("the first start saves the shared drawings, not those of single home dishes", async () => { const n = await pics(); assert(n.includes("pot") && n.length > 90, "shared: " + n.length); assert(!n.includes("goulash") && !n.includes("madras"), "home drawings saved at once"); });
+await test("the first start saves the shared drawings, not those of single home dishes", async () => { const n = await pics(), no = DISH.filter((d) => !n.includes(d)); assert(DISH.length > 50 && !no.length, `${n.length} saved, missing: ${no}`); assert(!n.includes("goulash") && !n.includes("madras"), "home drawings saved at once"); });
 await test("an update keeps the drawings of the dishes this phone has shown", async () => { const n = await pics(async () => { await (await caches.open("cs3-old")).put("/img/dish/madras.webp", new Response("x")); }); assert(n.includes("madras") && !n.includes("goulash"), "kept: " + n.includes("madras")); });
 await b.close(); srv.close();
 console.log(out.join("\n") + `\n\n${failed ? failed + " failed" : "all " + out.length + " passed"}`);

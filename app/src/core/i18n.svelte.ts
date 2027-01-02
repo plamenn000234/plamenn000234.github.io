@@ -28,10 +28,15 @@ type Named = { id: string; t: string; s: string; home?: unknown };
 const esName = (r: Named) => (lang.v === "es" && titles.v && !r.home ? titles.v[r.id] : undefined);
 /** The short name of a tech card in the language of the app, and the line under it. */
 export const rt = (r: Named): string => { const n = esName(r); return n ? splitName(n)[0] : r.t; };
+/** The whole name of a tech card in the language of the app, for lists, files and messages. */
+export const rn = (r: Named & { name: string }): string => esName(r) || r.name;
 export const rs = (r: Named): string => { const n = esName(r); return n ? splitName(n)[1] : r.s; };
 function load() { setDec(lang.v === "es"); if (lang.v === "es" && !dict.v) import("./es").then((m) => { dict.v = m.ES; }).catch(() => {}); namesReady(); titlesReady(); try { document.documentElement.lang = lang.v; } catch {} }
 load();
-export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); }
+const langs: (() => void)[] = [];
+/** Called after the language was changed: what loads its Spanish part only when it is needed. */
+export const onLang = (f: () => void) => { langs.push(f); };
+export function setLang(l: Lang) { lang.v = l; try { localStorage.setItem(K, l); } catch {} load(); for (const f of langs) f(); }
 export function t(s: string): string { return lang.v === "es" && dict.v ? dict.v[s] ?? s : s; }
 /** The name of a product or an ingredient in the language of the app: pn("Butter") is "Mantequilla". A name without a translation stays. */
 export const pn = (s: string): string => (lang.v === "es" && names.v ? names.v[s] ?? s : s);

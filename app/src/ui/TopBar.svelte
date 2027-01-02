@@ -10,7 +10,7 @@
   <div class="in">
     <a class="logo" href="#today"><i></i><b>{tx("Toquebook")}</b></a>
     <div class="nav"><TabBar place="top" /></div>
-    <button class="sbtn" onclick={onsearch} aria-label={tx("Search tools, recipes, lessons")}><Icon name="search" size={18} /><span>{tx("Search")}</span></button>
+    <button class="sbtn" onclick={onsearch} title={tx("Search tools, recipes, lessons")}><Icon name="search" size={18} /><span>{tx("Search")}</span></button>
     <a class="ib" href="#settings" aria-label={tx("Settings")}><Icon name="gear" size={18} /></a>
   </div>
 </header>
