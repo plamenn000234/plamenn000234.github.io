@@ -19,7 +19,7 @@ const j = json("index.json"), cards = {}, holidays = {};
 for (const a of j.r) {
   const [t, s] = splitName(a[1]); let meat = 0, fish = 0;
   for (const [pi, g] of a[10]) { const p = j.products[pi]; if (p[2] === "pcs") continue; if (p[1] === 0) meat += g; else if (p[1] === 1) fish += g; }
-  cards[a[0]] = dishArt({ t: fold(t), s: fold(s), folder: j.folders[a[2]][0], tg: a[12] || [-1, -1, -1], meat, fish });
+  cards[a[0]] = dishArt({ t: fold(t), s: fold(s), folder: j.folders[a[2]][0], tg: a[12] || [-1, -1, -1], meat, fish, diet: a[11], al: a[7] });
 }
 for (const f of ["seasons", "seasons-more"]) for (const m of readFileSync(join(root, `app/src/core/${f}.ts`), "utf8").matchAll(/\bid: "([a-z-]+)-\d{4}"/g)) holidays[m[1]] = holidayArt(m[1]);
 const out = {

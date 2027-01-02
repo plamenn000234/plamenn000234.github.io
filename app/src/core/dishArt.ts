@@ -4,7 +4,8 @@
 // which a tech card of the same dish shares. A new name needs the file there and a line in cardArt.ts; the test counts both.
 import { NAMES } from "./dishArtNames";
 import { closer } from "./dishArtMore";
-export interface ArtFacts { t: string; s: string; folder: string; tg: [course: number, main: number, cuisine: number]; semi?: boolean; meat: number; fish: number }
+import { honest } from "./dishArtTruth";
+export interface ArtFacts { t: string; s: string; folder: string; tg: [course: number, main: number, cuisine: number]; semi?: boolean; meat: number; fish: number; /** above 0: no meat and no fish */ diet?: number; /** allergens of the card */ al?: number[] }
 type Rule = [pic: string, re: RegExp];
 const R = (pic: string, words: string): Rule => [pic, new RegExp("\\b(?:" + words + ")\\b", "i")];
 const pick = (rules: Rule[], s: string) => { for (const [p, re] of rules) if (re.test(s)) return p; return ""; };
@@ -179,10 +180,10 @@ function fit(pic: string, t: string, more: string) {
 const BY_NAME = new Map(Object.entries(NAMES).flatMap(([pic, names]) => names.split("|").map((n) => [n, pic] as const)));
 
 /** the drawing of a card: what kind of dish it is, then the closest of the drawings of that kind */
-export const dishArt = (f: ArtFacts): string => closer(first(f), f.t, f.s.split(" · ").find((x) => x && !/^\d/.test(x)) || "");
+export const dishArt = (f: ArtFacts): string => { const own = named(f); return honest(own || closer(first(f), f.t, f.s.split(" · ").find((x) => x && !/^\d/.test(x)) || ""), f.diet, f.al); };
+const named = (f: ArtFacts) => (f.semi ? "" : BY_NAME.get(f.t.trim().toLowerCase()) || "");
 function first(f: ArtFacts): string {
   if (f.semi) return "semi";
-  const own = BY_NAME.get(f.t.trim().toLowerCase()); if (own) return own;
   const [course, main] = f.tg, { t, folder } = f;
   // after the name: the first words that are not a number of a menu say what the dish is, the rest are garnishes
   const said = f.s.split(" · ").find((x) => x && !/^\d/.test(x)) || "";
