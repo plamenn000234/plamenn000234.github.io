@@ -62,18 +62,27 @@
     });
   }
   if (US && US.start) { US.paint = paint; US.start(); }
+  // ?p=7 in the address of a home recipe (the app shares it so): the page opens with that number of portions
+  var ask = Math.round(+new URLSearchParams(location.search).get("p")) || 0, toApp = all('.cta a[href*="#h-"]');
   all(".seg[data-base]").forEach(function (g) {
-    var base = +g.dataset.base, btn = all("button", g), keep = g.hasAttribute("data-keep");
+    var base = +g.dataset.base, one = g.closest(".hone"), want = one && ask >= 1 && ask <= 60 ? ask : 0;
+    if (want && !g.querySelector('button[value="' + want + '"]')) {
+      var nb = el("button", "", want); nb.type = "button"; nb.value = want; nb.setAttribute("aria-pressed", "false");
+      g.insertBefore(nb, all("button", g).filter(function (b) { return +b.value > want; })[0] || null);
+    }
+    var btn = all("button", g), keep = g.hasAttribute("data-keep");
     function set(v, quiet) {
       K = v / base; paint();
       btn.forEach(function (b) { b.setAttribute("aria-pressed", +b.value == v); });
       all("[data-x]").forEach(function (x) { x.textContent = v * +x.dataset.x; });
       all(".segn").forEach(function (x) { x.hidden = v < 6; });
+      if (one) toApp.forEach(function (x) { x.href = x.href.replace(/(#h-[^?]*).*/, "$1" + (v == base ? "" : "?p=" + v)); });
       if (!quiet) { if (keep) try { localStorage.setItem("tq-n", v); } catch (e) {} if (window.tq1) tq1("site:scale"); }
     }
     btn.forEach(function (b) { b.addEventListener("click", function () { set(+b.value); }); });
     var was = 0; if (keep) try { was = +localStorage.getItem("tq-n"); } catch (e) {}
     if (was && was != base && btn.some(function (b) { return +b.value == was; })) set(was, true);
+    if (want && want != base) set(want, true);
   });
 
   // a week folds the recipe of each dish: a link to the dish opens it, and paper gets all of them
@@ -255,7 +264,7 @@
     if (old && old.u == location.pathname && Date.now() - old.t < 432e5 && old.g.length == ticks.length && old.s.length == marks.length) {
       ticks.forEach(function (i, k) { if (old.g[k] == "1") { i.checked = true; i.closest("tr,li").classList.add("got"); } });
       marks.forEach(function (l, k) { if (old.s[k] == "1") { l.classList.add("dn"); l.querySelector(".sdn").setAttribute("aria-pressed", "true"); } });
-      var pb = old.p && D.querySelector('.hone .seg[data-base] button[value="' + old.p + '"]'); if (pb && pb.getAttribute("aria-pressed") != "true") pb.click();
+      var pb = !ask && old.p && D.querySelector('.hone .seg[data-base] button[value="' + old.p + '"]'); if (pb && pb.getAttribute("aria-pressed") != "true") pb.click();
     }
   } catch (e) {}
   D.addEventListener("change", function (e) { if (e.target.closest(".tick")) keep(); });
