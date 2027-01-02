@@ -148,7 +148,7 @@
   <section class="sec">
     <div class="sec-h"><h2>{tx(toolFavs.v.length ? "Your tools" : "Tools")}</h2><a href="#tools">{tx("All tools")}</a></div>
     <div class="grid tools">{#each pinned as t (t!.id)}<ToolTile t={t!} compact />{/each}</div>
-    {#if !toolFavs.v.length}<p class="note hint">{tx("Pin the tools you use most: open a tool and tap “Pin to Today”.")}</p>{/if}
+    {#if !toolFavs.v.length}<p class="note hint">{tx("Keep the tools you use most here: open one and tap the star.")}</p>{/if}
   </section>
 
   {#if rec.length}

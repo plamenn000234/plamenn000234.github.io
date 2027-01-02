@@ -1159,7 +1159,7 @@ export const ES: Record<string, string> = {
 "Pick dishes, set guests, get the supplier list and prep list.": "Elige platos, indica comensales y obtén la lista de proveedores y de mise en place.",
 "temperature check": "control de temperatura",
 "All tools": "Todas las herramientas",
-"Pin the tools you use most: open a tool and tap “Pin to Today”.": "Fija las herramientas que más usas: abre una y pulsa “Fijar en Hoy”.",
+"Keep the tools you use most here: open one and tap the star.": "Ten aquí las herramientas que más usas: abre una y toca la estrella.",
 "Continue": "Continuar",
 "lessons done": "lecciones hechas",
 "Recently opened": "Abiertas recientemente",

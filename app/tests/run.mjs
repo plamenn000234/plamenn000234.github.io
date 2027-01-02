@@ -1655,7 +1655,7 @@ await test("tools for a home cook: cups, oven and steak first, a tin in cm or in
   assert(/1\.32/.test(await body.innerText()) && /661/.test(await body.innerText()), "20 to 23 cm is 1.32"); assert(!/GN/.test(await body.innerText()), "gastronorm at home");
   await body.locator("select").nth(1).selectOption({ label: "Square or rectangle, my size" }); await body.locator("input").nth(0).fill("20"); await body.locator("input").nth(1).fill("20");
   assert(/1\.27/.test(await body.innerText()), "a 20 cm square for a 20 cm round tin is 1.27");
-  await p.click("button:has-text('Pin to the top')"); await p.goto(BASE + "#tools"); await p.waitForSelector("section h2:has-text('Pinned')");
+  await p.click("button[aria-label='Pin to the top']"); await p.goto(BASE + "#tools"); await p.waitForSelector("section h2:has-text('Pinned')");
   const u = await page({ init: () => { localStorage.setItem("bb-role", '"home"'); localStorage.setItem("bb-region", '"us"'); } }); await u.goto(BASE + "#tool-pans"); await u.waitForSelector("h1:has-text('Change the pan size')");
   await u.waitForFunction(() => /1\.27/.test(document.querySelector(".tool-body").innerText)); // 8 to 9 inches
   assert(p.errors.length + u.errors.length === 0, p.errors.concat(u.errors).join("; ")); await noHScroll(p);

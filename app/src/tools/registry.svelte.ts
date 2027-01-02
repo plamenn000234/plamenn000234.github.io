@@ -72,5 +72,5 @@ export function openWith(id: string, x: FromRecipe) {
   const t = toolById(id); if (!t) return;
   const s = (TS[id] = TS[id] || {});
   Object.assign(s, t.fromRecipe?.(x) || {});
-  s.from = x.r.id; s.fromLabel = x.r.t + " · " + x.portions + " portions";
+  s.from = x.r.id; s.fromN = x.portions;
 }

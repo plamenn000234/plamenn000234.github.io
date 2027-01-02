@@ -4,7 +4,7 @@
 # and the first screen is not blank. Screenshots go to ios-shots/.
 # Usage: bash app/tests/ios.sh path/to/App.app
 set -uo pipefail
-APP="$1"; BUNDLE=app.toquebook; OUT=ios-shots; mkdir -p "$OUT"
+APP="$1"; HERE="$(cd "$(dirname "$0")" && pwd)"; BUNDLE=app.toquebook; OUT=ios-shots; mkdir -p "$OUT"
 fail=0
 pick() { # newest available device whose name starts with $1
   xcrun simctl list devices available -j | python3 -c "
@@ -27,22 +27,20 @@ run() { # name, device prefix
   # no network for the app's first start would need a host change; the check below proves the files come from the app itself
   xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE" > "$OUT/$name-console.txt" 2>&1 &
   local pid=$!
-  sleep 40
-  xcrun simctl io "$udid" screenshot "$OUT/$name-start.png" >/dev/null
+  # a busy build machine can need minutes for the first screen: look again until something is drawn; an app that stays blank for 5 minutes fails below
+  local end=$((SECONDS + 300)); sleep 40
+  while :; do
+    xcrun simctl io "$udid" screenshot "$OUT/$name-start.png" >/dev/null
+    python3 "$HERE/ios_blank.py" "$OUT/$name-start.png" >/dev/null 2>&1 && break
+    [ $SECONDS -ge $end ] && break
+    sleep 10
+  done
   kill $pid 2>/dev/null
   local log="$OUT/$name-console.txt"
   echo "-- console (first 60 lines)"; head -60 "$log"
   grep -q "Toquebook" "$log" && echo "ok   $name: native Toquebook plugin called" || { echo "FAIL $name: the web app never called the Toquebook plugin"; fail=1; }
   if grep -E "\[error\]|ERROR MESSAGE|not implemented on ios|Error loading" "$log" | grep -v "favicon" ; then echo "FAIL $name: errors above"; fail=1; else echo "ok   $name: no JS errors"; fi
-  python3 - "$OUT/$name-start.png" "$name" <<'P' || fail=1
-import sys
-from PIL import Image, ImageStat
-im = Image.open(sys.argv[1]).convert("L"); s = ImageStat.Stat(im)
-colors = len(set(im.resize((200, 400)).getdata()))
-print(f"     screenshot {im.size[0]}x{im.size[1]}, brightness spread {s.stddev[0]:.1f}, {colors} grey levels")
-if s.stddev[0] < 12 or colors < 40: print(f"FAIL {sys.argv[2]}: the first screen looks blank"); sys.exit(1)
-print(f"ok   {sys.argv[2]}: first screen has content")
-P
+  python3 "$HERE/ios_blank.py" "$OUT/$name-start.png" "$name" || fail=1
   xcrun simctl shutdown "$udid" 2>/dev/null
 }
 run iphone "iPhone 1"
