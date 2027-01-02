@@ -546,3 +546,61 @@ Mushrooms # g → sautéed ≈ # g | Setas # g → salteadas ≈ # g
 # ramekins | # ramequines
 # crêpes Ø # cm × # g | # crepes Ø # cm × # g
 # crêpes | # crepes
+# × # g escalopes, # mm | # × # g, escalopes de # mm
+fry to order | freír al momento
+#–# caquelons | #–# caquelons
+Ferment #–# h at # °C | Fermentar #–# h a # °C
+Previous day | Día anterior
+Yield ≈ # g dough | Rendimiento ≈ # g de masa
+Yield ≈ # g baked and iced | Rendimiento ≈ # g horneado y glaseado
+# plates | # platos
+# pans Ø # cm | # sartenes Ø # cm
+Raw mince # g → cooked ≈ # g | Carne picada # g en crudo → ≈ # g cocinada
+large wine glass | copa de vino grande
+full of cubed ice | llena de cubitos de hielo
+orange slice | rodaja de naranja
+highball | vaso alto
+cubed ice | cubitos de hielo
+celery stick & lemon | tallo de apio y limón
+chilled martini glass | copa de martini fría
+flamed orange peel | piel de naranja flameada
+chilled coupe | copa coupe fría
+lime wheel | rodaja de lima
+# coffee beans | # granos de café
+cherry | cereza
+coupe or rocks glass | copa coupe o vaso bajo
+half salt rim | medio borde de sal
+crushed ice | hielo picado
+mint sprig | ramita de hierbabuena
+copper mug | taza de cobre
+lime wedge | gajo de lima
+rocks glass | vaso bajo
+one large clear cube | un cubo de hielo grande y transparente
+orange peel | piel de naranja
+hurricane glass | copa hurricane
+pineapple wedge & cherry | cuña de piña y cereza
+Yield # g after cooking and straining | Rendimiento # g tras cocer y colar
+Yield # g after boiling and evaporation (≈ # %) | Rendimiento # g tras hervir y evaporar (≈ # %)
+Centre-cut tenderloin | Centro de solomillo
+# × # × # cm sheet | # × # × # cm, lámina
+# kg in shell (≈ # kg meat) | # kg con concha (≈ # kg de carne)
+cook to order in # g batches | cocinar al momento en tandas de # g
+Veal # g raw → ≈ # g cooked | Ternera # g en crudo → ≈ # g cocinada
+Rice # g → ≈ # g | Arroz # g → ≈ # g
+Yield ≈ # g with garnish | Rendimiento ≈ # g con la guarnición
+potatoes # g → ≈ # g | patatas # g → ≈ # g
+# h marinade | # h de marinada
+# h # min braise | # h # min de braseado
+bacon, onions, mushrooms | beicon, cebollitas, champiñones
+# GN #/# tray | # bandeja GN #/#
+Per # portions | Para # raciones
+spinach # g → squeezed ≈ # g | espinacas # g → exprimidas ≈ # g
+Yield ≈ # g (cooked down from # kg) | Rendimiento ≈ # g (reducido desde # kg)
+# × # g raw → ≈ # g cooked (with bone) | # × # g en crudo → ≈ # g cocinado (con hueso)
+# pizzas | # pizzas
+Baked yield ≈ # g each | Rendimiento horneado ≈ # g cada una
+# × # g frozen logs | # × # g, rulos congelados
+# × # g breasts | # × # g, pechugas
+# eggs each | # huevos por ración
+# magrets, ½ per portion | # magrets, ½ por ración
+# ramekins Ø # cm | # ramequines Ø # cm

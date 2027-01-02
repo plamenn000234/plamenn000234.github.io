@@ -1715,3 +1715,106 @@ Rabbit, jointed, bone-in | Conejo troceado, con hueso
 Small bread rolls (40 g) | Panecillos (40 g)
 Prawn paste (hae ko) | Pasta de gambas (hae ko)
 Jicama | Jícama
+Gherkins, sliced | Pepinillos, en rodajas
+Aubergine, whole | Berenjena entera
+Chilli, fresh, chopped | Guindilla fresca, picada
+First dough | Primera masa
+Eggs, large (10 pcs) | Huevos grandes (10 uds.)
+Pickled mustard seeds | Semillas de mostaza encurtidas
+Onion, small dice | Cebolla, en dados pequeños
+Carrot, small dice | Zanahoria, en dados pequeños
+Celery, small dice | Apio, en dados pequeños
+Egg noodles, dry | Fideos de huevo secos
+Pitta breads | Panes de pita
+Yoghurt 10%, thick | Yogur 10 %, espeso
+Garlic, crushed in skin | Ajo machacado con piel
+Rosemary or thyme, fresh | Romero o tomillo fresco
+Saffron risotto base | Base de risotto de azafrán
+Veal topside (girello) | Redondo de ternera (girello)
+Caper berries | Alcaparrones
+Gravy | Salsa
+Chicken tikka | Tikka de pollo
+Teriyaki | Teriyaki
+Veal shank, ossobuco cut | Jarrete de ternera, corte ossobuco
+Tarragon leaves, chopped | Hojas de estragón, picadas
+Clarified butter, warm | Mantequilla clarificada, templada
+Sunflower oil, refined | Aceite de girasol refinado
+Black pepper, fresh | Pimienta negra recién molida
+Passata / tomato purée | Passata / puré de tomate
+Beef mince 20% | Carne picada de ternera 20 %
+Mozzarella, 1 cm dice | Mozzarella, en dados de 1 cm
+Eggs, whole, beaten | Huevos enteros, batidos
+Tomato sauce, hot | Salsa de tomate caliente
+Buffalo mozzarella | Mozzarella de búfala
+Balsamic glaze | Glaseado balsámico
+Stale bread (ciabatta) | Pan duro (ciabatta)
+Cold water (soaking) | Agua fría (remojo)
+Veal topside, trimmed | Tapa de ternera, limpia
+Mayonnaise, pasteurised | Mayonesa pasteurizada
+Poaching liquid | Líquido de cocción
+Courgette, diced | Calabacín, en dados
+Potato, diced | Patata, en dados
+Cannellini, cooked | Alubias cannellini, cocidas
+Spinach, chopped | Espinacas, picadas
+Tomatoes, concassé | Tomate concassé
+Cavolo nero, shredded | Cavolo nero, en tiras
+Tuscan bread, stale | Pan toscano duro
+Tomato sauce, house | Salsa de tomate de la casa
+Mozzarella, diced | Mozzarella, en dados
+Beef bone marrow, diced | Tuétano de ternera, en dados
+Savoiardi | Savoiardi (bizcochos de soletilla)
+Veal stock, cold | Fondo de ternera frío
+Flour, type 500 | Harina, tipo 500
+Lager, cold | Cerveza lager fría
+Cod or hake fillet | Filete de bacalao o merluza
+Gherkins, finely chopped | Pepinillos, picados finos
+Cream 10% | Nata 10 %
+Golden apple (ambarella), peeled | Manzana dorada (ambarella), pelada
+Breadfruit fondant | Fondant de fruta del pan
+Golden apple chutney | Chutney de manzana dorada
+Cinnamon-vanilla jus | Jugo de canela y vainilla
+Butter, to finish | Mantequilla, para terminar
+Water, lukewarm | Agua tibia
+Butter (crumbs) | Mantequilla (para el pan rallado)
+Black peppercorns, crack | Pimienta negra en grano, machacada
+Brandy / cognac | Brandy / coñac
+Beef stock, concentrated | Fondo de ternera concentrado
+Rye bread, 2 slices | Pan de centeno, 2 rebanadas
+Emmental, sliced | Emmental, en lonchas
+Thousand Island dressing | Salsa mil islas
+Aperol | Aperol
+Coconut cream (cream of coconut, sweetened) | Crema de coco azucarada
+Waxy potatoes, washed | Patatas de carne firme, lavadas
+Eggs, boiled, peeled | Huevos cocidos, pelados
+Pickled gherkins, diced | Pepinillos encurtidos, en dados
+Red onion, fine | Cebolla roja, fina
+Celery stalk, fine | Tallo de apio, fino
+Potatoes, floury, skin-on | Patatas harinosas, con piel
+Coarse salt, baking bed | Sal gruesa, cama de horneado
+Chicken bones and trim | Huesos y recortes de pollo
+Celery stalks | Tallos de apio
+Poolish | Poolish
+Green pepper, deseeded | Pimiento verde, sin semillas
+Fresh oregano | Orégano fresco
+Sunflower oil, for pan | Aceite de girasol, para la sartén
+Cucumber, grated | Pepino, rallado
+Greek pita | Pita griega
+Olive oil, for pita | Aceite de oliva, para la pita
+French fries, cooked | Patatas fritas, hechas
+Aubergine, 5 mm slices | Berenjena, en rodajas de 5 mm
+Potato, 3 mm slices | Patata, en rodajas de 3 mm
+Courgette, 5 mm slices | Calabacín, en rodajas de 5 mm
+Minced beef and pork | Carne picada de ternera y cerdo
+Baguette, sliced | Baguette, en rebanadas
+Cucumber, fine dice | Pepino, en dados finos
+Garlic, finely minced | Ajo, picado muy fino
+Dill, finely chopped | Eneldo, picado fino
+Sea bass or bream fillet | Filete de lubina o dorada
+White bread, 2 slices | Pan blanco, 2 rebanadas
+Eggs, peeled (5 pcs) | Huevos, pelados (5 uds.)
+Anchovy fillets, chopped | Filetes de anchoa, picados
+Baguette, 8 slices | Baguette, 8 rebanadas
+Leek, white part, sliced | Puerro, parte blanca, en rodajas
+Beef chuck, 3–4 cm dice | Aguja de ternera, en dados de 3–4 cm
+Carrot, sliced | Zanahoria, en rodajas
+Button mushrooms, halved | Champiñones, por la mitad
